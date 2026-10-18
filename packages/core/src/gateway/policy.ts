@@ -700,9 +700,18 @@ export function inQuietHours(minutesOfDay: number, from: string, until: string):
  * the back door of the other. An empty list falls back to the first allowed
  * id - the owner - so that turning push on is enough to receive it.
  */
+/**
+ * The instance's owner: the first allowed id. Whoever else is on the list
+ * may talk to the assistant, but only the owner may act for the instance
+ * itself - such as replacing the Claude account it runs on.
+ */
+export function gatewayOwner(config: TelegramGatewayConfig): number | undefined {
+  return allowedIds(config)[0];
+}
+
 export function pushRecipients(config: TelegramGatewayConfig): number[] {
   const allowed = allowedIds(config);
-  const [owner] = allowed;
+  const owner = gatewayOwner(config);
   if (owner === undefined) return [];
 
   const raw: unknown = config?.push?.recipients;

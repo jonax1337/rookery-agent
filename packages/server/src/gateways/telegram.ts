@@ -2,6 +2,7 @@ import {
   ASSISTANT_MEMORY_OWNER,
   classifyCallback,
   classifyUpdate,
+  gatewayOwner,
   isAudible,
   missingGatewaySettings,
   nextGatewayAction,
@@ -1729,6 +1730,13 @@ export function createTelegramGateway(context: ServerContext): GatewayHandle {
    * chat, and the sender's next message is taken as the code.
    */
   async function startLogin(userId: number, chatId: number): Promise<void> {
+    // The sign-in decides whose Claude account the whole instance runs on,
+    // so it is the owner's alone - and nobody else can cancel theirs.
+    if (userId !== gatewayOwner(settings())) {
+      log.warn('Telegram /login refused: not the owner', { from: userId });
+      say(chatId, 'Only the owner of this instance (the first allowed ID) can renew the Claude sign-in.');
+      return;
+    }
     // A second `/login` starts over: the first link may have expired unseen.
     pendingLogin?.session.cancel();
     let session: ClaudeLogin;

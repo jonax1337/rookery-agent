@@ -12,6 +12,7 @@ import {
   notificationReadCallbackData,
   notificationReadDoneCallbackData,
   pushRecipients,
+  gatewayOwner,
   questionCallbackData,
   questionDoneCallbackData,
   readCallbackData,
@@ -459,6 +460,12 @@ test('an empty recipient list falls back to the first allowed id', () => {
 test('a configured recipient outside the allowlist is filtered out', () => {
   const config = makeConfig({ allowedUserIds: [111, 222], push: { recipients: [333, 222] } });
   assert.deepEqual(pushRecipients(config), [222]);
+});
+
+test('the owner is the first usable allowed id, and an empty allowlist has none', () => {
+  assert.equal(gatewayOwner(makeConfig({ allowedUserIds: [111, 222] })), 111);
+  assert.equal(gatewayOwner(makeConfig({ allowedUserIds: ['111', 222] })), 222);
+  assert.equal(gatewayOwner(makeConfig({ allowedUserIds: [] })), undefined);
 });
 
 test('an empty allowlist leaves nobody to push to', () => {
