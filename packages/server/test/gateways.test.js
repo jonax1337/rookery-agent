@@ -9,6 +9,8 @@ import {
   COMMANDS,
   answerTaskQuestion,
   htmlPieces,
+  loginInstructions,
+  looksSignedOut,
   mergeFinalText,
   notificationReadDone,
   notificationReadKeyboard,
@@ -650,9 +652,29 @@ test('the command table is one Telegram will actually accept', () => {
     );
   }
   // The four that carry this release, so a rename has to be deliberate.
-  for (const name of ['help', 'clear', 'tasks', 'schedules']) {
+  for (const name of ['help', 'clear', 'tasks', 'schedules', 'login']) {
     assert.ok(seen.has(name), '/' + name + ' is missing from the menu');
   }
+});
+
+test('an expired Claude sign-in points at /login, other errors do not', () => {
+  for (const message of [
+    'Failed to authenticate. API Error: 401 {"type":"error","error":{"type":"authentication_error"}}',
+    'OAuth token has expired. Please obtain a new token or refresh your existing token.',
+    'Claude Code is installed but not logged in. Run claude and complete /login.',
+  ]) {
+    assert.ok(looksSignedOut(message), message);
+  }
+  assert.ok(!looksSignedOut('Rate limit reached, resets at 4pm'));
+  assert.ok(!looksSignedOut('Cancelled.'));
+});
+
+test('the sign-in link stands alone on its line, so Telegram links it as it is', () => {
+  const url = 'https://claude.com/cai/oauth/authorize?code=true&client_id=a_b&state=c_d__e';
+  const text = loginInstructions(url);
+  assert.ok(text.split('\n').includes(url));
+  // No emphasis lands inside it: an underscore in a URL is not italics.
+  assert.ok(toTelegramHtml(text).includes(url.replaceAll('&', '&amp;')));
 });
 
 test('the chat ledger remembers what is standing in the chat, once each and bounded', () => {

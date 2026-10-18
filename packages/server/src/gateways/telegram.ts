@@ -12,7 +12,10 @@ import {
   questionDoneCallbackData,
   readCallbackData,
   splitMessage,
+  startClaudeLogin,
+  LOGIN_TIMEOUT_MS,
   type AgentEvent,
+  type ClaudeLogin,
   type FollowUpEvent,
   type GatewayAttachment,
   type GatewayLifecycleState,
@@ -306,6 +309,7 @@ export const COMMANDS: Array<{ command: string; description: string }> = [
   { command: 'inbox', description: 'Unread notifications: schedules, tasks, questions' },
   { command: 'agents', description: 'Who works in the company' },
   { command: 'schedules', description: 'What runs on a schedule, and when' },
+  { command: 'login', description: 'Renew the Claude sign-in when it has expired' },
   { command: 'id', description: 'Your numeric Telegram ID' },
   { command: 'off', description: 'Silence the gateway until the server restarts' },
 ];
@@ -547,6 +551,39 @@ function delay(ms: number, signal: AbortSignal): Promise<void> {
 
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+/* ------------------------------ /login ------------------------------ */
+
+interface PendingLogin {
+  userId: number;
+  chatId: number;
+  session: ClaudeLogin;
+  /** Set by the first message after the link; a second one is a message again. */
+  codeTaken: boolean;
+}
+
+const SIGNED_OUT_ERROR = /\b401\b|authentication_error|oauth token has expired|not logged in|invalid api key|\/login/i;
+
+export const SIGNED_OUT_HINT = '\n\nThe Claude sign-in looks expired — send /login to renew it from here.';
+
+/** An error that reads like Claude Code lost its sign-in, which `/login` can fix from the phone. */
+export function looksSignedOut(message: string): boolean {
+  return SIGNED_OUT_ERROR.test(message);
+}
+
+/**
+ * The link stands alone on its line: Telegram turns a bare URL into a link
+ * by itself, and a Markdown one would hit the label-length bound in
+ * `toTelegramHtml` - sign-in URLs run to about five hundred characters.
+ */
+export function loginInstructions(url: string): string {
+  const minutes = Math.round(LOGIN_TIMEOUT_MS / 60_000);
+  return (
+    '🔑 Open this page, sign in, and send me the code it shows:\n\n' +
+    url +
+    `\n\nThe login waits ${minutes} minutes. Your message with the code is deleted once I have it.`
+  );
 }
 
 /** One row of a list: no line breaks, and short enough to read on a phone. */
@@ -1048,6 +1085,8 @@ export function createTelegramGateway(context: ServerContext): GatewayHandle {
   const albums = new Map<string, { job: Incoming; timer: NodeJS.Timeout }>();
   /** One running turn per sender, so `/stop` knows what to abort. */
   const turns = new Map<number, AbortController>();
+  /** A `/login` waiting for the code from the sign-in page; one at a time, the token is shared. */
+  let pendingLogin: PendingLogin | undefined;
   /** Per chat, so two answers never race each other onto the wire. */
   const outbox = new Map<number, Promise<void>>();
   const idReplies = new Map<number, number>();
@@ -1648,6 +1687,10 @@ export function createTelegramGateway(context: ServerContext): GatewayHandle {
         say(chatId, String(userId));
         return;
 
+      case 'login':
+        await startLogin(userId, chatId);
+        return;
+
       case 'off':
       case 'aus':
         silenceUntilRestart(chatId);
@@ -1676,6 +1719,72 @@ export function createTelegramGateway(context: ServerContext): GatewayHandle {
       .catch((error: unknown) => {
         log.warn('Telegram gateway could not be silenced cleanly', { error: errorText(error) });
       });
+  }
+
+  /* ------------------------------ /login ------------------------------ */
+
+  /**
+   * Renew Claude Code's sign-in from the phone. The CLI hands out a page to
+   * sign in on and waits for the code that page shows; the page goes to the
+   * chat, and the sender's next message is taken as the code.
+   */
+  async function startLogin(userId: number, chatId: number): Promise<void> {
+    // A second `/login` starts over: the first link may have expired unseen.
+    pendingLogin?.session.cancel();
+    let session: ClaudeLogin;
+    try {
+      session = await startClaudeLogin();
+    } catch (error) {
+      say(chatId, 'Could not start the login: ' + errorText(error));
+      return;
+    }
+    const login: PendingLogin = { userId, chatId, session, codeTaken: false };
+    pendingLogin = login;
+    void reportLogin(login);
+    try {
+      const url = await session.url;
+      say(chatId, loginInstructions(url));
+    } catch (error) {
+      // The result reports the failure; this is only the missing link.
+      log.warn('Claude login printed no sign-in page', { error: errorText(error) });
+    }
+  }
+
+  async function reportLogin(login: PendingLogin): Promise<void> {
+    const outcome = await login.session.result;
+    // Replaced by a newer `/login`, or the gateway went away: nothing to say.
+    if (pendingLogin !== login) return;
+    pendingLogin = undefined;
+    if (!outcome.ok) {
+      say(login.chatId, `❌ ${outcome.message}\nSend /login to try again.`);
+      return;
+    }
+    // The cached "not logged in" probe would otherwise hold for minutes.
+    context.assistant.providers.invalidate();
+    log.info('Claude login renewed from Telegram', { from: login.userId });
+    say(login.chatId, `✅ ${outcome.message}`);
+  }
+
+  /** Takes the message as the sign-in code, if a `/login` from this sender is waiting for one. */
+  function tookLoginCode(verdict: GatewayVerdict, chatId: number): boolean {
+    const login = pendingLogin;
+    const awaited = login && !login.codeTaken && login.userId === verdict.userId && login.chatId === chatId;
+    if (!awaited || !verdict.text) return false;
+    login.codeTaken = true;
+    login.session.submitCode(verdict.text);
+    // The code signs in whoever holds it for a few minutes; it does not stay in the chat.
+    removeMessage(chatId, verdict.messageId);
+    say(chatId, 'Code received, checking…', { silent: true });
+    return true;
+  }
+
+  function removeMessage(chatId: number, messageId: number | undefined): void {
+    if (messageId === undefined) return;
+    void chain(chatId, async () => {
+      await api?.deleteMessages(chatId, [messageId]);
+    }).catch((error: unknown) => {
+      log.debug('Telegram message could not be removed', { chatId, error: errorText(error) });
+    });
   }
 
   /* --------------------------- attachments --------------------------- */
@@ -1956,7 +2065,7 @@ export function createTelegramGateway(context: ServerContext): GatewayHandle {
         // Never swallowed: an error the user does not see is an answer that
         // simply never arrives.
         turn.failed = true;
-        say(chatId, `Error: ${event.message}`);
+        say(chatId, `Error: ${event.message}` + (looksSignedOut(event.message) ? SIGNED_OUT_HINT : ''));
         return;
 
       case 'question':
@@ -2281,6 +2390,7 @@ export function createTelegramGateway(context: ServerContext): GatewayHandle {
     const { userId, chatId } = verdict;
     if (userId === undefined || chatId === undefined) return;
 
+    if (tookLoginCode(verdict, chatId)) return;
     if (answeredOpenQuestion(verdict, chatId)) return;
 
     const job: Incoming = {
@@ -2628,6 +2738,9 @@ export function createTelegramGateway(context: ServerContext): GatewayHandle {
     controller?.abort();
     for (const cancel of turns.values()) cancel.abort();
     turns.clear();
+    const login = pendingLogin;
+    pendingLogin = undefined;
+    login?.session.cancel();
     // A half-collected album belongs to a connection that is going away.
     for (const album of albums.values()) clearTimeout(album.timer);
     albums.clear();

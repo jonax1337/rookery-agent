@@ -291,6 +291,12 @@ export {
   type TuiSessionInfo,
   type TuiState,
 } from './providers/claude-tui.js';
+export {
+  startClaudeLogin,
+  LOGIN_TIMEOUT_MS,
+  type ClaudeLogin,
+  type ClaudeLoginResult,
+} from './providers/claude-login.js';
 export { ProviderRegistry } from './providers/registry.js';
 export {
   providerQuota,
