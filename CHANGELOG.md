@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3
+
+### Added
+
+- `/login` in Telegram renews an expired Claude Code sign-in without a terminal at the server. It runs `claude auth login` there, sends the sign-in link, and takes the next message as the code the page shows; that message is deleted again, and the result comes back as a reply. No browser window opens on the server. A turn that fails because the sign-in has expired now says to send `/login`.
+
 ## 0.5.2
 
 ### Fixed
