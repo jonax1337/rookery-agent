@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.4
+
+### Security
+
+- `/login` is limited to the instance's owner, the first ID in `allowedUserIds`. In 0.5.3 anyone on the allowlist could use it to sign the instance into their own Claude account, or cancel a login the owner had started.
+
 ## 0.5.3
 
 ### Added
