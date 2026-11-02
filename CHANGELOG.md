@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.1
+
+### Changed
+
+- The app icon and favicon have no background any more: Rascal carries a Coral contour with an Ink edge and reads on light, dark and Coral surfaces alike.
+- Telegram pushes no longer carry a "Mark as read" button. Buttons on messages already on the phone still work.
+- A schedule result on the phone leads with the job's name and goes straight to its output, without the timestamp and trigger line above it.
+
+### Fixed
+
+- Text and hover states are readable in both themes: darker secondary text, hover tones of their own for filled buttons, a ghost hover that shows on grey surfaces, visible table-row hover, undimmed small icons, and Acid for pressed toggles.
+- The sidebar count on the active entry was invisible in both themes.
+- Tab counters with three digits no longer overflow their badge.
+
 ## 0.6.0
 
 ### Changed
