@@ -1,0 +1,70 @@
+@import './colors.css';
+
+:root {
+  --radius: 0.375rem;
+  --background: var(--rookery-cream);
+  --foreground: var(--rookery-ink);
+  --card: #fffcf2;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #c33727;
+  --primary-foreground: var(--rookery-cream);
+  --secondary: #ede5ce;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #655e50;
+  --accent: var(--rookery-acid);
+  --accent-foreground: var(--rookery-ink);
+  --destructive: #b32234;
+  --border: #d8cfb8;
+  --input: #8a7d66;
+  --ring: var(--rookery-ink);
+  --chart-1: var(--rookery-coral);
+  --chart-2: #477a36;
+  --chart-3: #8c5a0d;
+  --chart-4: #496895;
+  --chart-5: #8d5f92;
+  --sidebar: var(--rookery-coral);
+  --sidebar-foreground: var(--rookery-ink);
+  --sidebar-primary: var(--rookery-ink);
+  --sidebar-primary-foreground: var(--rookery-cream);
+  --sidebar-accent: var(--rookery-ink);
+  --sidebar-accent-foreground: var(--rookery-acid);
+  --sidebar-border: #bf3827;
+  --sidebar-ring: var(--rookery-ink);
+}
+
+.dark {
+  --background: var(--rookery-ink);
+  --foreground: var(--rookery-cream);
+  --card: #22231f;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--rookery-coral);
+  --primary-foreground: var(--rookery-ink);
+  --secondary: #2c2d27;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #b7b3a3;
+  --accent: var(--rookery-acid);
+  --accent-foreground: var(--rookery-ink);
+  --destructive: #ff8b94;
+  --border: #424437;
+  --input: #878b75;
+  --ring: var(--rookery-acid);
+  --chart-1: var(--rookery-coral);
+  --chart-2: #a4d77b;
+  --chart-3: #e5b569;
+  --chart-4: #8aafe0;
+  --chart-5: #c6a0d1;
+  --sidebar: #121310;
+  --sidebar-foreground: var(--rookery-cream);
+  --sidebar-primary: var(--rookery-coral);
+  --sidebar-primary-foreground: var(--rookery-ink);
+  --sidebar-accent: var(--rookery-acid);
+  --sidebar-accent-foreground: var(--rookery-ink);
+  --sidebar-border: #393b31;
+  --sidebar-ring: var(--rookery-acid);
+}

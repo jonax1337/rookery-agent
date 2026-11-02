@@ -1,0 +1,26 @@
+[
+  {
+    "id": "banner",
+    "transparent_background": false,
+    "referenced_image_paths": [
+      "reference.png"
+    ],
+    "prompt": "Use case: ads-marketing / precise-object-edit. Turn the provided approved Rascal Rookery identity into the FINAL README / campaign banner. Preserve this exact cheeky black rook character, heavy slanted lowercase rookery lettering, sharp oversized k, coral-orange ink, acid-lime cursor in its beak, and the same cream downward-looking sly eye. Create a VERY WIDE 3:1 landscape banner, target 2400 by 800 pixels. The giant bird is on the LEFT, cropped boldly beyond the left and bottom edges. Its black silhouette breaks into rough screenprint speckles/splatter toward the left border, exactly the energetic ink transition of the reference. The head and acid cursor remain fully recognizable. The RIGHT two thirds carry a huge perfectly legible black lowercase 'rookery' wordmark, with the exact acid-lime slogan 'Put your chaos to work.' below, on saturated coral #FF4935. Fill the wide canvas with confidently balanced typography, not huge empty margins. Keep the authentic coarse paper and silkscreen ink character of the reference. REMOVE all UI widgets, buttons, icons, app tiles, stickers, reference number and 'Rascal' label. ONLY two text strings: 'rookery' and 'Put your chaos to work.' Exact spelling. A professional finished product banner, one continuous composition. No frame, no mockup, no other text or logos."
+  },
+  {
+    "id": "mascot",
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "reference.png"
+    ],
+    "prompt": "Use case: logo-brand / identity-preserve. Extract and refine the EXACT cheeky Rookery rook-head mascot from the provided approved Rascal identity into ONE final clean vector-like logo master on a fully TRANSPARENT background. Use the actual big bird at left and the bottom-right sticker as identity references: black angular rook head in right-facing profile, two distinctive pointed crest feathers, broad sharply curved beak, cream half-closed sly eye with a black hanging pupil, and an acid-lime computer POINTER CURSOR gripped in its open beak. This is a mouse pointer arrow with a short angled stem, not a whole computer mouse. Preserve its clever mischievous expression, not angry or cute baby. Full closed silhouette, no clipping; base cut on a short slanted line like the reference icon. Clean up the rough grain into smooth professional contours while faithfully retaining its proportions and character. Flat colors only: Ink #171815, Cream #FFF7DF, Acid #D9FF43. The beak gap and outside must be truly transparent. Bold simple shapes suited to vector tracing and readable at small sizes. LARGE centered mark occupying about 80 percent of a square canvas, ample transparent padding. NO text, NO wordmark, NO square app tile, NO colored background, NO sticker outline, NO shadow, NO gradient, NO speckle. Exactly one complete logo, not multiple versions."
+  },
+  {
+    "id": "wordmark",
+    "transparent_background": true,
+    "referenced_image_paths": [
+      "reference.png"
+    ],
+    "prompt": "Use case: logo-brand / identity-preserve. Extract the approved Rascal Rookery WORDMARK ONLY from the provided identity into a final clean vector-like typographic logo master on a completely TRANSPARENT background. The text is exactly 'rookery' (r-o-o-k-e-r-y), all lowercase. Reproduce the reference's bold fast forward-leaning chunky custom lettering, the distinctive giant sharply pointed k ascender and confident sweeping y descender. Keep the two o counters crisp, the e readable, the seven letters optically spaced and all contours smooth. Solid ink black #171815, no other colors. A wide landscape canvas, all letters fully inside with ample transparent padding for ascenders and descenders. NO mascot, NO cursor, NO slogan, NO label, NO grain or splatter, NO shadows, NO gradients, NO other text or mockups. One professional wordmark to trace into vector paths. Preserve the reference's attitude rather than substituting a generic italic font."
+  }
+]

@@ -13,8 +13,8 @@
  * Data, not prose: timestamps, counts, percentages, versions and IDs.
  *
  * The sans carries sentences; anything the reader compares down a column or
- * scans for a change belongs in the mono, which is the same family the code
- * blocks and the logo's wordmark already use. `tabular-nums` on its own only
+ * scans for a change belongs in the mono, which is the family used for code
+ * blocks and compact interface details. `tabular-nums` on its own only
  * stops the digits from jittering - it does not stop a figure from reading as
  * prose, which is what made the dense tables feel soft.
  */
@@ -77,7 +77,7 @@
   --color-status-error: var(--destructive);
   /* The `/voice` stage is the one surface that is always dark, in both themes,
      so its ground colour is a constant rather than a pair of theme variables. */
-  --color-voice-stage: #03040a;
+  --color-voice-stage: #171815;
   /* Two steps the default scale does not have: timestamps smaller than `xs`
      (text-2xs) and inline code a notch under body size (text-code). Line
      heights follow the ratio style of the scale they extend - `2xs` sits on
@@ -90,71 +90,71 @@
 
 :root {
   --radius: 0.375rem;
-  --background: var(--rookery-frost);
-  --foreground: var(--rookery-evergreen);
-  --card: var(--rookery-white);
+  --background: var(--rookery-cream);
+  --foreground: var(--rookery-ink);
+  --card: #fffcf2;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: var(--rookery-evergreen);
-  --primary-foreground: var(--rookery-frost);
-  --secondary: #e4ece6;
+  --primary: #c33727;
+  --primary-foreground: var(--rookery-cream);
+  --secondary: #ede5ce;
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: #566b62;
-  --accent: var(--rookery-celadon);
-  --accent-foreground: var(--rookery-evergreen);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #cddcd2;
-  --input: #6f8a7f;
-  --ring: var(--rookery-evergreen);
-  --chart-1: var(--rookery-evergreen);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: #986313;
-  --chart-4: var(--rookery-eucalyptus);
-  --chart-5: #779082;
-  --sidebar: #e3ece5;
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
+  --muted-foreground: #655e50;
+  --accent: var(--rookery-acid);
+  --accent-foreground: var(--rookery-ink);
+  --destructive: #b32234;
+  --border: #d8cfb8;
+  --input: #8a7d66;
+  --ring: var(--rookery-ink);
+  --chart-1: var(--rookery-coral);
+  --chart-2: #477a36;
+  --chart-3: #8c5a0d;
+  --chart-4: #496895;
+  --chart-5: #8d5f92;
+  --sidebar: var(--rookery-coral);
+  --sidebar-foreground: var(--rookery-ink);
+  --sidebar-primary: var(--rookery-ink);
+  --sidebar-primary-foreground: var(--rookery-cream);
+  --sidebar-accent: var(--rookery-ink);
+  --sidebar-accent-foreground: var(--rookery-acid);
+  --sidebar-border: #bf3827;
+  --sidebar-ring: var(--rookery-ink);
 }
 
 .dark {
-  --background: #142321;
-  --foreground: var(--rookery-frost);
-  --card: #1b2d2a;
+  --background: var(--rookery-ink);
+  --foreground: var(--rookery-cream);
+  --card: #22231f;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: var(--rookery-celadon);
-  --primary-foreground: var(--rookery-evergreen);
-  --secondary: #243a34;
+  --primary: var(--rookery-coral);
+  --primary-foreground: var(--rookery-ink);
+  --secondary: #2c2d27;
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: #b0c4b9;
-  --accent: #2b463d;
-  --accent-foreground: var(--rookery-frost);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: #37534a;
-  --input: #718e80;
-  --ring: var(--rookery-celadon);
-  --chart-1: var(--rookery-celadon);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: #e9c88f;
-  --chart-4: var(--rookery-eucalyptus);
-  --chart-5: #91aba2;
-  --sidebar: #182925;
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
+  --muted-foreground: #b7b3a3;
+  --accent: var(--rookery-acid);
+  --accent-foreground: var(--rookery-ink);
+  --destructive: #ff8b94;
+  --border: #424437;
+  --input: #878b75;
+  --ring: var(--rookery-acid);
+  --chart-1: var(--rookery-coral);
+  --chart-2: #a4d77b;
+  --chart-3: #e5b569;
+  --chart-4: #8aafe0;
+  --chart-5: #c6a0d1;
+  --sidebar: #121310;
+  --sidebar-foreground: var(--rookery-cream);
+  --sidebar-primary: var(--rookery-coral);
+  --sidebar-primary-foreground: var(--rookery-ink);
+  --sidebar-accent: var(--rookery-acid);
+  --sidebar-accent-foreground: var(--rookery-ink);
+  --sidebar-border: #393b31;
+  --sidebar-ring: var(--rookery-acid);
 }
 
 @layer base {
@@ -178,6 +178,8 @@
   [data-slot='sheet-title'],
   [data-slot='drawer-title'] {
     font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.025em;
   }
 
   /* Native scrolling, with one theme-aware treatment for both axes. */
@@ -241,10 +243,10 @@
 */
 .graph-stage {
   --graph-mode: light;
-  --graph-background: #e4ece6;
-  --graph-text: #253a3b;
-  --graph-muted: #566b62;
-  --graph-overlay: #eff4f0ed;
+  --graph-background: #ede5ce;
+  --graph-text: #171815;
+  --graph-muted: #655e50;
+  --graph-overlay: #fff7dfed;
   --graph-vignette: #64758816;
   --graph-entity: #688096;
   --graph-mention: #7891a7;
@@ -265,10 +267,10 @@
 
 .dark .graph-stage {
   --graph-mode: dark;
-  --graph-background: #142321;
-  --graph-text: #eff4f0;
-  --graph-muted: #b0c4b9;
-  --graph-overlay: #1b2d2aed;
+  --graph-background: #171815;
+  --graph-text: #fff7df;
+  --graph-muted: #b7b3a3;
+  --graph-overlay: #22231fed;
   --graph-vignette: #03050966;
   --graph-entity: #eef1f6;
   --graph-mention: #8a939c;
@@ -279,7 +281,7 @@
   --graph-project: #f5a524;
   --graph-event: #3fd18b;
   --graph-summary: #8aa0b4;
-  --graph-insight: #ffffff;
+  --graph-insight: #fffcf2;
   --graph-refines: #5b9dff;
   --graph-caused-by: #3fd18b;
   --graph-contradicts: #ff5252;
@@ -310,23 +312,23 @@
   hex read back with `getComputedStyle` off this class, redefined under `.dark`.
 */
 .org-hierarchy-stage {
-  --chart-line: #cddcd2;
-  --chart-text: #253a3b;
-  --chart-muted: #566b62;
-  --chart-node-bg: #ffffff;
-  --chart-root-bg: #ccddd1;
-  --chart-root-border: #6a9185;
+  --chart-line: #d8cfb8;
+  --chart-text: #171815;
+  --chart-muted: #655e50;
+  --chart-node-bg: #fffcf2;
+  --chart-root-bg: #d9ff43;
+  --chart-root-border: #c33727;
   --chart-stage-warn: #d97706;
   --chart-stage-critical: #dc2626;
 }
 
 .dark .org-hierarchy-stage {
-  --chart-line: #37534a;
-  --chart-text: #eff4f0;
-  --chart-muted: #b0c4b9;
-  --chart-node-bg: #1b2d2a;
-  --chart-root-bg: #2b463d;
-  --chart-root-border: #91b9a7;
+  --chart-line: #424437;
+  --chart-text: #fff7df;
+  --chart-muted: #b7b3a3;
+  --chart-node-bg: #22231f;
+  --chart-root-bg: #313623;
+  --chart-root-border: #d9ff43;
   --chart-stage-warn: #f59e0b;
   --chart-stage-critical: #ef4444;
 }
@@ -363,8 +365,8 @@
  * one place instead of in thirty class strings.
  */
 .voice-stage {
-  --voice-ground: #03040a;
-  --voice-ink: #ffffff;
+  --voice-ground: #171815;
+  --voice-ink: #fffcf2;
   /* The control bar: a pane of frosted glass over the orb. */
   --voice-surface: color-mix(in srgb, var(--voice-ink) 6%, transparent);
   --voice-edge: color-mix(in srgb, var(--voice-ink) 12%, transparent);

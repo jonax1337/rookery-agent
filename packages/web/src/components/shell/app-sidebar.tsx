@@ -155,13 +155,13 @@ export function AppSidebar({ className, ...props }: ComponentProps<typeof Sideba
                 hover background would plate itself behind the brand. A logo is
                 not navigation - the same reasoning that made the quick-create
                 row a plain Button. The classes carry the lg menu button's
-                geometry (the h-12 row, the icon square when collapsed), so
+                geometry (the brand row, the icon square when collapsed), so
                 only the highlight registration is lost, not the layout.
               */}
               <NavLink
                 to="/dashboard"
                 onClick={() => setOpenMobile(false)}
-                className="flex h-12 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden focus-visible:ring-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0!"
+                className="flex h-16 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden focus-visible:ring-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0!"
               >
                 {/*
                   The brand, not a stand-in for it. The rail collapses to icon
@@ -188,15 +188,15 @@ export function AppSidebar({ className, ...props }: ComponentProps<typeof Sideba
                 <img
                   src="/logo.svg"
                   alt="Rookery"
-                  width={524}
-                  height={150}
+                  width={960}
+                  height={288}
                   className="h-auto w-40 group-data-[collapsible=icon]:hidden dark:hidden"
                 />
                 <img
                   src="/logo-light.svg"
                   alt="Rookery"
-                  width={524}
-                  height={150}
+                  width={960}
+                  height={288}
                   className="hidden h-auto w-40 group-data-[collapsible=icon]:hidden dark:block dark:group-data-[collapsible=icon]:hidden"
                 />
               </NavLink>

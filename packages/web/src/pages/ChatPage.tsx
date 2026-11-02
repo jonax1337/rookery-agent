@@ -233,7 +233,7 @@ export function ChatPage() {
             </Blur>
             <Fade asChild delay={100}>
               <p className="max-w-sm text-center text-sm leading-relaxed text-muted-foreground">
-                A thought, a plan, or a fresh start. What’s on your mind?
+                Bring a question, a task, or a bit of chaos.
               </p>
             </Fade>
           </EmptyState>

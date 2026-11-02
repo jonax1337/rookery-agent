@@ -18,36 +18,19 @@ import { ACCENT, BRAND, glyph as baseGlyph } from '../ui/theme.js';
 /** Terminals that cannot draw box and block characters opt out with this env var. */
 export const ASCII = process.env.ROOKERY_ASCII === '1';
 
-/**
- * Semantic colours.
- *
- * Two accents carry the whole interface: brand green for anything Rookery
- * itself says, and a blue for anything a provider or a model says. The three
- * greys are a real ramp - `frost` reads as white, `muted` as secondary,
- * `faint` as chrome - which is what stops a dense transcript from turning into
- * an undifferentiated wall.
- *
- * Every step keeps the contrast its amber-era predecessor had, measured
- * against black rather than against the web app's dark green: a terminal is
- * usually darker than the app, and the ramp has to survive that.
- */
+/** Rascal accents and a warm neutral ramp; status and syntax keep semantic colors. */
 export const ui = {
-  /** Brand green: the prompt, headings, the assistant's own identity. */
+  /** Coral: the prompt, headings, the assistant's own identity. */
   accent: ACCENT,
-  /** Celadon, for the one thing on screen that should catch the eye. */
-  accentSoft: BRAND.celadon,
-  /** Frost: body text. */
-  frost: BRAND.frost,
+  /** Acid, for the one thing on screen that should catch the eye. */
+  accentSoft: BRAND.acid,
+  /** Cream: body text. */
+  frost: BRAND.cream,
   /** Secondary text: metadata, tool arguments, timings. */
-  muted: '#7E948B',
+  muted: '#B7B3A3',
   /** Chrome: borders, rules, separators. Never carries information alone. */
-  faint: '#4C6B5F',
-  /**
-   * Health, not decoration - the same three the web app aliases as
-   * `--color-status-ok`, `--color-status-warn` and `--color-status-error` in
-   * its dark theme. They stay outside the brand greens on purpose: a passing
-   * check must not be mistakable for an accent.
-   */
+  faint: '#666957',
+  /** Health and syntax colors stay distinct from brand accents. */
   ok: '#00BC7D',
   warn: '#E9C88F',
   danger: '#FF6467',

@@ -1,11 +1,12 @@
 {
   "name": "Rookery",
   "short_name": "Rookery",
+  "description": "Put your chaos to work.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#253A3B",
-  "background_color": "#EFF4F0",
+  "theme_color": "#FF4935",
+  "background_color": "#FFF7DF",
   "icons": [
     {
       "src": "icon-192.png",

@@ -1,47 +1,61 @@
-# Rookery / Atrium
+# Rookery / Rascal
 
-Atrium, concept 13, is Rookery's main identity. Two offset corners create an open room: a personal place for thinking, memory and work. The production mark preserves the selected concept's exact contours and spacing.
+**Put your chaos to work.**
 
-## Colour
+Rascal is Rookery's production identity: a sharp, cursor-carrying rook with a crooked crest, a knowing eye and a little attitude. The custom slanted wordmark carries the same angular energy.
 
-| Colour | Hex | Use |
+Open [brand-guide.html](brand-guide.html) for the visual guidelines and asset downloads.
+
+## Palette
+
+| Color | Hex | Role |
 | --- | --- | --- |
-| Evergreen | `#253A3B` | Primary logo, light-theme text and actions |
-| Eucalyptus | `#6A9185` | Supporting accents and charts |
-| Celadon | `#CCDDD1` | Selected surfaces, dark-theme primary actions |
-| Frost | `#EFF4F0` | Light background, inverse logo and dark-theme text |
-| White | `#FFFFFF` | Light cards and popovers |
+| Ink | #171815 | Logo, text, dark surfaces |
+| Coral | #FF4935 | Campaigns, light sidebar, dark-theme actions |
+| Acid | #D9FF43 | Cursor, selected states, small highlights |
+| Cream | #FFF7DF | Light ground, reversed logo |
+| White | #FFFFFF | Single-color artwork |
 
-The UI derives its surfaces, borders and muted text from this palette. Dark mode uses a deep green background (`#142321`) and elevated surfaces (`#1B2D2A`). Error and warning colours retain their meaning; memory-graph categories remain distinguishable. `colors.json` and `colors.css` are generated from `source/atrium.json`; the web app imports the CSS directly.
+The light interface uses a darker coral control tone (#C33727) for readable text and buttons. Error, warning and graph-category colors keep their functional meanings. Main text/control color pairs are checked by the brand verification script in both themes.
 
-## Typography and shape
+## Logos
 
-The wordmark is **rookery**, in Geist Mono SemiBold at -4 % tracking, exported as vector outlines by `scripts/outline-wordmark.mjs`. The mono matches the mark: flat terminals and an even stroke against the same orthogonal geometry. The interface sets text in Geist, headings in Bricolage Grotesque and code, timestamps and metrics in Geist Mono. All three arrive as @fontsource packages and are bundled by the web build, so no font provider is contacted at runtime.
+All SVG logos contain editable vector paths: no embedded bitmaps, live text, external fonts, gradients or filters. The mascot has three traced color layers. The wordmark is custom outlined artwork, not a font.
 
-The interface uses 2 px small details, 4 px buttons and fields, 6 px containers, and 8 px cards and chat composers. Badges and chips use capsule shapes. Composer controls follow the standard 4 px button radius. Composer menus share a 4 px corner radius, including the model picker. Radio buttons, switches and status dots retain their functional circular forms. The logo's 45-degree cuts belong to the artwork rather than clipping controls or focus rings.
+- Horizontal: logo.svg and logo.png.
+- Reversed: logo-light.svg and logo-light.png, for Ink backgrounds.
+- Stacked: logo-stacked.svg and logo-stacked-light.svg, with matching PNGs.
+- Separate mark and wordmark: mark.svg and wordmark.svg, with inverse cuts and PNGs.
+- Single color: -mono.svg inherits currentColor when embedded inline; -white.svg is solid white. Matching PNGs are included.
+- Small marks: mark-small.svg and mark-small-light.svg, checked from 16 to 48 px.
+- App/browser: app-icon.svg, favicon.svg, favicon.ico, PNG favicons, Apple touch icon and 192/512/1024 px icons.
 
-## Assets
+Keep at least one eighth of the square mark width clear around the artwork. Use the horizontal logo at 160 px or wider, the wordmark at 120 px or wider, and the mark at 24 px or larger where possible. The 16 px cut is for favicons. Keep the beak, eye and cursor intact; do not mirror, stretch or add effects to the everyday logo.
 
-| Use | Files |
-| --- | --- |
-| Horizontal | `logo.svg`, `logo-light.svg`, transparent `logo.png`, `logo-light.png` |
-| Stacked | `logo-stacked.svg`, `logo-stacked-light.svg` |
-| Mark | `mark.svg`, `mark-light.svg` |
-| Small mark | `mark-small.svg`, `mark-small-light.svg` - the same tested silhouette |
-| Monochrome / white | `logo-mono.svg`, `mark-mono.svg`, `logo-white.svg`, `mark-white.svg` |
-| Wordmark | `wordmark.svg`, `wordmark-light.svg` |
-| App icons | `app-icon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
-| Browser | `favicon.svg`, `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png` |
-| Overview | `preview.png`, `colors.css`, `colors.json` |
+## Campaign artwork
 
-Use the regular logo on light surfaces and the Frost inverse on dark surfaces. Monochrome SVGs inherit `currentColor` when embedded inline. Keep proportions and openings intact, with at least a quarter of the mark canvas width as clear space. Use the horizontal logo at 160 px or wider. Marks are checked at 16, 24, 32 and 48 px. Avoid gradients, shadows, outlines or repositioned corners.
+banner.png is the full 2172 × 724 README/campaign artwork: oversized bird on the left, rough printed transition, wordmark and Acid slogan. banner.webp is the lighter web export. social-card.png is a 1200 × 630 sharing image built from the vector masters. The rough grain is intentional campaign artwork; small logos use clean contours.
 
-## Build and verification
+## Typography and voice
 
-`source/atrium.json` contains the geometry, outlined wordmark and palette. `source/atrium-approved.svg` preserves the selected mark for regression checks. Re-cut the wordmark with `npm run wordmark` after changing its face, weight, size or tracking in `source/atrium.json`; the outlines are generated from the @fontsource copy of the face, never from a system font.
+The logo uses its own custom outlined lettering. Bricolage Grotesque supplies characterful headings; Geist carries reading and controls; Geist Mono carries code and numeric details. The web app bundles these fonts locally. The kit includes Latin WOFF2 copies of all three faces, with their SIL Open Font Licenses.
 
-The repository tracks the current brand source, generated assets and verification scripts. Local design explorations (`concepts/`), superseded artwork (`archive/`) and ZIP handoffs are kept outside version control.
+Speak like a clever accomplice: clear, capable, lightly cheeky. Useful actions stay explicit: New conversation, Create task, Try again. The mischief belongs in the welcome and campaigns. Failures remain direct and helpful.
 
-From `branding/`, run `npm ci --ignore-scripts`, `npm run build`, then `npm test`. The build copies logos, icons and the manifest to `packages/web/public/`. Run `npm run build -w @rookery/web` from the repository root to update the served UI.
+## Authoring and verification
 
-Checks cover vector rendering, exact agreement with the approved Atrium silhouette at multiple sizes, unclipped edges, matching public copies, platform icons, the wordmark's source face and accessible text/control contrast in both themes.
+From the repository root, install workspace dependencies with npm ci and branding dependencies with npm ci --prefix branding. Then:
+
+```powershell
+npm run build --prefix branding
+npm test --prefix branding
+npm run build -w @rookery/web
+```
+
+source/rascal.json contains the editable vector contours and palette. source/rascal-approved.svg preserves the checked mascot. The source/rascal folder contains the generated mascot, wordmark, banner, concept reference and exact image-generation prompts.
+
+The exported kit also builds on its own: run npm ci, npm run build and npm test inside the extracted kit. ui-tokens.css preserves the app token pairs for those checks. Normal builds require Node.js only. To re-trace the raster masters, install requirements-vectorize.txt with Python, then run npm run vectorize --prefix branding. This authoring step uses [VTracer](https://github.com/visioncortex/vtracer); it is not a web-app dependency. Inspect the result before replacing the checked master.
+
+The generator synchronizes app assets into packages/web/public. Brand checks cover vector-only artwork, the checked mascot at small sizes, unclipped bounds, public copies, icons, banner proportions and theme contrast.
+
+Original campaign, mascot and wordmark masters were created with the built-in image generator, then the logo masters were reduced to flat colors and traced into SVG contours. The campaign remains a bitmap so its printed texture is preserved.

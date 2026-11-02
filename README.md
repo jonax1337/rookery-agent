@@ -1,6 +1,5 @@
 <p align="center">
-  <img src="branding/logo.png#gh-light-mode-only" alt="Rookery" width="260" height="74">
-  <img src="branding/logo-light.png#gh-dark-mode-only" alt="Rookery" width="260" height="74">
+  <img src="branding/banner.png" alt="Rookery. Put your chaos to work." width="1280">
 </p>
 
 <p align="center">

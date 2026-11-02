@@ -48,20 +48,13 @@ const STATUS_DETAIL: Record<ConnectionStatus, string> = {
   connecting: 'Connecting to the server',
 };
 
-const STATUS_TONE: Record<ConnectionStatus, string> = {
-  online: 'text-status-ok',
-  offline: 'text-destructive',
-  connecting: 'text-status-warn',
-};
-
 /**
  * The sidebar's footer: who the app is and whether it is reachable.
  *
  * The markup is dashboard-01's `nav-user` - the same `size="lg"` trigger with
  * an avatar, two lines and an ellipsis - but the content is the only account
- * Rookery has: itself. The block's avatar image is gone (it loads a file that
- * does not exist here); in its place the assistant wears the voice orb, which
- * turns violet while it is thinking.
+ * Rookery has: itself. The assistant wears the Rascal mark, which pulses while
+ * a turn is running.
  *
  * The old sidebar showed a green dot and one sentence and nothing else; the
  * menu behind it now holds what used to be scattered - provider quotas, the
@@ -101,7 +94,7 @@ export function NavStatus() {
               <AssistantAvatar busy={chat.busy} label={assistantName} />
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{assistantName}</span>
-                <span className={cn('mt-1 flex items-center gap-1.5 text-xs', STATUS_TONE[status])}>
+                <span className="mt-1 flex items-center gap-1.5 text-xs text-sidebar-foreground">
                   <StatusDot status={status} />
                   {/* The one label here that changes on its own; RotatingText
                       slides it over whenever the connection state flips. */}

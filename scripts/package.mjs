@@ -36,7 +36,7 @@ for (const entry of await readdir(resolve(out, 'packages'), { recursive: true, w
 }
 await mkdir(resolve(out, 'scripts'), { recursive: true });
 for (const script of ['rookery.mjs', 'updater.mjs']) await cp(resolve(root, 'scripts', script), resolve(out, 'scripts', script));
-for (const file of ['README.md', 'LICENSE', 'docs/migration.md', 'docs/updates.md']) {
+for (const file of ['README.md', 'LICENSE', 'docs/migration.md', 'docs/updates.md', 'branding/banner.png']) {
   await mkdir(dirname(resolve(out, file)), { recursive: true });
   await cp(resolve(root, file), resolve(out, file));
 }
@@ -47,7 +47,7 @@ await writeFile(resolve(out, 'package.json'), JSON.stringify({
   homepage: 'https://github.com/jonax1337/rookery-agent#readme',
   bugs: { url: 'https://github.com/jonax1337/rookery-agent/issues' },
   bin: { rookery: 'scripts/rookery.mjs', rk: 'scripts/rookery.mjs' },
-  files: ['packages/*/dist', 'packages/*/package.json', 'scripts/rookery.mjs', 'scripts/updater.mjs', 'docs/migration.md', 'docs/updates.md'],
+  files: ['packages/*/dist', 'packages/*/package.json', 'scripts/rookery.mjs', 'scripts/updater.mjs', 'docs/migration.md', 'docs/updates.md', 'branding/banner.png'],
   dependencies,
 }, null, 2) + '\n');
 console.log(`Standalone package ready: ${out}`);
