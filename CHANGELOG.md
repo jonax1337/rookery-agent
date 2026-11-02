@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0
+
+### Changed
+
+- Rookery now uses the Rascal identity: a cursor-carrying rook, custom slanted wordmark, and Coral, Acid, Ink and Cream palette.
+- Applied the identity across light and dark web themes, navigation, assistant avatars, the voice stage and both terminal interfaces.
+- Replaced README artwork, app icons, favicons and social-sharing imagery. Campaign banners stay in documentation and sharing assets.
+
+### Added
+
+- A complete brand kit with editable SVG logos, transparent PNG variants, original artwork, font licenses and visual guidelines.
+- Reproducible asset builds, optional raster-to-vector authoring, and checks for logo geometry, small icons and interface contrast.
+- The README banner is included in the standalone npm package.
+
 ## 0.5.4
 
 ### Security
