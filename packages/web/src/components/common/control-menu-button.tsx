@@ -74,7 +74,7 @@ export function ControlMenuButton({
       {chevron && (
         // Animates on hover of its wrapper span - the button base `[&_svg]:pointer-events-none` mutes only the svg, not the span.
         <ChevronDownIcon
-          className="size-3.5 opacity-60"
+          className="size-3.5 opacity-80"
         />
       )}
     </Button>

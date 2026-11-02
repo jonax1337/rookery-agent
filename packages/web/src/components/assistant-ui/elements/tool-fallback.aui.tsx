@@ -174,7 +174,7 @@ function ToolFallbackTrigger({
       <Icon
         data-slot="tool-fallback-trigger-icon"
         className={cn(
-          "aui-tool-fallback-trigger-icon size-3.5 shrink-0 opacity-60",
+          "aui-tool-fallback-trigger-icon size-3.5 shrink-0",
           isCancelled && "text-muted-foreground",
           isRunning && "motion-safe:animate-spin [animation-duration:0.6s]",
         )}

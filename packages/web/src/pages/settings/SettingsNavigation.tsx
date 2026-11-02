@@ -48,7 +48,7 @@ export function SettingsSidebar({
                       <entry.icon />
                       <span>{entry.label}</span>
                       {entry.href ? (
-                        <ExternalLinkIcon className="ml-auto size-3.5 text-muted-foreground" />
+                        <ExternalLinkIcon className="ml-auto size-3.5 opacity-80" />
                       ) : null}
                     </SidebarMenuButton>
                   </SidebarMenuItem>

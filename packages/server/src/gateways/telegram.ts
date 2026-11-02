@@ -6,7 +6,6 @@ import {
   isAudible,
   missingGatewaySettings,
   nextGatewayAction,
-  notificationReadCallbackData,
   notificationReadDoneCallbackData,
   providerQuota,
   questionCallbackData,
@@ -83,22 +82,9 @@ const ALLOWED_UPDATES = ['message', 'callback_query'];
  */
 
 /**
- * The button as it is drawn under a fresh notification push.
- *
- * The label is an *invitation*, not a state, and the difference is the whole
- * point: the first version read "✓ Read" both before and after the tap, so
- * the button did change and nobody could see it. A button says what tapping
- * it will do; what it did belongs to `notificationReadDone` below.
- *
- * Exported so `push.ts` can ask for it without knowing what goes on a
- * button: the wording stays in the one file that also draws the rest.
- */
-export function notificationReadKeyboard(notificationId: string): TelegramInlineKeyboard {
-  return [[{ text: 'Mark as read', callbackData: notificationReadCallbackData(notificationId) }]];
-}
-
-/**
- * The same button, spent: a statement, with the time it happened.
+ * A read button under an older push, spent: a statement, with the time it
+ * happened. New pushes carry no button any more, but the ones already on the
+ * phone still answer a tap.
  *
  * The clock is the server's own, because that is the room the user is in -
  * Telegram tells a bot nothing about the phone's time zone.

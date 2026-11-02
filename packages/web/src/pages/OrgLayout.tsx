@@ -250,7 +250,7 @@ function OrgTabList({ org }: { org: OrgState }) {
   };
 
   return (
-    <TabsList className="**:data-[slot=badge]:size-5 **:data-[slot=badge]:bg-muted-foreground/30 **:data-[slot=badge]:px-1">
+    <TabsList className="**:data-[slot=badge]:h-5 **:data-[slot=badge]:min-w-5 **:data-[slot=badge]:bg-muted-foreground/20 **:data-[slot=badge]:px-1.5">
       <TabsTrigger value={OVERVIEW_VALUE} asChild>
         <NavLink to="/org" end>
           Overview

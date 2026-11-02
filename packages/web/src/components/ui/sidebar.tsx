@@ -472,7 +472,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         className
       )}
       {...props}
@@ -696,7 +696,9 @@ function SidebarMenuBadge({
         // motion highlight it rides on, and its opaque background then paints
         // straight over this badge - the count vanished on exactly the entry
         // you were standing on. The badge has to outrank the thing it sits in.
-        "pointer-events-none absolute right-1 z-10 flex h-5 min-w-5 items-center justify-center rounded-md px-1 numeric text-xs font-medium text-sidebar-foreground select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        // The same highlight wraps the button, so `peer-*` never sees it: the
+        // active and hover colours are read from the menu item instead.
+        "pointer-events-none absolute right-1 z-10 flex h-5 min-w-5 items-center justify-center rounded-md px-1 numeric text-xs font-medium text-sidebar-foreground select-none group-data-[collapsible=icon]:hidden group-hover/menu-item:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 group-has-data-[active=true]/menu-item:text-sidebar-accent-foreground",
         className
       )}
       {...props}

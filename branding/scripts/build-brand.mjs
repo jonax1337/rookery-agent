@@ -33,9 +33,28 @@ for (const [suffix, inverse, mono] of [
   assets['logo-stacked'+suffix+'.svg'] = svg(500, 520, stacked(inverse, mono));
   if (!mono) assets['mark-small'+suffix+'.svg'] = svg(256, 256, mark(inverse));
 }
-const icon = rounded => svg(256, 256, '<rect width="256" height="256" rx="'+(rounded ? 32 : 0)+'" fill="'+colors.coral+'"/>'+group(mark(), 'translate(8 8) scale(.9375)'));
-assets['app-icon.svg'] = icon(true);
-assets['favicon.svg'] = icon(true);
+// App icons carry no background: a Coral contour with an Ink edge keeps Rascal legible on any surface.
+function silhouette(fill, width) {
+  const [ink] = source.mark.layers.find(layer => layer.role === 'ink').paths;
+  const [cursor] = source.mark.layers.find(layer => layer.role === 'acid').paths;
+  const outline = ink.d.split(/(?=M)/)[0];
+  return group('<g fill="'+fill+'" stroke="'+fill+'" stroke-width="'+width+'" stroke-linejoin="round">'
+    +'<path d="'+outline+'" transform="'+ink.transform+'"/><path d="'+cursor.d+'" transform="'+cursor.transform+'"/></g>', source.mark.transform);
+}
+async function outlinedIcon(contour) {
+  const body = silhouette(colors.ink, contour * 1.5) + silhouette(colors.coral, contour) + mark();
+  const probe = '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-64 -64 384 384">'+body+'</svg>';
+  const { info } = await sharp(Buffer.from(probe)).trim().toBuffer({ resolveWithObject: true });
+  const unit = 384 / 1024, margin = 4;
+  const [x, y, w, h] = [info.trimOffsetLeft, info.trimOffsetTop, info.width, info.height].map(v => Math.abs(v) * unit);
+  const scale = (256 - 2 * margin) / Math.max(w, h);
+  const [cx, cy] = [x - 64 + w / 2, y - 64 + h / 2];
+  return svg(256, 256, group(body, 'translate(128 128) scale('+scale.toFixed(4)+') translate('+(-cx).toFixed(2)+' '+(-cy).toFixed(2)+')'));
+}
+assets['app-icon.svg'] = await outlinedIcon(100);
+// The favicon gets a bolder contour so it still separates from the tab bar at 16 px.
+assets['favicon.svg'] = await outlinedIcon(170);
+const icon = () => assets['app-icon.svg'];
 for (const [name, data] of Object.entries(assets)) await write(name, data);
 for (const suffix of ['', '-light', '-mono', '-white']) {
   for (const name of ['logo', 'mark', 'wordmark', 'logo-stacked']) {
@@ -43,7 +62,9 @@ for (const suffix of ['', '-light', '-mono', '-white']) {
   }
 }
 for (const [name, size] of [['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512], ['icon-1024.png', 1024]]) {
-  await sharp(Buffer.from(icon(false))).resize(size, size).png().toFile(path.join(root, name));
+  // iOS fills transparent touch icons with black anyway; Ink makes that explicit.
+  const image = sharp(Buffer.from(icon())).resize(size, size);
+  await (name === 'apple-touch-icon.png' ? image.flatten({ background: colors.ink }) : image).png().toFile(path.join(root, name));
 }
 const frames = [];
 for (const size of [16, 32, 48, 256]) {

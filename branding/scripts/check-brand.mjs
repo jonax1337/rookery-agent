@@ -94,10 +94,10 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
   for (const [foreground, background, minimum] of [
     ['foreground', 'background', 4.5], ['card-foreground', 'card', 4.5],
     ['muted-foreground', 'background', 4.5], ['muted-foreground', 'muted', 4.5],
-    ['primary-foreground', 'primary', 4.5], ['accent-foreground', 'accent', 4.5],
+    ['primary-foreground', 'primary', 4.5], ['primary-foreground', 'primary-hover', 4.5], ['accent-foreground', 'accent', 4.5],
     ['sidebar-foreground', 'sidebar', 4.5], ['input', 'background', 3], ['input', 'card', 3],
     ['ring', 'background', 3],
-    ['sidebar-primary-foreground', 'sidebar-primary', 4.5],
+    ['sidebar-primary-foreground', 'sidebar-primary', 4.5], ['sidebar-primary-foreground', 'sidebar-primary-hover', 4.5],
     ['sidebar-accent-foreground', 'sidebar-accent', 4.5], ['sidebar-ring', 'sidebar', 3],
   ]) {
     const a = luminance(theme, `--${foreground}`), b = luminance(theme, `--${background}`);

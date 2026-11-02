@@ -683,16 +683,13 @@ export class CronScheduler extends EventEmitter {
 }
 
 function outcomeNotice(job: CronJob, runId: string, outcome: CronRunOutcome, source?: string): NotifyUserInput {
-  const when = new Date().toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
-  // Why it ran at all: the expression when the clock asked, and the name of
-  // whatever happened when something else did. An event-only job has no
-  // expression to quote, so quoting one would be an invention.
-  const because = source ? 'fired by ' + source : job.schedule ? describeCron(job.schedule) : 'on events';
+  // The result is the message. When it ran is the notification's own time,
+  // and why it ran is the schedule page's business - repeating both above
+  // every result only pushed the part the user wants further down.
   const body =
     outcome.status === 'done'
-      ? 'Completed at ' + when + ' (' + because + '). Result: ' +
-        (clip(outcome.result ?? '', NOTICE_BUDGET) || '(no text)')
-      : 'Failed at ' + when + ' (' + because + '): ' + (outcome.error ?? 'unknown error');
+      ? clip(outcome.result ?? '', NOTICE_BUDGET) || '(no text)'
+      : (source ? 'Fired by ' + source + ': ' : '') + (outcome.error ?? 'unknown error');
   const byAgent = job.kind === 'agent' && Boolean(job.agentId);
   return {
     orgId: job.orgId,

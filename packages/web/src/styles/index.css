@@ -45,6 +45,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -64,6 +65,7 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary-hover: var(--sidebar-primary-hover);
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
@@ -97,11 +99,13 @@
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: #c33727;
+  /* Filled actions get a hover tone of their own: an opacity step would wash the label out. */
+  --primary-hover: #a52d1f;
   --primary-foreground: var(--rookery-cream);
   --secondary: #ede5ce;
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: #655e50;
+  --muted-foreground: #575043;
   --accent: var(--rookery-acid);
   --accent-foreground: var(--rookery-ink);
   --destructive: #b32234;
@@ -116,6 +120,7 @@
   --sidebar: var(--rookery-coral);
   --sidebar-foreground: var(--rookery-ink);
   --sidebar-primary: var(--rookery-ink);
+  --sidebar-primary-hover: #3b3c35;
   --sidebar-primary-foreground: var(--rookery-cream);
   --sidebar-accent: var(--rookery-ink);
   --sidebar-accent-foreground: var(--rookery-acid);
@@ -131,8 +136,10 @@
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--rookery-coral);
+  --primary-hover: #ff6e5c;
   --primary-foreground: var(--rookery-ink);
-  --secondary: #2c2d27;
+  /* One clear step above the card, so pressed toggles and selected ranges read as selected. */
+  --secondary: #35362f;
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
   --muted-foreground: #b7b3a3;
@@ -150,6 +157,7 @@
   --sidebar: #121310;
   --sidebar-foreground: var(--rookery-cream);
   --sidebar-primary: var(--rookery-coral);
+  --sidebar-primary-hover: #ff6e5c;
   --sidebar-primary-foreground: var(--rookery-ink);
   --sidebar-accent: var(--rookery-acid);
   --sidebar-accent-foreground: var(--rookery-ink);

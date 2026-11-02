@@ -28,7 +28,7 @@ All SVG logos contain editable vector paths: no embedded bitmaps, live text, ext
 - Separate mark and wordmark: mark.svg and wordmark.svg, with inverse cuts and PNGs.
 - Single color: -mono.svg inherits currentColor when embedded inline; -white.svg is solid white. Matching PNGs are included.
 - Small marks: mark-small.svg and mark-small-light.svg, checked from 16 to 48 px.
-- App/browser: app-icon.svg, favicon.svg, favicon.ico, PNG favicons, Apple touch icon and 192/512/1024 px icons.
+- App/browser: app-icon.svg, favicon.svg, favicon.ico, PNG favicons, Apple touch icon and 192/512/1024 px icons. They have no background: Rascal carries one wide, smooth Coral contour with a thin Ink edge, so the icon reads on light, dark and Coral surfaces alike, down to 16 px; the Apple touch icon sits on Ink because iOS fills transparency with black anyway.
 
 Keep at least one eighth of the square mark width clear around the artwork. Use the horizontal logo at 160 px or wider, the wordmark at 120 px or wider, and the mark at 24 px or larger where possible. The 16 px cut is for favicons. Keep the beak, eye and cursor intact; do not mirror, stretch or add effects to the everyday logo.
 

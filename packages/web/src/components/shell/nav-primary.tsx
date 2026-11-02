@@ -61,7 +61,7 @@ export function NavPrimary() {
                       newConversation();
                       setOpenMobile(false);
                     }}
-                    className="min-w-0 flex-1 justify-start gap-2 bg-sidebar-primary px-2 text-sidebar-primary-foreground transition-[width,height,padding,background-color,color] duration-200 ease-linear hover:bg-sidebar-primary/90 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+                    className="min-w-0 flex-1 justify-start gap-2 bg-sidebar-primary px-2 text-sidebar-primary-foreground transition-[width,height,padding,background-color,color] duration-200 ease-linear hover:bg-sidebar-primary-hover group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
                   >
                     <PlusIcon className="size-4" />
                     <span className="group-data-[collapsible=icon]:hidden">

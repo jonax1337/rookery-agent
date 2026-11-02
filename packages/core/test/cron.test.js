@@ -570,7 +570,7 @@ test('cron: an event fires a run that records the trigger and what caused it', a
   const inbox = store.org.listNotifications({ orgId, unread: true });
   assert.equal(inbox.length, 1);
   assert.match(inbox[0].title, /Schedule "Mail watcher" completed/);
-  assert.match(inbox[0].body, /fired by imap:work/, 'the note says why it ran, not which expression it does not have');
+  assert.doesNotMatch(inbox[0].body, /fired by|Completed at|Result:/, 'a successful run is its output, with nothing stacked on top');
   assistant.close();
 });
 

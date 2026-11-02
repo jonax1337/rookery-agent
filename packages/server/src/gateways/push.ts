@@ -2,7 +2,7 @@ import { inQuietHours, notificationPushAllowed, pushRecipients, splitMessage } f
 import type { AgentEvent, MemoryLearnedEvent, Notification, NotifyEvent, TelegramPushConfig } from '@rookery/core';
 import type { ServerContext } from '../context.js';
 import type { MessageOrigin } from './threads.js';
-import { notificationReadKeyboard, type GatewayHandle } from './telegram.js';
+import type { GatewayHandle } from './telegram.js';
 import type { TelegramInlineKeyboard } from './telegram-api.js';
 
 /**
@@ -157,6 +157,17 @@ function notificationBody(body: string): string {
 }
 
 /** Title, a blank line, the body - or the title alone when there is no body. */
+/**
+ * A schedule result leads with the job's name and nothing else: the clock
+ * says it is a schedule, and the output underneath is what the user came for.
+ * Only a failure earns a word more.
+ */
+function scheduleHead(title: string): string {
+  const [, name, outcome] = /^Schedule "(.+)" (completed|failed)$/.exec(title.trim()) ?? [];
+  if (!name) return oneLine(title, 200);
+  return oneLine(name, 120) + (outcome === 'failed' ? ' – failed' : '');
+}
+
 function withBody(head: string, body: string): string {
   const text = notificationBody(body);
   return text ? head + '\n\n' + text : head;
@@ -680,7 +691,7 @@ export function attachGatewayPush(context: ServerContext, gateway: GatewayHandle
     const title = oneLine(notification.title, 200);
     switch (notification.kind) {
       case 'schedule':
-        return withBody('⏰ ' + title, notification.body);
+        return withBody('⏰ ' + scheduleHead(notification.title), notification.body);
       case 'question': {
         const task = notification.taskId ? assistant.store.org.getTask(notification.taskId) : null;
         const head = task
@@ -735,10 +746,6 @@ export function attachGatewayPush(context: ServerContext, gateway: GatewayHandle
         ...(notification.kind === 'schedule' && notification.sessionId ? { sessionId: notification.sessionId } : {}),
         ...(notification.body.trim() ? { snippet: notification.body } : {}),
       },
-      // The read receipt Telegram does not give. Having read it on the phone
-      // is worth nothing to the web inbox unless it is said out loud, and a
-      // tap is the only place the user can say it.
-      keyboard: notificationReadKeyboard(notification.id),
     });
   };
 

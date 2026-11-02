@@ -306,7 +306,7 @@ function ModelSelectorTrigger({
           className={cn("w-fit justify-between gap-2", className)}
         >
           {children ?? <ModelSelectorValue />}
-          <ChevronDownIcon className="size-4 opacity-50" />
+          <ChevronDownIcon className="size-4 opacity-80" />
         </Button>
       )}
     </PopoverTrigger>

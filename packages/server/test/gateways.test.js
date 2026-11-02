@@ -13,7 +13,6 @@ import {
   looksSignedOut,
   mergeFinalText,
   notificationReadDone,
-  notificationReadKeyboard,
   questionForOrigin,
 } from '../dist/gateways/telegram.js';
 import { toTelegramHtml } from '../dist/gateways/markdown.js';
@@ -210,7 +209,7 @@ test('each kind reads as what it is, and a schedule of any agent gets through', 
   await settle();
 
   assert.equal(sent.length, 5, 'sleep is off by default, everything else here is on');
-  assert.match(sent[0], /^⏰ Schedule "Nightly" completed\n\nResult: all green$/);
+  assert.match(sent[0], /^⏰ Nightly\n\nResult: all green$/, 'a schedule leads with its name, then straight to the output');
   assert.match(sent[1], /^❓ Pat asks about task “Ship the release”:\n\nWhich branch\?\n\nReply to this message to answer\.$/);
   assert.match(sent[2], /^❌ Task "Clean the backlog" failed/);
   assert.match(sent[3], /^✅ Task "Write the notes" is done/);
@@ -300,7 +299,7 @@ test('no double push: a schedule or task notification replaces the bare cron and
   assistant.emit('cron', { type: 'cron', job, run: { id: 'run-1', status: 'done', result: 'ok' } });
   await settle();
   assert.equal(sent.length, 1, 'the schedule result is the push; "Schedule completed" on top would be a second');
-  assert.match(sent[0], /^⏰ Schedule "Nightly" completed/);
+  assert.match(sent[0], /^⏰ Nightly(\n|$)/, 'the job name, no "Schedule … completed" in front');
 
   // A silent run has no notification: push.cron still speaks for it.
   assistant.emit('cron', { type: 'cron', job, run: { id: 'run-2', status: 'done', result: '[SILENT]' } });
@@ -375,7 +374,7 @@ test('a long notification reaches the phone whole, and a huge one is cut honestl
   assert.match(cut, /The rest of this notification is in your inbox\.$/);
 });
 
-test('a pushed notification carries the read button, once, under its last piece', async (t) => {
+test('a pushed notification carries no read button, however many pieces it is split into', async (t) => {
   const config = structuredClone(DEFAULT_CONFIG);
   config.gateways.telegram.allowedUserIds = [7];
   Object.assign(config.gateways.telegram.push, { enabled: true, quietFrom: '00:00', quietUntil: '00:00', maxPerHour: 0 });
@@ -394,11 +393,8 @@ test('a pushed notification carries the read button, once, under its last piece'
   await settle();
 
   assert.ok(sent.length > 1, 'this notification should have been split into several messages');
-  const withButton = sent.filter((message) => message.keyboard);
-  assert.equal(withButton.length, 1, 'the button belongs under the notification once, not under every piece');
-  assert.equal(sent.at(-1).keyboard, withButton[0].keyboard, 'and under the last piece, not the first');
-  // The notification's own id travels on the button: a tap has to name what it marks.
-  assert.deepEqual(withButton[0].keyboard, [[{ text: 'Mark as read', callbackData: 'notif:read:n-42' }]]);
+  // The "Mark as read" button was dropped on request: the inbox keeps its own read state.
+  assert.equal(sent.filter((message) => message.keyboard).length, 0, 'no piece carries a button');
   // And every piece is filed under it, so a reply to any of them finds it.
   for (const message of sent) {
     assert.equal(message.origin.kind, 'notification');
@@ -406,17 +402,12 @@ test('a pushed notification carries the read button, once, under its last piece'
   }
 });
 
-test('the read button looks different after it has been pressed', () => {
-  // The first version read "✓ Read" in both states. The button did change -
-  // it just changed into itself, so from the phone nothing had happened.
-  const before = notificationReadKeyboard('n-42')[0][0];
+test('a read button still on the phone from an older push says what it did when tapped', () => {
+  // New pushes carry no button, but older messages still do, and their taps
+  // are answered: the spent button states what was done and when.
   const after = notificationReadDone(Date.parse('2026-09-15T22:47:00'))[0][0];
-  assert.notEqual(before.text, after.text, 'a pressed button that reads like an unpressed one is not feedback');
-  assert.match(before.text, /^Mark as read$/, 'before the tap the label says what tapping does');
-  assert.match(after.text, /^✓ Read at \d{1,2}[:.]\d{2}/, 'after it, what was done and when');
-  // And a second tap is answered rather than written again.
-  assert.notEqual(before.callbackData, after.callbackData);
-  assert.equal(readCallbackData(before.callbackData).kind, 'notification-read');
+  assert.match(after.text, /^✓ Read at \d{1,2}[:.]\d{2}/, 'after the tap, what was done and when');
+  assert.equal(readCallbackData('notif:read:n-42').kind, 'notification-read');
   assert.equal(readCallbackData(after.callbackData).kind, 'notification-read-done');
 });
 
