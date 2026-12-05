@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+### Fixed
+
+- An update is offered only once npm can actually deliver the new package. Right after a release, npm names the new version minutes before its download works; installing in that window failed and rolled back.
+
 ## 0.7.0
 
 ### Changed
