@@ -2,69 +2,79 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { openSync } from 'fontkit';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const source = JSON.parse(await fs.readFile(path.join(root, 'source/rascal.json'), 'utf8'));
+const source = JSON.parse(await fs.readFile(path.join(root, 'source/riso.json'), 'utf8'));
 const { colors, slogan } = source;
+const artColors = { ...colors, ...source.markColors };
 const write = (name, data) => fs.writeFile(path.join(root, name), data);
-const svg = (w, h, body) => '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Rookery"><title>Rookery</title>'+body+'</svg>\n';
+const svg = (w, h, body, defs = '') => '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Rookery"><title>Rookery</title>'+(defs ? '<defs>'+defs+'</defs>' : '')+body+'</svg>\n';
 const group = (body, transform) => '<g transform="'+transform+'">'+body+'</g>';
+const paths = layer => layer.paths.map(p => '<path d="'+p.d+'"'+(p.transform ? ' transform="'+p.transform+'"' : '')+'/>').join('');
+const layer = (art, role) => art.layers.find(l => l.role === role);
+const artScale = art => Number(art.transform.match(/scale\(([\d.]+)\)/)[1]);
+/** Lowest alpha the image generator gives a pixel it means to be opaque. */
+const GENERATOR_OPAQUE_ALPHA = 248;
 
-function artwork(art, inverse = false, mono) {
-  const fills = { ...colors, ...(inverse ? { ink: colors.cream, cream: colors.ink } : {}) };
-  return group(art.layers.filter(layer => !mono || layer.role === 'ink').map(layer =>
-    '<g fill="'+(mono ?? fills[layer.role])+'">'+layer.paths.map(p =>
-      '<path d="'+p.d+'"'+(p.transform ? ' transform="'+p.transform+'"' : '')+'/>'
-    ).join('')+'</g>'
-  ).join(''), art.transform);
+/** The rook in its own colours, exactly as the approved master draws it. */
+function colored(art) {
+  return group(art.layers.map(l => '<g fill="'+artColors[l.role === 'silhouette' ? 'ink' : l.role]+'">'+paths(l)+'</g>').join(''), art.transform);
 }
-const mark = (inverse = false, mono) => artwork(source.mark, inverse, mono);
-const word = (inverse = false, mono) => artwork(source.wordmark, inverse, mono);
-const lockup = (inverse, mono) => group(mark(inverse, mono), 'translate(8 16)') + group(word(inverse, mono), 'translate(300 4) scale(.64)');
-const stacked = (inverse, mono) => group(mark(inverse, mono), 'translate(122 16)') + group(word(inverse, mono), 'translate(22 300) scale(.456)');
+/**
+ * For dark grounds the rook keeps its colours and gets a paper sticker edge,
+ * the way the riso sticker sheet cuts it: an ink-on-ink head would vanish.
+ */
+function stickered(art, width = 14) {
+  const stroke = (width / artScale(art)).toFixed(2);
+  return group('<g fill="'+colors.paper+'" stroke="'+colors.paper+'" stroke-width="'+stroke+'" stroke-linejoin="round">'+paths(layer(art, 'silhouette'))+'</g>', art.transform) + colored(art);
+}
+/** One colour: the silhouette with the face patch and the eye knocked out through a mask, the pupil left standing. */
+function single(art, id, fill) {
+  const holes = ['face', 'white'].filter(role => layer(art, role)).map(role => '<g fill="#000">'+paths(layer(art, role))+'</g>').join('');
+  const pupils = '<g fill="#fff">'+paths(layer(art, 'ink'))+'</g>';
+  const mask = '<mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">'+group('<g fill="#fff">'+paths(layer(art, 'silhouette'))+'</g>'+holes+pupils, art.transform)+'</mask>';
+  return { defs: mask, body: '<rect width="256" height="256" fill="'+fill+'" mask="url(#'+id+')"/>' };
+}
+function markArt(art, variant, id) {
+  if (variant === '') return { defs: '', body: colored(art) };
+  if (variant === '-light') return { defs: '', body: stickered(art) };
+  return single(art, id, variant === '-mono' ? 'currentColor' : '#FFFFFF');
+}
+const wordFill = { '': colors.ink, '-light': colors.paper, '-mono': 'currentColor', '-white': '#FFFFFF' };
+const word = variant => group('<g fill="'+wordFill[variant]+'">'+paths(source.wordmark.layers[0])+'</g>', source.wordmark.transform);
+const W = source.wordmark;
+
 const assets = {};
-for (const [suffix, inverse, mono] of [
-  ['', false, undefined], ['-light', true, undefined], ['-mono', false, 'currentColor'], ['-white', false, '#FFFFFF'],
-]) {
-  assets['logo'+suffix+'.svg'] = svg(960, 288, lockup(inverse, mono));
-  assets['mark'+suffix+'.svg'] = svg(256, 256, mark(inverse, mono));
-  assets['wordmark'+suffix+'.svg'] = svg(1000, source.wordmark.height, word(inverse, mono));
-  assets['logo-stacked'+suffix+'.svg'] = svg(500, 520, stacked(inverse, mono));
-  if (!mono) assets['mark-small'+suffix+'.svg'] = svg(256, 256, mark(inverse));
+for (const variant of ['', '-light', '-mono', '-white']) {
+  const mark = markArt(source.mark, variant, 'rook-mark');
+  const small = markArt(source.markSmall, variant, 'rook-small');
+  // Lockups: the 256-unit mark beside or above the outlined wordmark, with room for the sticker edge.
+  const lockupWidth = 296 + W.width + 8, lockupHeight = 288;
+  assets['logo'+variant+'.svg'] = svg(lockupWidth, lockupHeight, group(mark.body, 'translate(16 16)') + group(word(variant), 'translate(296 '+((lockupHeight - W.height) / 2 + 8).toFixed(1)+')'), mark.defs);
+  const stackWidth = W.width + 16, stackHeight = 290 + W.height;
+  assets['logo-stacked'+variant+'.svg'] = svg(stackWidth, stackHeight, group(mark.body, 'translate('+((stackWidth - 256) / 2)+' 16)') + group(word(variant), 'translate(8 282)'), mark.defs);
+  assets['mark'+variant+'.svg'] = svg(256, 256, mark.body, mark.defs);
+  assets['mark-small'+variant+'.svg'] = svg(256, 256, small.body, small.defs);
+  assets['wordmark'+variant+'.svg'] = svg(W.width, W.height, word(variant));
 }
-// App icons carry no background: a Coral contour with an Ink edge keeps Rascal legible on any surface.
-function silhouette(fill, width) {
-  const [ink] = source.mark.layers.find(layer => layer.role === 'ink').paths;
-  const [cursor] = source.mark.layers.find(layer => layer.role === 'acid').paths;
-  const outline = ink.d.split(/(?=M)/)[0];
-  return group('<g fill="'+fill+'" stroke="'+fill+'" stroke-width="'+width+'" stroke-linejoin="round">'
-    +'<path d="'+outline+'" transform="'+ink.transform+'"/><path d="'+cursor.d+'" transform="'+cursor.transform+'"/></g>', source.mark.transform);
-}
-async function outlinedIcon(contour) {
-  const body = silhouette(colors.ink, contour * 1.5) + silhouette(colors.coral, contour) + mark();
-  const probe = '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-64 -64 384 384">'+body+'</svg>';
-  const { info } = await sharp(Buffer.from(probe)).trim().toBuffer({ resolveWithObject: true });
-  const unit = 384 / 1024, margin = 4;
-  const [x, y, w, h] = [info.trimOffsetLeft, info.trimOffsetTop, info.width, info.height].map(v => Math.abs(v) * unit);
-  const scale = (256 - 2 * margin) / Math.max(w, h);
-  const [cx, cy] = [x - 64 + w / 2, y - 64 + h / 2];
-  return svg(256, 256, group(body, 'translate(128 128) scale('+scale.toFixed(4)+') translate('+(-cx).toFixed(2)+' '+(-cy).toFixed(2)+')'));
-}
-assets['app-icon.svg'] = await outlinedIcon(100);
-// The favicon gets a bolder contour so it still separates from the tab bar at 16 px.
-assets['favicon.svg'] = await outlinedIcon(170);
-const icon = () => assets['app-icon.svg'];
+/** App icons sit on a sunflower tile, like the riso app icon: it reads on light, dark and coloured surfaces. */
+const tile = (art, inset, radius) => svg(256, 256, '<rect width="256" height="256" rx="'+radius+'" fill="'+colors.sun+'"/>' + group(colored(art), 'translate('+inset+' '+inset+') scale('+((256 - 2 * inset) / 256).toFixed(4)+')'));
+assets['app-icon.svg'] = tile(source.mark, 22, 56);
+// The favicon uses the four-shape cut and fills more of its tile, so it survives 16 px.
+assets['favicon.svg'] = tile(source.markSmall, 10, 48);
 for (const [name, data] of Object.entries(assets)) await write(name, data);
-for (const suffix of ['', '-light', '-mono', '-white']) {
+
+for (const variant of ['', '-light', '-mono', '-white']) {
   for (const name of ['logo', 'mark', 'wordmark', 'logo-stacked']) {
-    await sharp(Buffer.from(assets[name+suffix+'.svg'])).resize(name === 'mark' ? 1024 : 1920).png().toFile(path.join(root, name+suffix+'.png'));
+    // Mono SVGs inherit currentColor, which a rasteriser resolves to black; their PNGs are set in ink.
+    const document = variant === '-mono' ? assets[name+variant+'.svg'].replaceAll('currentColor', colors.ink) : assets[name+variant+'.svg'];
+    await sharp(Buffer.from(document)).resize(name === 'mark' ? 1024 : 1920).png().toFile(path.join(root, name+variant+'.png'));
   }
 }
+const fullBleed = svg(256, 256, '<rect width="256" height="256" fill="'+colors.sun+'"/>' + group(colored(source.mark), 'translate(26 26) scale(.797)'));
 for (const [name, size] of [['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512], ['icon-1024.png', 1024]]) {
-  // iOS fills transparent touch icons with black anyway; Ink makes that explicit.
-  const image = sharp(Buffer.from(icon())).resize(size, size);
-  await (name === 'apple-touch-icon.png' ? image.flatten({ background: colors.ink }) : image).png().toFile(path.join(root, name));
+  // iOS rounds and masks the touch icon itself, so it gets the full-bleed tile.
+  await sharp(Buffer.from(name === 'apple-touch-icon.png' ? fullBleed : assets['app-icon.svg'])).resize(size, size).png().toFile(path.join(root, name));
 }
 const frames = [];
 for (const size of [16, 32, 48, 256]) {
@@ -89,52 +99,130 @@ await write('colors.css', ':root {\n'+Object.entries(colors).map(([name, value])
 await write('colors.json', JSON.stringify(colors, null, 2)+'\n');
 await write('site.webmanifest', JSON.stringify({
   name: 'Rookery', short_name: 'Rookery', description: slogan, start_url: '/', scope: '/', display: 'standalone',
-  theme_color: colors.coral, background_color: colors.cream,
+  theme_color: colors.paper, background_color: colors.paper,
   icons: [192, 512].map(size => ({ src: 'icon-'+size+'.png', sizes: size+'x'+size, type: 'image/png', purpose: 'any' })),
 }, null, 2)+'\n');
 
-// Keep the campaign's printed texture; everyday logos remain genuine vector paths.
-await fs.copyFile(path.join(root, 'source/rascal/banner.png'), path.join(root, 'banner.png'));
+// Campaign artwork keeps its printed riso texture; everyday logos stay genuine vector paths.
+await fs.copyFile(path.join(root, 'source/riso/banner.png'), path.join(root, 'banner.png'));
 await sharp(path.join(root, 'banner.png')).resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 88 }).toFile(path.join(root, 'banner.webp'));
-const fontRoot = path.join(root, 'node_modules/@fontsource-variable');
-const displayFont = openSync(path.join(fontRoot, 'bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'));
-function lettering(text, size) {
-  const scale = size / displayFont.unitsPerEm;
-  let offset = 0;
-  const contours = [];
-  for (const glyph of displayFont.layout(text).glyphs) {
-    for (const { command, args } of glyph.path.commands) {
-      const points = [];
-      for (let i = 0; i < args.length; i += 2) points.push(Number((offset + args[i] * scale).toFixed(3)), Number((-args[i + 1] * scale).toFixed(3)));
-      contours.push({ moveTo: 'M', lineTo: 'L', quadraticCurveTo: 'Q', bezierCurveTo: 'C', closePath: 'Z' }[command]+points.join(' '));
-    }
-    offset += glyph.advanceWidth * scale;
+const bannerStrip = await sharp(path.join(root, 'banner.png')).resize(1200, 400).toBuffer();
+// The printed paper is a shade warmer than the flat Paper token; fill the card with the banner's own
+// paper, sampled from the empty band above the wordmark, so the strip has no visible edge.
+const paperBand = await sharp(bannerStrip).extract({ left: 560, top: 0, width: 600, height: 24 }).toBuffer();
+const { channels: bannerPaper } = await sharp(paperBand).stats();
+const cardGround = { r: Math.round(bannerPaper[0].mean), g: Math.round(bannerPaper[1].mean), b: Math.round(bannerPaper[2].mean) };
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: cardGround } })
+  // A 256-colour palette keeps the print grain and brings the card from about 950 KB to about a third.
+  .composite([{ input: bannerStrip, left: 0, top: 115 }]).png({ palette: true, quality: 90, compressionLevel: 9, dither: 0.6 }).toFile(path.join(root, 'social-card.png'));
+
+/**
+ * Lifts the riso spot illustrations off their paper.
+ *
+ * Only paper that touches the edge of a vignette becomes transparent - a flood
+ * fill rather than a colour key - because the rook's bare face patch and the
+ * blank clipboard are paper-coloured too and must stay opaque.
+ */
+async function liftOffPaper(input, region) {
+  const { data, info } = await sharp(input).extract(region).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const at = (x, y) => (y * width + x) * 3;
+  const border = [];
+  for (let x = 0; x < width; x += 4) border.push(at(x, 0), at(x, height - 1));
+  for (let y = 0; y < height; y += 4) border.push(at(0, y), at(width - 1, y));
+  const paper = [0, 1, 2].map(c => border.map(i => data[i + c]).sort((a, b) => a - b)[border.length >> 1]);
+  const distance = i => Math.hypot(data[i] - paper[0], data[i + 1] - paper[1], data[i + 2] - paper[2]);
+  const [solid, clear] = [44, 22];
+  const alpha = new Uint8Array(width * height).fill(255);
+  const queue = [];
+  const visit = (x, y) => {
+    const p = y * width + x;
+    if (alpha[p] !== 255) return;
+    const d = distance(p * 3);
+    if (d >= solid) return;
+    alpha[p] = d <= clear ? 0 : Math.round(255 * (d - clear) / (solid - clear));
+    if (alpha[p] === 255) alpha[p] = 254;
+    queue.push(p);
+  };
+  for (let x = 0; x < width; x++) { visit(x, 0); visit(x, height - 1); }
+  for (let y = 0; y < height; y++) { visit(0, y); visit(width - 1, y); }
+  while (queue.length) {
+    const p = queue.pop();
+    const x = p % width, y = (p - x) / width;
+    if (alpha[p] > 0) continue;
+    if (x > 0) visit(x - 1, y);
+    if (x < width - 1) visit(x + 1, y);
+    if (y > 0) visit(x, y - 1);
+    if (y < height - 1) visit(x, y + 1);
   }
-  return '<path d="'+contours.join('')+'"/>';
+  const rgba = Buffer.alloc(width * height * 4);
+  for (let p = 0; p < width * height; p++) {
+    rgba[p * 4] = data[p * 3]; rgba[p * 4 + 1] = data[p * 3 + 1]; rgba[p * 4 + 2] = data[p * 3 + 2];
+    rgba[p * 4 + 3] = alpha[p] === 254 ? 255 : alpha[p];
+  }
+  return sharp(rgba, { raw: { width, height, channels: 4 } }).trim({ threshold: 0 });
 }
-const social = svg(1200, 630, '<rect width="1200" height="630" fill="'+colors.coral+'"/>'
-  +group(mark(), 'translate(-100 -15) scale(2.45)')
-  +group(word(), 'translate(510 80) scale(.64)')
-  +'<g fill="'+colors.ink+'" transform="translate(540 450)">'+lettering('Put your chaos', 54)+'</g>'
-  +'<g fill="'+colors.ink+'" transform="translate(540 516)">'+lettering('to work.', 54)+'</g>');
-await sharp(Buffer.from(social)).png().toFile(path.join(root, 'social-card.png'));
+const illustrations = ['idle', 'schedule', 'memory', 'tangled', 'offline', 'done'];
+const spots = path.join(root, 'source/riso/spots.png');
+const sheet = await sharp(spots).metadata();
+const [cellW, cellH] = [Math.floor(sheet.width / 3), Math.floor(sheet.height / 2)];
+await fs.mkdir(path.join(root, 'illustrations'), { recursive: true });
+for (const [index, name] of illustrations.entries()) {
+  const region = { left: (index % 3) * cellW + 6, top: Math.floor(index / 3) * cellH + 6, width: cellW - 12, height: cellH - 12 };
+  const lifted = await (await liftOffPaper(spots, region)).png().toBuffer();
+  await sharp(lifted).resize({ width: 360, height: 360, fit: 'inside' }).webp({ quality: 86, alphaQuality: 90 }).toFile(path.join(root, 'illustrations', name+'.webp'));
+}
+await (await solidified(path.join(root, 'source/riso/mascot-peek.png'))).trim({ threshold: 0 }).resize({ width: 320, height: 320, fit: 'inside' }).webp({ quality: 86, alphaQuality: 90 }).toFile(path.join(root, 'illustrations', 'mascot-peek.webp'));
+
+/** The six crew portraits along the bottom of source/riso/crew.png: name and horizontal centre. */
+const crew = [['reader', 148], ['writer', 379], ['researcher', 610], ['planner', 837], ['builder', 1068], ['support', 1299]];
+const CREW_CENTER_Y = 825;
+/** A little inside the printed circle, so its rough edge and the props poking out stay off the avatar. */
+const CREW_RADIUS = 108;
+/** Twice the largest size the app shows an agent avatar at (40 px, Avatar size lg). */
+const AVATAR_SIZE = 80;
+const crewSheet = path.join(root, 'source/riso/crew.png');
+const crewMask = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+CREW_RADIUS * 2+'" height="'+CREW_RADIUS * 2+'"><circle cx="'+CREW_RADIUS+'" cy="'+CREW_RADIUS+'" r="'+CREW_RADIUS+'"/></svg>');
+await fs.mkdir(path.join(root, 'illustrations/agents'), { recursive: true });
+for (const [name, centerX] of crew) {
+  const portrait = await sharp(crewSheet).extract({ left: centerX - CREW_RADIUS, top: CREW_CENTER_Y - CREW_RADIUS, width: CREW_RADIUS * 2, height: CREW_RADIUS * 2 })
+    .ensureAlpha().composite([{ input: crewMask, blend: 'dest-in' }]).png().toBuffer();
+  await sharp(portrait).resize(AVATAR_SIZE, AVATAR_SIZE).webp({ quality: 88, alphaQuality: 90 }).toFile(path.join(root, 'illustrations/agents', name+'.webp'));
+}
+
+/**
+ * The image generator leaves its "opaque" pixels at alpha 249-253, which lets a dark ground
+ * show through the feathers. Stretch alpha so that band becomes solid; soft edges stay soft.
+ */
+async function solidified(file) {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 3; i < data.length; i += 4) data[i] = Math.min(255, Math.round(data[i] * 255 / GENERATOR_OPAQUE_ALPHA));
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } });
+}
+
 const preview = svg(1440, 760,
-  '<rect width="1440" height="760" fill="'+colors.cream+'"/><rect x="820" width="620" height="760" fill="'+colors.ink+'"/>'
-  +group(lockup(false), 'translate(40 100) scale(.76)')
-  +group(stacked(true), 'translate(875 50)')
-  +[16, 24, 32, 48, 96].map((size, i) => group(mark(), 'translate('+(65+i*125)+' 450) scale('+size/256+')')).join('')
-  +Object.values(colors).map((color, i) => '<rect x="'+(65+i*130)+'" y="655" width="108" height="36" rx="4" fill="'+color+'"/>').join(''));
+  '<rect width="1440" height="760" fill="'+colors.paper+'"/><rect x="820" width="620" height="760" fill="'+colors.ink+'"/>'
+  +group(stripDocument(assets['logo.svg']), 'translate(40 90) scale(.66)')
+  +group(stripDocument(assets['logo-stacked-light.svg']), 'translate(880 70) scale(.62)')
+  +[16, 24, 32, 48, 96].map((size, i) => group(colored(size < 40 ? source.markSmall : source.mark), 'translate('+(65+i*125)+' 450) scale('+size/256+')')).join('')
+  +Object.values(colors).map((color, i) => '<rect x="'+(65+i*125)+'" y="655" width="104" height="36" rx="4" fill="'+color+'" stroke="'+colors.ink+'" stroke-opacity=".15"/>').join(''));
+function stripDocument(document) {
+  return document.replace(/^[\s\S]*?<title>Rookery<\/title>/, '').replace(/<\/svg>\s*$/, '');
+}
 await sharp(Buffer.from(preview)).png().toFile(path.join(root, 'preview.png'));
+
+const fontRoot = path.join(root, 'node_modules/@fontsource-variable');
 await fs.mkdir(path.join(root, 'fonts'), { recursive: true });
-for (const family of ['geist', 'geist-mono', 'bricolage-grotesque']) {
-  await fs.copyFile(path.join(fontRoot, family, 'files', family+'-latin-wght-normal.woff2'), path.join(root, 'fonts', family+'.woff2'));
+for (const [family, file] of [['fraunces', 'fraunces-latin-full-normal.woff2'], ['geist', 'geist-latin-wght-normal.woff2'], ['geist-mono', 'geist-mono-latin-wght-normal.woff2']]) {
+  await fs.copyFile(path.join(fontRoot, family, 'files', file), path.join(root, 'fonts', family+'.woff2'));
   await fs.copyFile(path.join(fontRoot, family, 'LICENSE'), path.join(root, 'fonts', family+'-LICENSE.txt'));
 }
-const publicFiles = [...Object.keys(assets), 'favicon.ico', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'social-card.png'];
+const publicFiles = [...Object.keys(assets), 'favicon.ico', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'social-card.png',
+  ...[...illustrations, 'mascot-peek'].map(name => 'illustrations/'+name+'.webp'), ...crew.map(([name]) => 'illustrations/agents/'+name+'.webp')];
 const publicRoot = path.join(root, '../packages/web/public');
 const integrated = await fs.stat(path.join(root, '../packages/web/package.json')).then(() => true, () => false);
 if (integrated) {
-  await fs.mkdir(publicRoot, { recursive: true });
+  await fs.mkdir(path.join(publicRoot, 'illustrations/agents'), { recursive: true });
   for (const name of publicFiles) await fs.copyFile(path.join(root, name), path.join(publicRoot, name));
   const theme = await fs.readFile(path.join(root, '../packages/web/src/styles/index.css'), 'utf8');
   const light = theme.match(/\n:root \{([^}]+)\}/)[0];

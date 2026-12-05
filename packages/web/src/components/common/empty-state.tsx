@@ -13,11 +13,9 @@ import {
 } from '@/components/ui/empty';
 import { cn } from '@/lib/utils';
 import type { IconComponent } from '@/components/icons';
-import {
-  PlugZapIcon,
-  SearchIcon as SearchXIcon,
-  ServerCrashIcon as ServerOffIcon,
-} from '@/components/icons';
+
+/** The riso rook vignettes in `public/illustrations`, built by the brand kit. */
+export type Illustration = 'idle' | 'schedule' | 'memory' | 'tangled' | 'offline' | 'done';
 
 /**
  * The one way this app says "nothing here".
@@ -29,13 +27,18 @@ import {
  * call to action is the part that earns the component.
  *
  * Motion: the block fades in where it mounts and the way forward joins a tenth
- * of a second later, so the eye lands on the symbol before the remedy. Icons
- * with an animate-ui twin (the reconnect plug) pulse once in view.
+ * of a second later, so the eye lands on the symbol before the remedy.
+ *
+ * The places a person meets first - an empty board, no schedules, no memories,
+ * the server gone quiet - show the rook instead of an icon. Everywhere else
+ * the icon keeps the page calm.
  */
 
 export interface EmptyStateProps {
   /** Imported straight from `lucide-react`, never through `IconPlaceholder`. */
   icon?: IconComponent;
+  /** A rook vignette that takes the icon's place. Decorative: the title carries the meaning. */
+  illustration?: Illustration;
   title: string;
   /** One sentence. Says why it is empty, not that it is empty. */
   description?: React.ReactNode;
@@ -60,6 +63,7 @@ export interface EmptyStateProps {
 
 export function EmptyState({
   icon: Icon,
+  illustration,
   title,
   description,
   actionLabel,
@@ -82,10 +86,21 @@ export function EmptyState({
         )}
       >
         <EmptyHeader>
-          {Icon && (
-            <EmptyMedia variant="icon" className={cn(size === 'sm' && 'mb-1 size-8')}>
-              <Icon />
+          {illustration ? (
+            <EmptyMedia className="mb-1">
+              <img
+                src={'/illustrations/' + illustration + '.webp'}
+                alt=""
+                className={cn('w-auto select-none', size === 'sm' ? 'h-20' : 'h-32')}
+                draggable={false}
+              />
             </EmptyMedia>
+          ) : (
+            Icon && (
+              <EmptyMedia variant="icon" className={cn(size === 'sm' && 'mb-1 size-8')}>
+                <Icon />
+              </EmptyMedia>
+            )
           )}
           <EmptyTitle className={cn(size === 'sm' && 'text-base')}>{title}</EmptyTitle>
           {description && <EmptyDescription>{description}</EmptyDescription>}
@@ -114,16 +129,6 @@ export function EmptyState({
 }
 
 /**
- * The reconnect empty state swaps its lucide plug for the animate-ui one:
- * same silhouette and stroke, the bolt pulses once when the state enters
- * the viewport. `EmptyState` types its `icon` as a `IconComponent` and renders
- * it without props, so the `animateOnView` trigger rides along in this shell.
- */
-const AnimatedPlugZapIcon = React.forwardRef<SVGSVGElement>(function AnimatedPlugZapIcon() {
-  return <PlugZapIcon size={24} />;
-});
-
-/**
  * The server is not answering.
  *
  * Worth its own component because the honest answer differs from an empty
@@ -141,7 +146,7 @@ export function ServerOffline({
 }) {
   return (
     <EmptyState
-      icon={onRetry ? AnimatedPlugZapIcon : ServerOffIcon}
+      illustration="offline"
       title="No connection to the Rookery server"
       description="The data on this page may be out of date. Is the server still running?"
       actionLabel={onRetry ? 'Try again' : undefined}
@@ -170,7 +175,7 @@ export function NoResults({
 }) {
   return (
     <EmptyState
-      icon={SearchXIcon}
+      illustration="tangled"
       title="Nothing found"
       description={
         query

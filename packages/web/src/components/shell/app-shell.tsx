@@ -12,6 +12,7 @@ import {
 import { SiteHeader } from '@/components/shell/site-header';
 import { AppSidebar } from '@/components/shell/app-sidebar';
 import { CommandPalette, type CommandAction } from '@/components/common/command-palette';
+import { useThemeColorMeta } from '@/hooks/useThemeColorMeta';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 /**
@@ -39,6 +40,7 @@ export function AppShell() {
   const tasks = useTasksState();
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
+  useThemeColorMeta(resolvedTheme);
 
   const actions: CommandAction[] = [
     {

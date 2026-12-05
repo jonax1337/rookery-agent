@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Rookery has a new identity, Riso: a real rook drawn like a risograph print, a soft Fraunces wordmark and a Paper, Ink, Blue and Sunflower palette. It replaces Rascal everywhere: logos, app icon and favicons, README banner and social card.
+- Light theme on warm paper with blue actions and a sunflower current page; dark theme on deep ink with sunflower actions. Headings are set in Fraunces.
+- The rook greets you on the chat welcome screen and appears in the empty states for tasks, schedules, memories, the dashboard, read notifications, failed searches and a lost server connection.
+- Agents have rook portraits in the agent list and on their page; each agent keeps the same one.
+- The voice stage, the terminal palette and the terminal logo follow the new colours and mark.
+
+### Fixed
+
+- The organization chart picks up the theme colours when the page is opened directly, not only after switching themes.
+
+### Added
+
+- A model sheet, spot illustrations and a pipeline that traces the marks and outlines the wordmark from the masters, with checks for the marks, the illustrations and theme contrast.
+
 ## 0.6.1
 
 ### Changed

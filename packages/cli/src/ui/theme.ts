@@ -8,16 +8,21 @@
 
 import chalk from 'chalk';
 
-/** Rascal colors, matching branding/colors.json. Terminals cannot import CSS. */
+/** Riso colors, matching branding/colors.json. Terminals cannot import CSS. */
 export const BRAND = {
-  ink: '#171815',
-  coral: '#FF4935',
-  acid: '#D9FF43',
-  cream: '#FFF7DF',
+  paper: '#F3EBDD',
+  ink: '#1E2340',
+  blue: '#3255A4',
+  sun: '#F2C14E',
+  teal: '#5FA8A0',
 } as const;
 
-/** Prompts, headings and the assistant identity. */
-export const ACCENT = BRAND.coral;
+/**
+ * Prompts, headings and the assistant identity. Sunflower rather than the
+ * federal blue: the blue sinks into a dark terminal, the yellow is the app
+ * icon's own colour and reads on every dark scheme.
+ */
+export const ACCENT = BRAND.sun;
 
 function detectColor(): boolean {
   const env = process.env;
@@ -47,11 +52,11 @@ const id: Paint = (text) => text;
 
 /** Every colour the CLI is allowed to use, in one place. */
 export const theme = {
-  /** Coral - prompts, headings, the assistant's own identity. */
+  /** Sunflower - prompts, headings, the assistant's own identity. */
   accent: colorEnabled ? (text: string) => chalk.hex(ACCENT)(text) : id,
   accentBold: colorEnabled ? (text: string) => chalk.hex(ACCENT).bold(text) : id,
-  /** Cream for primary body text on dark terminals. */
-  frost: colorEnabled ? (text: string) => chalk.hex(BRAND.cream)(text) : id,
+  /** Paper for primary body text on dark terminals. */
+  frost: colorEnabled ? (text: string) => chalk.hex(BRAND.paper)(text) : id,
   bold: colorEnabled ? (text: string) => chalk.bold(text) : id,
   dim: colorEnabled ? (text: string) => chalk.dim(text) : id,
   gray: colorEnabled ? (text: string) => chalk.gray(text) : id,

@@ -51,7 +51,7 @@ export function OrgHierarchyPage() {
     [tree, companyName, standings],
   );
 
-  const palette = useDiagramPalette(stageRef);
+  const palette = useDiagramPalette(stageRef, org.agents.length > 0);
   useAgentNavigationCallback();
   const status = useMermaidDiagram({
     container: containerRef,

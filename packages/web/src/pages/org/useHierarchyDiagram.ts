@@ -39,8 +39,12 @@ function readPalette(stage: HTMLElement | null): DiagramPalette {
  * them whenever the root class changes (light/dark toggle) - see the page
  * comment and `useCortexPalette` in `components/memory-cortex` for why this
  * cannot just be the app's oklch tokens.
+ *
+ * `mounted` says whether the stage is in the DOM yet: the page renders nothing
+ * while the organisation loads, and a read at that point would keep the
+ * fallback colours until the next theme toggle.
  */
-export function useDiagramPalette(stage: RefObject<HTMLElement | null>): DiagramPalette {
+export function useDiagramPalette(stage: RefObject<HTMLElement | null>, mounted: boolean): DiagramPalette {
   const [palette, setPalette] = useState<DiagramPalette>(() => readPalette(null));
 
   useEffect(() => {
@@ -49,7 +53,7 @@ export function useDiagramPalette(stage: RefObject<HTMLElement | null>): Diagram
     const observer = new MutationObserver(update);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => observer.disconnect();
-  }, [stage]);
+  }, [stage, mounted]);
 
   return palette;
 }

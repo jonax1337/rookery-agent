@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const integrated = await fs.stat(path.join(root, '../packages/web/package.json')).then(() => true, () => false);
-const source = JSON.parse(await fs.readFile(path.join(root, 'source/rascal.json'), 'utf8'));
+const source = JSON.parse(await fs.readFile(path.join(root, 'source/riso.json'), 'utf8'));
 const svgNames = (await fs.readdir(root)).filter(name => name.endsWith('.svg'));
 for (const name of svgNames) {
   const data = await fs.readFile(path.join(root, name));
@@ -25,14 +25,15 @@ for (const name of svgNames) {
     }
   }
 }
-const approved = await fs.readFile(path.join(root, 'source/rascal-approved.svg'));
-for (const name of ['mark.svg', 'mark-small.svg']) {
+const countPaths = art => art.layers.reduce((sum, layer) => sum + layer.paths.length, 0);
+for (const [name, approvedName, art] of [['mark.svg', 'riso-approved.svg', source.mark], ['mark-small.svg', 'riso-small-approved.svg', source.markSmall]]) {
+  const approved = await fs.readFile(path.join(root, 'source', approvedName));
   const svg = await fs.readFile(path.join(root, name), 'utf8');
-  assert.equal((svg.match(/<path /g) ?? []).length, 3);
+  assert.equal((svg.match(/<path /g) ?? []).length, countPaths(art), name + ': every traced contour, nothing else');
   for (const size of [16, 24, 32, 48, 256]) {
     const actual = await sharp(Buffer.from(svg)).resize(size, size).ensureAlpha().raw().toBuffer();
     const expected = await sharp(approved).resize(size, size).ensureAlpha().raw().toBuffer();
-    assert.deepEqual(actual, expected, `${name}: approved Rascal silhouette at ${size}px`);
+    assert.deepEqual(actual, expected, `${name}: approved riso rook at ${size}px`);
   }
   const { data, info } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let y = 0; y < info.height; y++) {
@@ -60,10 +61,34 @@ for (let index = 0; index < 4; index++) {
   const metadata = await sharp(ico.subarray(offset, offset + size)).metadata();
   assert.equal(metadata.width, [16, 32, 48, 256][index]);
 }
-// The custom wordmark is outlined artwork rather than a runtime font.
-assert.ok(source.wordmark.layers[0].paths.length >= 6, 'custom wordmark contours');
-for (const name of ['mascot', 'wordmark', 'banner']) {
-  assert.ok((await fs.stat(path.join(root, 'source/rascal', name + '.png'))).size > 0, name + ' authoring master');
+// The wordmark is outlined artwork rather than a runtime font: one contour per letter and counter, at least.
+assert.ok((source.wordmark.layers[0].paths[0].d.match(/M/g) ?? []).length >= 7, 'outlined wordmark contours');
+for (const name of ['mark', 'mark-small', 'mascot-peek', 'mascot-sheet', 'spots', 'crew', 'banner']) {
+  assert.ok((await fs.stat(path.join(root, 'source/riso', name + '.png'))).size > 0, name + ' authoring master');
+}
+// Agent portraits are circles: transparent corners, solid centre, a public copy for the app.
+for (const name of ['reader', 'writer', 'researcher', 'planner', 'builder', 'support']) {
+  const file = 'illustrations/agents/' + name + '.webp';
+  const data = await fs.readFile(path.join(root, file));
+  if (integrated) assert.deepEqual(data, await fs.readFile(path.join(root, '../packages/web/public', file)), file + ': public copy');
+  const { data: pixels, info } = await sharp(data).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const alpha = (x, y) => pixels[(y * info.width + x) * 4 + 3];
+  assert.equal(info.width, info.height, file + ': square');
+  assert.equal(alpha(0, 0), 0, file + ': round');
+  assert.equal(alpha(info.width >> 1, info.height >> 1), 255, file + ': solid centre');
+}
+// Illustrations are lifted off their paper: transparent corners, a solid rook in the middle.
+for (const name of ['idle', 'schedule', 'memory', 'tangled', 'offline', 'done', 'mascot-peek']) {
+  const file = 'illustrations/' + name + '.webp';
+  const data = await fs.readFile(path.join(root, file));
+  if (integrated) assert.deepEqual(data, await fs.readFile(path.join(root, '../packages/web/public', file)), file + ': public copy');
+  const { data: pixels, info } = await sharp(data).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const alpha = (x, y) => pixels[(y * info.width + x) * 4 + 3];
+  assert.ok(Math.max(info.width, info.height) <= 360, file + ': web size');
+  assert.equal(alpha(0, 0) + alpha(info.width - 1, 0), 0, file + ': transparent top corners');
+  let opaque = 0;
+  for (let y = info.height >> 2; y < (3 * info.height) >> 2; y++) for (let x = info.width >> 2; x < (3 * info.width) >> 2; x++) if (alpha(x, y) === 255) opaque++;
+  assert.ok(opaque > info.width * info.height / 8, file + ': solid artwork in the middle');
 }
 const banner = await sharp(path.join(root, 'banner.png')).metadata();
 assert.equal(banner.width / banner.height, 3, 'campaign banner aspect ratio');
@@ -105,4 +130,4 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
     assert.ok(ratio >= minimum, `${name} ${foreground}/${background}: ${ratio.toFixed(2)} < ${minimum}`);
   }
 }
-console.log(`Brand checks passed: ${svgNames.length} SVGs, approved Rascal silhouette, custom wordmark, theme contrast, public copies and platform icons.`);
+console.log(`Brand checks passed: ${svgNames.length} SVGs, approved riso marks, outlined wordmark, illustrations, theme contrast, public copies and platform icons.`);

@@ -1,0 +1,3 @@
+Use case: logo-brand / favicon. Design an ULTRA-SIMPLIFIED version of the Rookery rook head mark from the attached references for tiny sizes (16 to 32 pixels), on a fully TRANSPARENT background.
+Right-facing rook head in profile built from only four flat solid shapes: one solid ink #1E2340 head silhouette with at most two small blunt feather tufts at the back, one pale face patch #E6DFD2 at the base of the beak, one long pointed beak in grey #8A8F9E, and one round white eye #FFFFFF with an ink pupil dot. Thick, chunky, geometric but still clearly the same friendly rook.
+NO thin details, NO feather texture, NO grain, NO gradients, NO outline, NO background, NO text. Mark centered, filling about 85 percent of a square canvas. Exactly one mark.

@@ -6,7 +6,7 @@ interface AssistantAvatarProps {
   className?: string;
 }
 
-/** The Rascal mark doubles as the assistant's face; motion carries live state. */
+/** The rook app icon doubles as the assistant's face; motion carries live state. */
 export function AssistantAvatar({ busy = false, label, className }: AssistantAvatarProps) {
   return (
     <span

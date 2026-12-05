@@ -217,6 +217,17 @@ export function ChatPage() {
       Welcome: () => (
         <Fade asChild>
           <EmptyState className="mx-auto mb-8 max-w-none gap-4">
+            {/* The rook peeks in to say hello; the greeting below carries the words. */}
+            <Fade asChild>
+              <img
+                src="/illustrations/mascot-peek.webp"
+                alt=""
+                width={112}
+                height={112}
+                draggable={false}
+                className="-mb-2 size-28 object-contain select-none"
+              />
+            </Fade>
             <Fade asChild>
               <div className="flex items-center gap-3 font-mono text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
                 <span aria-hidden="true" className="h-px w-6 bg-border" />
@@ -233,7 +244,7 @@ export function ChatPage() {
             </Blur>
             <Fade asChild delay={100}>
               <p className="max-w-sm text-center text-sm leading-relaxed text-muted-foreground">
-                Bring a question, a task, or a bit of chaos.
+                Ask a question or hand over a task. Your crew is in.
               </p>
             </Fade>
           </EmptyState>

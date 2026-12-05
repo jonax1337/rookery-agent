@@ -4,7 +4,6 @@ import { useSearchParams } from 'react-router';
 import {
   BookmarkIcon as PinIcon,
   BookmarkXIcon as PinOffIcon,
-  BrainIcon,
   DeleteIcon as Trash2Icon,
   ExternalLinkIcon as SquareArrowOutUpRightIcon,
   MoonIcon,
@@ -291,7 +290,7 @@ function NothingToShow({
   if (!bankIsEmpty) return <NoResults onReset={onReset} />;
   return (
     <EmptyState
-      icon={BrainIcon}
+      illustration="memory"
       title="No memories yet"
       description="Rookery learns automatically after every conversation. You can save anything that should be remembered immediately here."
       actionLabel="Save memory"

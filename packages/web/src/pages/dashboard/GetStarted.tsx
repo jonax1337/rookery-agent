@@ -6,7 +6,6 @@ import { EmptyState } from '@/components/common/empty-state';
 import { Button } from '@/components/ui/button';
 import type { ProviderQuotas } from '@/hooks/useProviderQuotas';
 import type { ProviderId, ProviderStatus } from '@/lib/types';
-import { AnimatedActivityIcon } from './animated-icons';
 import { ProviderPanel } from './ProviderPanel';
 
 interface GetStartedProps {
@@ -35,7 +34,7 @@ export function GetStarted({
       <Fade>
         <div className="px-4 lg:px-6">
           <EmptyState
-            icon={AnimatedActivityIcon}
+            illustration="idle"
             title="Get started"
             description={
               assistantName +

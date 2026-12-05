@@ -1,11 +1,12 @@
 /**
- * The Rookery lockup: the Atrium mark beside the wordmark.
+ * The Rookery lockup: the rook mark beside the wordmark.
  *
  * A terminal application cannot choose the font it is rendered in - that
  * belongs to the user's terminal profile. What it can choose is the lettering
  * of its own name, which is what this is. Both pieces are pre-rendered rather
- * than drawn at run time: the mark is `branding/source/atrium.json` rasterised
- * into half-blocks, and the wordmark is set in ANSI Compact, the one block face
+ * than drawn at run time: the mark is the four-shape favicon cut in
+ * `branding/source/riso.json` (`markSmall`) rasterised into half-blocks, with
+ * the eye left open, and the wordmark is set in ANSI Compact, the one block face
  * that has real lowercase with an ascender on the k and a descender on the y -
  * which is what the brand's lowercase `rookery` needs.
  *
@@ -20,14 +21,13 @@ import React from 'react';
 import { Box, Text } from 'ink';
 import { ASCII, ui } from '../theme.js';
 
-/** The Atrium mark: two offset corners opening a room. */
+/** The rook, facing right: head, open eye and long beak. */
 const MARK: readonly string[] = [
-  " ▄▄███████████",
-  "███▀▀▀▀▀▀▀▀▀▀▀",
-  "███        ▄▄▄",
-  "███        ███",
-  "███   ▄▄▄▄███▀",
-  "███   █████▀",
+  "  ▄▄▄█████▄",
+  " ▀██████ ███▄▄▄",
+  " ███████████▀▀▀▀▀",
+  "  █████████",
+  "  ▀▀███▀▀██",
 ];
 
 /** `rookery`, lowercase, in the same weight as the mark. */
@@ -37,12 +37,8 @@ const WORDMARK: readonly string[] = [
   "██ ██ ▀███▀ ▀███▀ ██ ██ ██▄▄▄ ██ ██   █",
 ];
 
-/**
- * Rows the wordmark is pushed down so it sits optically centred against the
- * mark. Three rows inside six leave half a row over; of the two whole-row
- * positions this is the one that clears the mark's upper band.
- */
-const WORDMARK_OFFSET = 2;
+/** Rows the wordmark is pushed down so its three rows sit centred against the mark's five. */
+const WORDMARK_OFFSET = 1;
 
 /** Columns between the mark and what stands beside it: the wordmark, or the caption alone. */
 const LOCKUP_GAP = 3;
@@ -76,7 +72,7 @@ export interface LogoProps {
   /**
    * Set under the wordmark, in its column rather than the mark's.
    *
-   * The lockup leaves the space below the wordmark empty - the mark is six
+   * The lockup leaves the space below the wordmark empty - the mark is five
    * rows, the wordmark three - so a caption costs no extra height, and hanging
    * it off the wordmark's left edge keeps the mark reading as one clean
    * column instead of a heading for the text.

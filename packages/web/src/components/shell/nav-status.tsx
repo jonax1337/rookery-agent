@@ -53,7 +53,7 @@ const STATUS_DETAIL: Record<ConnectionStatus, string> = {
  *
  * The markup is dashboard-01's `nav-user` - the same `size="lg"` trigger with
  * an avatar, two lines and an ellipsis - but the content is the only account
- * Rookery has: itself. The assistant wears the Rascal mark, which pulses while
+ * Rookery has: itself. The assistant wears the rook app icon, which pulses while
  * a turn is running.
  *
  * The old sidebar showed a green dot and one sentence and nothing else; the

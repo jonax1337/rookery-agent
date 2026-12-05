@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="branding/banner.png" alt="Rookery. Put your chaos to work." width="1280">
+  <img src="branding/banner.png" alt="Rookery. Your crew is in." width="1280">
 </p>
 
 <p align="center">

@@ -1,2 +1,3 @@
 Pillow==12.3.0
 vtracer==0.6.15
+fonttools[woff]==4.63.0

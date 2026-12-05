@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 
-import { ActivityIcon, BotIcon, SendIcon } from '@/components/icons';
+import { BotIcon, SendIcon } from '@/components/icons';
 
 /**
  * The empty states draw their icon in when it enters the view. `EmptyState`
@@ -9,10 +9,6 @@ import { ActivityIcon, BotIcon, SendIcon } from '@/components/icons';
  * lucide default rests at (animate-ui would otherwise rest at 28 and grow
  * the media circle).
  */
-export const AnimatedActivityIcon = forwardRef<SVGSVGElement>(function AnimatedActivityIcon() {
-  return <ActivityIcon size={24} />;
-});
-
 export const AnimatedBotIcon = forwardRef<SVGSVGElement>(function AnimatedBotIcon() {
   return <BotIcon size={24} />;
 });

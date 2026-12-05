@@ -1,4 +1,4 @@
-import { ArchiveIcon, CheckIcon, MailCheckIcon, SearchIcon } from '@/components/icons';
+import { ArchiveIcon, CheckIcon, SearchIcon } from '@/components/icons';
 
 import type { Notification, TaskStatus } from '@/lib/types';
 import { relativeTime } from '@/lib/format';
@@ -44,7 +44,7 @@ function NotificationListEmpty({
   if (unreadOnly && !archived) {
     return (
       <EmptyState
-        icon={MailCheckIcon}
+        illustration="done"
         title="Nothing unread"
         description="Every notification here has been read."
         actionLabel="Show all"

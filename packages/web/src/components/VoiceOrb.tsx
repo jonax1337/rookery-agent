@@ -29,20 +29,20 @@ type Rgb = [number, number, number];
 /** Base and highlight colour per state. */
 const COLORS: Record<OrbState, [Rgb, Rgb]> = {
   idle: [
-    [1.0, 0.286, 0.208],
-    [1.0, 0.65, 0.35],
+    [0.196, 0.333, 0.643],
+    [0.53, 0.65, 0.93],
   ],
   listening: [
-    [0.85, 1.0, 0.26],
-    [1.0, 0.97, 0.88],
+    [0.949, 0.757, 0.306],
+    [0.953, 0.922, 0.867],
   ],
   thinking: [
-    [0.76, 0.22, 0.15],
-    [1.0, 0.49, 0.28],
+    [0.373, 0.659, 0.627],
+    [0.62, 0.86, 0.82],
   ],
   speaking: [
-    [1.0, 0.286, 0.208],
-    [0.85, 1.0, 0.26],
+    [0.196, 0.333, 0.643],
+    [0.949, 0.757, 0.306],
   ],
 };
 
@@ -142,11 +142,11 @@ void main() {
   float speak = u_w.w;
   float lvl = u_level;
 
-  // Rascal ink, a faint warm grid, and drifting dust.
-  vec3 col = vec3(0.09, 0.094, 0.082);
+  // Deep riso ink, a faint sunflower grid, and drifting dust.
+  vec3 col = vec3(0.094, 0.106, 0.184);
   vec2 g = abs(fract(uv * 14.0) - 0.5);
   float grid = smoothstep(0.47, 0.5, max(g.x, g.y));
-  col += grid * 0.03 * vec3(1.0, 0.4, 0.2) * (1.0 - smoothstep(0.15, 0.85, r));
+  col += grid * 0.03 * vec3(0.95, 0.76, 0.31) * (1.0 - smoothstep(0.15, 0.85, r));
   float dust = smoothstep(0.66, 0.92, snoise(vec3(uv * 9.0, t * 0.05)));
   col += dust * 0.06 * u_colA;
 
@@ -351,7 +351,7 @@ export function VoiceOrb({ state, getLevel, dim = false, className }: VoiceOrbPr
       className={cn(
         'block h-full w-full bg-voice-stage',
         // No WebGL: a still gradient keeps the screen from going blank.
-        'data-[fallback=true]:bg-[radial-gradient(circle_at_center,#ff4935_0%,#482b1a_22%,#171815_60%)]',
+        'data-[fallback=true]:bg-[radial-gradient(circle_at_center,#3255a4_0%,#232a52_22%,#181b2f_60%)]',
         className,
       )}
     />

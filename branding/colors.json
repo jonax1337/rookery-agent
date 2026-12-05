@@ -1,7 +1,8 @@
 {
-  "ink": "#171815",
-  "coral": "#FF4935",
-  "acid": "#D9FF43",
-  "cream": "#FFF7DF",
+  "paper": "#F3EBDD",
+  "ink": "#1E2340",
+  "blue": "#3255A4",
+  "sun": "#F2C14E",
+  "teal": "#5FA8A0",
   "white": "#FFFFFF"
 }

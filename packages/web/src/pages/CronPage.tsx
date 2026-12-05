@@ -4,7 +4,6 @@ import { NavLink, useNavigate, type NavigateFunction } from 'react-router';
 
 import {
   AlarmClockIcon as ClockAlertIcon,
-  CalendarCheckIcon as CalendarClockIcon,
   DeleteIcon as Trash2Icon,
   ExternalLinkIcon as SquareArrowOutUpRightIcon,
   HistoryIcon,
@@ -299,7 +298,7 @@ export function CronPage() {
           empty={
             <Fade>
               <EmptyState
-                icon={CalendarClockIcon}
+                illustration="schedule"
                 title="No schedules yet"
                 description="A schedule handles something automatically, such as a morning briefing at 8:00 AM or a reminder for tomorrow afternoon. You can also create one in chat: “Every morning at 8…”"
                 actionLabel="Create schedule"

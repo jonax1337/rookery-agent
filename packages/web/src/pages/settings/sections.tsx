@@ -33,7 +33,7 @@ export interface SectionGroup {
   Three of the section icons exist as animate-ui variants; they play their
   small gesture when the navigation is hovered. The forwardRef wrapper is
   needed because `SectionMeta.icon` is typed as IconComponent and rendered
-  without props - the same trick as AnimatedPlugZapIcon in EmptyState.
+  without props - the same trick as the animated icons in pages/dashboard/animated-icons.tsx.
 */
 const AnimatedUserRoundIcon = forwardRef<SVGSVGElement>(function AnimatedUserRoundIcon() {
   return <UserRoundIcon />;

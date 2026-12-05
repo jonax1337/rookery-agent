@@ -188,14 +188,14 @@ export function AppSidebar({ className, ...props }: ComponentProps<typeof Sideba
                 <img
                   src="/logo.svg"
                   alt="Rookery"
-                  width={960}
+                  width={1091}
                   height={288}
                   className="h-auto w-40 group-data-[collapsible=icon]:hidden dark:hidden"
                 />
                 <img
                   src="/logo-light.svg"
                   alt="Rookery"
-                  width={960}
+                  width={1091}
                   height={288}
                   className="hidden h-auto w-40 group-data-[collapsible=icon]:hidden dark:block dark:group-data-[collapsible=icon]:hidden"
                 />

@@ -21,7 +21,6 @@ import {
 import { TaskBoard } from '@/components/common/task-board';
 import { BoardWatchLine } from '@/pages/tasks/BoardWatchLine';
 import { BulkCancelButton } from '@/pages/tasks/BulkCancelButton';
-import { ClipboardEmptyIcon } from '@/pages/tasks/empty-state-icons';
 import { TaskDrawer } from '@/pages/tasks/TaskDrawer';
 import {
   ALL_TAB,
@@ -239,7 +238,7 @@ export function TasksPage() {
             empty={
               <Fade>
                 <EmptyState
-                  icon={ClipboardEmptyIcon}
+                  illustration="idle"
                   title="No tasks yet"
                   description="Larger goals start here before they are planned and run. The assistant can add tasks too."
                   actionLabel="Create task"

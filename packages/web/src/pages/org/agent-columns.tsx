@@ -13,6 +13,7 @@ import { DataTableColumnHeader } from '@/components/blocks/data-table/column-hea
 import { actionsColumn, selectionColumn } from '@/components/blocks/data-table/table-columns';
 import { createRookeryColumnHelper } from '@/components/blocks/data-table/table-features';
 import { DetailDrawerTrigger } from '@/components/blocks/detail-drawer';
+import { AgentAvatar } from '@/components/common/agent-avatar';
 import { ProviderCell } from '@/components/common/provider-cell';
 import { RowMenuButton } from '@/components/common/row-menu-button';
 import { Badge } from '@/components/ui/badge';
@@ -59,9 +60,12 @@ export function agentColumns({ org, standings, onOpen, onOpenPage, onArchive }: 
     column.accessor('name', {
       header: ({ column: head }) => <DataTableColumnHeader column={head} title="Name" />,
       cell: ({ row }) => (
-        <DetailDrawerTrigger className="font-medium" onClick={() => onOpen(row.original)}>
-          {row.original.name}
-        </DetailDrawerTrigger>
+        <span className="flex items-center gap-2">
+          <AgentAvatar agent={row.original} />
+          <DetailDrawerTrigger className="font-medium" onClick={() => onOpen(row.original)}>
+            {row.original.name}
+          </DetailDrawerTrigger>
+        </span>
       ),
       enableHiding: false,
     }),

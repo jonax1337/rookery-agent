@@ -18,18 +18,18 @@ import { ACCENT, BRAND, glyph as baseGlyph } from '../ui/theme.js';
 /** Terminals that cannot draw box and block characters opt out with this env var. */
 export const ASCII = process.env.ROOKERY_ASCII === '1';
 
-/** Rascal accents and a warm neutral ramp; status and syntax keep semantic colors. */
+/** Riso accents and a paper-to-ink neutral ramp; status and syntax keep semantic colors. */
 export const ui = {
-  /** Coral: the prompt, headings, the assistant's own identity. */
+  /** Sunflower: the prompt, headings, the assistant's own identity. */
   accent: ACCENT,
-  /** Acid, for the one thing on screen that should catch the eye. */
-  accentSoft: BRAND.acid,
-  /** Cream: body text. */
-  frost: BRAND.cream,
+  /** Teal, for the one thing on screen that should catch the eye. */
+  accentSoft: BRAND.teal,
+  /** Paper: body text. */
+  frost: BRAND.paper,
   /** Secondary text: metadata, tool arguments, timings. */
-  muted: '#B7B3A3',
+  muted: '#B9B4AB',
   /** Chrome: borders, rules, separators. Never carries information alone. */
-  faint: '#666957',
+  faint: '#5C6283',
   /** Health and syntax colors stay distinct from brand accents. */
   ok: '#00BC7D',
   warn: '#E9C88F',
