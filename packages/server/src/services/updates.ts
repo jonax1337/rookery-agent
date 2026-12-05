@@ -276,9 +276,23 @@ export class UpdateService {
       signal: AbortSignal.timeout(REGISTRY_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`The npm registry answered ${response.status}.`);
-    const body = (await response.json()) as { version?: unknown };
+    const body = (await response.json()) as { version?: unknown; dist?: { tarball?: unknown } };
     if (typeof body.version !== 'string' || !VERSION.test(body.version)) throw new Error('The npm registry sent no usable version.');
+    if (typeof body.dist?.tarball === 'string') await this.#assertDownloadable(body.version, body.dist.tarball);
     return body.version;
+  }
+
+  /**
+   * npm moves a dist-tag minutes before the package file itself can be
+   * downloaded. Offering the version in that window sends the updater into an
+   * install that 404s and a full rollback, so a version only counts once its
+   * tarball answers; until then the previous answer stands.
+   */
+  async #assertDownloadable(version: string, tarball: string): Promise<void> {
+    const response = await this.#fetch(tarball, { method: 'HEAD', signal: AbortSignal.timeout(REGISTRY_TIMEOUT_MS) });
+    if (!response.ok) {
+      throw new Error(`Version ${version} is published but cannot be downloaded yet (the registry answered ${response.status}). It is offered as soon as it can.`);
+    }
   }
 
   /**

@@ -71,6 +71,51 @@ test('a check asks the channel dist-tag and reports a newer version', async (t) 
   assert.equal(status.releaseNotesUrl, 'https://github.com/jonax1337/rookery-agent/releases/tag/v0.2.0');
 });
 
+/** A registry whose dist-tag names a version whose tarball answers `tarballStatus`. */
+function registryWithTarball(tarballStatus) {
+  const requests = [];
+  const fetch = async (url, init = {}) => {
+    requests.push((init.method ?? 'GET') + ' ' + String(url));
+    if (String(url).endsWith('.tgz')) return new Response(null, { status: tarballStatus });
+    return new Response(
+      JSON.stringify({ version: '0.2.0', dist: { tarball: 'https://registry.example/rookery-agent/-/rookery-agent-0.2.0.tgz' } }),
+      { status: 200 },
+    );
+  };
+  return { fetch, requests };
+}
+
+function serviceWithFetch(t, fetch) {
+  const config = { ...structuredClone(DEFAULT_CONFIG), home: tempDir(t, 'rookery-updates-') };
+  return new UpdateService({
+    assistant: { config, org: { activeCount: 0 }, cron: { runningCount: 0 } },
+    turns: { size: 0 },
+    log: silent,
+    version: '0.1.0',
+    root: config.home,
+    fetch,
+  });
+}
+
+test('a version whose package cannot be downloaded yet is not offered', async (t) => {
+  const registry = registryWithTarball(404);
+  const updates = serviceWithFetch(t, registry.fetch);
+  await updates.check();
+  const status = updates.status();
+  assert.equal(status.available, false);
+  assert.equal(status.latest, null);
+  assert.match(status.error, /0\.2\.0 is published but cannot be downloaded yet \(the registry answered 404\)/);
+  assert.ok(registry.requests.includes('HEAD https://registry.example/rookery-agent/-/rookery-agent-0.2.0.tgz'));
+});
+
+test('a version is offered once its package can be downloaded', async (t) => {
+  const updates = serviceWithFetch(t, registryWithTarball(200).fetch);
+  await updates.check();
+  assert.equal(updates.status().latest, '0.2.0');
+  assert.equal(updates.status().available, true);
+  assert.equal(updates.status().error, null);
+});
+
 test('an equal registry version is not an update', async (t) => {
   const { updates } = service(t, { latest: '0.1.0' });
   await updates.check();
