@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.8.0
+
+### Changed
+
+- A new look built around a floating icon rail instead of the sidebar: brand, a "New conversation" button, the sections as round icons with Settings at the foot, then Voice and the assistant's status. Pages sit as white rounded cards on a warm canvas, with pill-shaped buttons and fields and large page titles.
+- Nothing animates any more: no animated icons, no hover or fade transitions, drawers and toasts appear at once. Loading spinners, the voice orb and the memory cortex still move.
+- Stat cards show an icon for what they count.
+- The current page and switched-on toggles are the solid dark pill (light in the dark theme); tabs and filters mark the selection with a soft grey.
+- On touch screens every control is at least 44 px, checkboxes included.
+
+### Fixed
+
+- The notifications page works on a phone: the list first, the message on tap, with a way back.
+- In a narrow notifications list, "Mark all read" no longer gets cut off.
+- On short screens Settings no longer scrolls out of the navigation.
+- Charts show where the keyboard focus is.
+
 ## 0.7.1
 
 ### Fixed
