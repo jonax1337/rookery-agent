@@ -1,3 +1,4 @@
+import { formatNumber } from '@/lib/stats';
 import { GripVerticalIcon } from '@/components/icons';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -17,8 +18,6 @@ import { SortableContext, arrayMove, useSortable, verticalListSortingStrategy } 
 import { CSS } from '@dnd-kit/utilities';
 
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 import { StatusBadge } from '@/components/common/status-badge';
 import { ResultMarkdown } from '@/components/result-markdown';
 import { Badge } from '@/components/ui/badge';
@@ -39,7 +38,7 @@ import type { Agent, Task, TaskStatus } from '@/lib/types';
  * `cancelled` are columns a person may drop a card into -
  * `planned`/`running`/`failed` belong to the runner, exactly like the row
  * menu already enforces - so a drop into one of those is rejected and the
- * card springs back.
+ * card returns to its column.
  */
 
 export interface TaskBoardProps {
@@ -174,10 +173,10 @@ export function TaskBoard({
     >
       <div className="flex gap-4 overflow-x-auto pb-2">
         {TASK_STATUS_ORDER.map((status, index) => (
-          // The Fade wrapper only owns the mount fade and the flex-child slot
-          // (`flex` keeps the column stretching to the row height); the
-          // droppable node itself stays untouched so dnd-kit keeps its rects.
-          <Fade key={status} delay={Math.min(index * 50, 400)} className="flex w-72 shrink-0">
+          // The wrapper owns the flex-child slot (`flex` keeps the column
+          // stretching to the row height); the droppable node itself stays
+          // untouched so dnd-kit keeps its rects.
+          <div key={status} className="flex w-72 shrink-0">
             <BoardColumn
               status={status}
               taskIds={columns[status]}
@@ -186,7 +185,7 @@ export function TaskBoard({
               onOpenDetail={onOpenDetail}
               {...(questionByTask ? { questionByTask } : {})}
             />
-          </Fade>
+          </div>
         ))}
       </div>
       <DragOverlay>
@@ -225,7 +224,7 @@ function BoardColumn({ status, taskIds, tasksById, agentById, onOpenDetail, ques
       <div className="flex items-center justify-between px-1 pt-1">
         <span className="text-sm font-medium">{TASK_STATUS_LABEL[status]}</span>
         <Badge variant="outline">
-          <SlidingNumber number={taskIds.length} fromNumber={0} />
+          {formatNumber(taskIds.length)}
         </Badge>
       </div>
       <SortableContext items={taskIds} strategy={verticalListSortingStrategy}>

@@ -8,17 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
 import { GROUPS, SECTIONS, type SectionMeta } from './sections';
 
 export function SettingsSidebar({
@@ -29,36 +19,36 @@ export function SettingsSidebar({
   onSelect(entry: SectionMeta): void;
 }) {
   return (
-    <Sidebar collapsible="none" className="hidden w-60 border-r md:flex">
-      <SidebarHeader className="px-4 pt-5 pb-1">
-        <span className="text-base font-semibold">Settings</span>
-      </SidebarHeader>
-      <SidebarContent>
-        {GROUPS.map((group) => (
-          <SidebarGroup key={group.label} className="py-1">
-            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {group.sections.map((entry) => (
-                  <SidebarMenuItem key={entry.slug}>
-                    <SidebarMenuButton
-                      isActive={entry.slug === activeSlug}
-                      onClick={() => onSelect(entry)}
-                    >
-                      <entry.icon />
-                      <span>{entry.label}</span>
-                      {entry.href ? (
-                        <ExternalLinkIcon className="ml-auto size-3.5 opacity-80" />
-                      ) : null}
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
-      </SidebarContent>
-    </Sidebar>
+    <nav aria-label="Settings sections" className="hidden w-60 shrink-0 flex-col gap-4 overflow-y-auto border-r border-border bg-muted/50 p-3 md:flex">
+      <span className="px-3 pt-2 text-base font-semibold">Settings</span>
+      {GROUPS.map((group) => (
+        <section key={group.label} aria-label={group.label}>
+          <h3 className="px-3 pb-1 text-xs font-medium text-muted-foreground">{group.label}</h3>
+          <ul className="flex flex-col gap-0.5">
+            {group.sections.map((entry) => {
+              const active = entry.slug === activeSlug;
+              return (
+                <li key={entry.slug}>
+                  <button
+                    type="button"
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => onSelect(entry)}
+                    className={cn(
+                      'flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40 [&>svg]:size-4 [&>svg]:shrink-0',
+                      active ? 'bg-foreground font-medium text-background' : 'hover:bg-foreground/6',
+                    )}
+                  >
+                    <entry.icon />
+                    <span className="min-w-0 flex-1 truncate">{entry.label}</span>
+                    {entry.href ? <ExternalLinkIcon className="size-3.5 opacity-80" /> : null}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </nav>
   );
 }
 

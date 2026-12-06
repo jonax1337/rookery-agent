@@ -1,4 +1,4 @@
-import { LiveNumber } from '@/components/common/live-number';
+import { BotIcon, BrainIcon, ClipboardCheckIcon, MessageSquareIcon } from '@/components/icons';
 import type { StatCardProps } from '@/components/blocks/stat-cards';
 import { RunningBadge } from '@/components/common/status-badge';
 import { Badge } from '@/components/ui/badge';
@@ -27,12 +27,13 @@ export function buildDashboardCards(input: DashboardCardInput): StatCardProps[] 
 }
 
 function liveTotal(totals: StatsTotals | null, key: keyof StatsTotals) {
-  return totals ? <LiveNumber value={totals[key]} /> : WAITING;
+  return totals ? formatNumber(totals[key]) : WAITING;
 }
 
 function memoriesCard({ totals, memoryStats, newMemories }: DashboardCardInput): StatCardProps {
   return {
     label: 'Memories',
+    icon: BrainIcon,
     value: liveTotal(totals, 'memories'),
     // "Learned", not "added": the day series counts every memory the assistant
     // wrote, the number above counts the ones still awake. A night that
@@ -60,6 +61,7 @@ function memoriesCard({ totals, memoryStats, newMemories }: DashboardCardInput):
 function agentsCard({ totals, proposals, flagged, teams }: DashboardCardInput): StatCardProps {
   return {
     label: 'Agents',
+    icon: BotIcon,
     value: liveTotal(totals, 'agents'),
     ...agentsBadge(totals, proposals),
     headline: agentsHeadline(flagged, teams),
@@ -88,6 +90,7 @@ function agentsHeadline(flagged: number, teams: number): string {
 function openTasksCard({ totals, runningTasks }: DashboardCardInput): StatCardProps {
   return {
     label: 'Open tasks',
+    icon: ClipboardCheckIcon,
     value: liveTotal(totals, 'openTasks'),
     ...(runningTasks > 0 ? { badge: <RunningBadge count={runningTasks} /> } : {}),
     headline: totals ? 'Of ' + formatNumber(totals.tasks) + ' tasks total' : ' ',
@@ -100,6 +103,7 @@ function openTasksCard({ totals, runningTasks }: DashboardCardInput): StatCardPr
 function conversationsCard({ totals }: DashboardCardInput): StatCardProps {
   return {
     label: 'Conversations',
+    icon: MessageSquareIcon,
     value: liveTotal(totals, 'sessions'),
     ...(totals && totals.archivedSessions > 0
       ? { badge: <Badge variant="outline">{formatNumber(totals.archivedSessions)} archived</Badge> }

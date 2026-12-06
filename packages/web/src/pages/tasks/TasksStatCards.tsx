@@ -1,4 +1,4 @@
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
+import { ActivityIcon, BanIcon, CircleCheckIcon, CircleDashedIcon } from '@/components/icons';
 import { StatCards } from '@/components/blocks/stat-cards';
 import { RunningBadge } from '@/components/common/status-badge';
 import { Badge } from '@/components/ui/badge';
@@ -20,14 +20,16 @@ export function TasksStatCards({ board, doneThisWeek, basis }: TasksStatCardsPro
       items={[
         {
           label: 'Open',
-          value: <CountingNumber number={board.open + board.planned} />,
+          icon: CircleDashedIcon,
+          value: formatNumber(board.open + board.planned),
           badge: <Badge variant="outline">{formatNumber(board.planned)} planned</Badge>,
           headline: 'Waiting to run',
           footnote: basis,
         },
         {
           label: 'Running',
-          value: <CountingNumber number={board.running} />,
+          icon: ActivityIcon,
+          value: formatNumber(board.running),
           // `RunningBadge` renders nothing at 0, and the card must not reserve
           // an empty action slot for it.
           badge: board.running > 0 ? <RunningBadge count={board.running} /> : undefined,
@@ -36,13 +38,15 @@ export function TasksStatCards({ board, doneThisWeek, basis }: TasksStatCardsPro
         },
         {
           label: 'Done',
-          value: <CountingNumber number={board.done} />,
+          icon: CircleCheckIcon,
+          value: formatNumber(board.done),
           headline: formatNumber(doneThisWeek) + ' this week',
           footnote: basis,
         },
         {
           label: 'Not done',
-          value: <CountingNumber number={notDone} />,
+          icon: BanIcon,
+          value: formatNumber(notDone),
           badge:
             board.failed > 0 ? (
               <Badge variant="destructive">{formatNumber(board.failed)} failed</Badge>

@@ -6,7 +6,6 @@ import { reportFailure } from '@/lib/errors';
 import { formatNumber } from '@/lib/stats';
 import type { ExternalHookSet, ExternalOverview } from '@/lib/types';
 import { useExternal } from '@/hooks/useExternal';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { SectionHeading } from '@/components/blocks/section-heading';
 import { EmptyState, NoResults, ServerOffline } from '@/components/common/empty-state';
@@ -92,7 +91,7 @@ export function ClaudeCodeSections() {
 
   return (
     <>
-      <Fade delay={100}>
+      <div>
         <SectionHeading title="From Claude Code" hint={sourcesHint(overview)}>
           <DataTable
             data={sources}
@@ -114,7 +113,7 @@ export function ClaudeCodeSections() {
               </Button>
             }
             empty={
-              <Fade>
+              <div>
                 <EmptyState
                   icon={BookOpenIcon}
                   title="Nothing found"
@@ -122,13 +121,13 @@ export function ClaudeCodeSections() {
                   variant="plain"
                   size="sm"
                 />
-              </Fade>
+              </div>
             }
           />
         </SectionHeading>
-      </Fade>
+      </div>
 
-      <Fade delay={150}>
+      <div>
         <SectionHeading title="Subagents from Claude Code" hint={subagentsHint(overview)}>
           <DataTable
             data={agents}
@@ -146,7 +145,7 @@ export function ClaudeCodeSections() {
             loading={external.loading}
             error={offline}
             empty={
-              <Fade>
+              <div>
                 <EmptyState
                   icon={BookOpenIcon}
                   title="Nothing found"
@@ -154,19 +153,19 @@ export function ClaudeCodeSections() {
                   variant="plain"
                   size="sm"
                 />
-              </Fade>
+              </div>
             }
             filteredEmpty={
-              <Fade>
+              <div>
                 <NoResults
                   query={agentSearch.trim() || undefined}
                   onReset={() => setAgentSearch('')}
                 />
-              </Fade>
+              </div>
             }
           />
         </SectionHeading>
-      </Fade>
+      </div>
 
       {/*
         Hook sets. Not a table: a hook is a command line that runs around
@@ -175,7 +174,7 @@ export function ClaudeCodeSections() {
         switch - and they only ever travel in this direction.
       */}
       {hooks.length ? (
-        <Fade delay={200}>
+        <div>
           <SectionHeading
             title="Hooks from Claude Code"
             hint="A hook set runs its own commands around every tool call of a turn. Off everywhere until you say otherwise, and approved separately for the assistant and for agents."
@@ -205,7 +204,7 @@ export function ClaudeCodeSections() {
               ))}
             </div>
           </SectionHeading>
-        </Fade>
+        </div>
       ) : null}
     </>
   );

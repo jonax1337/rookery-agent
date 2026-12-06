@@ -10,7 +10,6 @@ import { formatNumber } from '@/lib/stats';
 import type { Project } from '@/lib/types';
 import { useAllSessions } from '@/hooks/useAllSessions';
 import { useConnection, useOrgState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { useBulkAction, useConfirm } from '@/components/common/confirm-dialog';
 import { EmptyState, NoResults, ServerOffline } from '@/components/common/empty-state';
@@ -130,7 +129,7 @@ export function OrgProjectsPage() {
       {dialog}
       {bulk.dialog}
 
-      <Fade>
+      <div>
         <DataTable
           data={org.projects}
           columns={columns}
@@ -197,7 +196,7 @@ export function OrgProjectsPage() {
             <NoResults query={search.trim() || undefined} onReset={() => setSearch('')} />
           }
         />
-      </Fade>
+      </div>
 
       <ProjectDrawer
         project={drawerProject}

@@ -8,11 +8,6 @@ import { reportFailure } from '@/lib/errors';
 import { SLEEP_PHASE_DETAIL, SLEEP_PHASE_LABEL } from '@/lib/format';
 import { formatDateTime, formatNumber } from '@/lib/stats';
 import type { MemoryState } from '@/providers/rookery-provider';
-import {
-  RotatingText,
-  RotatingTextContainer,
-} from '@/components/animate-ui/primitives/texts/rotating';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 import { MetaList } from '@/components/common/meta-list';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -33,8 +28,7 @@ export function SleepCard({ sleep, onStart }: { sleep: Sleep; onStart(): void })
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2">
-          {/* size keeps the resting pose: the card title has no CSS
-              sizing for svgs, and lucide's default was 24. */}
+          {/* The card title has no CSS sizing for svgs, so the size is set here. */}
           <MoonIcon
             size={24}
             className={running ? 'animate-pulse text-primary' : 'text-muted-foreground'}
@@ -105,16 +99,12 @@ export function SleepCard({ sleep, onStart }: { sleep: Sleep; onStart(): void })
 function RunningIndicators({ sleep }: { sleep: Sleep }) {
   return (
     <>
-      {/* The one label here that changes on its own; RotatingText
-          slides it over whenever the sleep phase flips. */}
       <Badge variant="secondary">
-        <RotatingTextContainer text={SLEEP_PHASE_LABEL[sleep.phase] ?? 'is running'}>
-          <RotatingText />
-        </RotatingTextContainer>
+        {SLEEP_PHASE_LABEL[sleep.phase] ?? 'is running'}
       </Badge>
       {sleep.cycle > 0 ? (
         <span className="text-sm font-normal text-muted-foreground tabular-nums">
-          Cycle <SlidingNumber number={sleep.cycle} thousandSeparator="," />
+          Cycle {formatNumber(sleep.cycle)}
         </span>
       ) : null}
       <Spinner aria-label="Running" />

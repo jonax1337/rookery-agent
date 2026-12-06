@@ -2,7 +2,6 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import * as HeatGraph from 'heat-graph';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import {
   Card,
   CardContent,
@@ -203,181 +202,175 @@ export function ActivityHeatmapCard({ data, tokensAvailable = false, className }
   return (
     <Card className={cn('@container/card', className)}>
       <CardHeader>
-        <Fade asChild>
-          <CardTitle>Activity heatmap</CardTitle>
-        </Fade>
-        <Fade asChild delay={50}>
-          <CardDescription>
-            <span className="hidden @[540px]/card:block">
-              Message volume per day, {windowLabel}. Hover a day for its numbers.
-            </span>
-            <span className="@[540px]/card:hidden">Message volume per day</span>
-          </CardDescription>
-        </Fade>
+        <CardTitle>Activity heatmap</CardTitle>
+        <CardDescription>
+          <span className="hidden @[540px]/card:block">
+            Message volume per day, {windowLabel}. Hover a day for its numbers.
+          </span>
+          <span className="@[540px]/card:hidden">Message volume per day</span>
+        </CardDescription>
       </CardHeader>
-      <Fade asChild delay={100}>
-        <CardContent className="px-0">
-          <HeatGraph.Root
-            data={data.map((day) => ({ date: day.day, count: day.messages }))}
-            start={data[0]?.day}
-            end={data[data.length - 1]?.day}
-            weekStart="monday"
-            colorScale={HEAT_COLORS}
-            aria-hidden="true"
-          >
-            <div className="flex flex-col gap-1.5 px-2 sm:px-6">
-              {/*
-                The calendar fills the card's width - the cell edge is
-                computed from the measured grid width above, not assumed.
-                Below `MIN_CELL` the grid stops shrinking and this wrapper's
-                `overflow-x-auto` scrolls instead, so a whole year is never
-                squeezed into flat, unsquare cells.
-              */}
-              <div className="overflow-x-auto w-full">
-                <div className="w-full">
+      <CardContent className="px-0">
+        <HeatGraph.Root
+          data={data.map((day) => ({ date: day.day, count: day.messages }))}
+          start={data[0]?.day}
+          end={data[data.length - 1]?.day}
+          weekStart="monday"
+          colorScale={HEAT_COLORS}
+          aria-hidden="true"
+        >
+          <div className="flex flex-col gap-1.5 px-2 sm:px-6">
+            {/*
+              The calendar fills the card's width - the cell edge is
+              computed from the measured grid width above, not assumed.
+              Below `MIN_CELL` the grid stops shrinking and this wrapper's
+              `overflow-x-auto` scrolls instead, so a whole year is never
+              squeezed into flat, unsquare cells.
+            */}
+            <div className="overflow-x-auto w-full">
+              <div className="w-full">
+                {/*
+                  Month names over the columns they begin in. The row is
+                  laid out by hand rather than by grid because the labels
+                  mark positions, not slots - the same trick GitHub's own
+                  graph uses. Below a half-card wide, the block scrolls
+                  under the card's overflow and the labels would smear, so
+                  the row steps aside there.
+                */}
+                <div
+                  className="relative h-4 hidden @[540px]/card:block"
+                  style={{ marginLeft: GRID_LEFT }}
+                >
+                  <HeatGraph.MonthLabels>
+                    {({ label }) => (
+                      <span
+                        key={`${label.month}-${label.column}`}
+                        className="absolute top-0 text-[10px] leading-4 font-medium text-muted-foreground"
+                        style={{ left: label.column * step }}
+                      >
+                        {HeatGraph.MONTH_SHORT[label.month] ?? ''}
+                      </span>
+                    )}
+                  </HeatGraph.MonthLabels>
+                </div>
+                <div className="flex items-center gap-2 w-full">
                   {/*
-                    Month names over the columns they begin in. The row is
-                    laid out by hand rather than by grid because the labels
-                    mark positions, not slots - the same trick GitHub's own
-                    graph uses. Below a half-card wide, the block scrolls
-                    under the card's overflow and the labels would smear, so
-                    the row steps aside there.
+                    Weekday initials in the gutter, every other row - Monday,
+                    Wednesday, Friday, like the graph this layout imitates.
+                    The labels sit in a grid with the same row template as
+                    the cells, so rows line up by construction.
                   */}
                   <div
-                    className="relative h-4 hidden @[540px]/card:block"
-                    style={{ marginLeft: GRID_LEFT }}
+                    className="grid shrink-0 justify-items-end"
+                    style={{
+                      width: DAY_GUTTER,
+                      gridTemplateRows: `repeat(7, ${cellSize}px)`,
+                      rowGap: GAP,
+                    }}
                   >
-                    <HeatGraph.MonthLabels>
-                      {({ label }) => (
-                        <span
-                          key={`${label.month}-${label.column}`}
-                          className="absolute top-0 text-[10px] leading-4 font-medium text-muted-foreground"
-                          style={{ left: label.column * step }}
-                        >
-                          {HeatGraph.MONTH_SHORT[label.month] ?? ''}
-                        </span>
-                      )}
-                    </HeatGraph.MonthLabels>
+                    <HeatGraph.DayLabels>
+                      {({ label }) =>
+                        label.row % 2 === 0 && label.row <= LAST_LABELLED_ROW ? (
+                          <span
+                            style={{ gridRow: label.row + 1 }}
+                            className="text-[10px] leading-none text-muted-foreground"
+                          >
+                            {HeatGraph.DAY_SHORT[label.dayOfWeek] ?? ''}
+                          </span>
+                        ) : null
+                      }
+                    </HeatGraph.DayLabels>
                   </div>
-                  <div className="flex items-center gap-2 w-full">
-                    {/*
-                      Weekday initials in the gutter, every other row - Monday,
-                      Wednesday, Friday, like the graph this layout imitates.
-                      The labels sit in a grid with the same row template as
-                      the cells, so rows line up by construction.
-                    */}
-                    <div
-                      className="grid shrink-0 justify-items-end"
+                  <div ref={gridRef} className="min-w-0 flex-1">
+                    <HeatGraph.Grid
                       style={{
-                        width: DAY_GUTTER,
+                        gridTemplateColumns: `repeat(${weeks}, ${cellSize}px)`,
                         gridTemplateRows: `repeat(7, ${cellSize}px)`,
-                        rowGap: GAP,
+                        gap: GAP,
                       }}
                     >
-                      <HeatGraph.DayLabels>
-                        {({ label }) =>
-                          label.row % 2 === 0 && label.row <= LAST_LABELLED_ROW ? (
-                            <span
-                              style={{ gridRow: label.row + 1 }}
-                              className="text-[10px] leading-none text-muted-foreground"
-                            >
-                              {HeatGraph.DAY_SHORT[label.dayOfWeek] ?? ''}
-                            </span>
-                          ) : null
-                        }
-                      </HeatGraph.DayLabels>
-                    </div>
-                    <div ref={gridRef} className="min-w-0 flex-1">
-                      <HeatGraph.Grid
-                        style={{
-                          gridTemplateColumns: `repeat(${weeks}, ${cellSize}px)`,
-                          gridTemplateRows: `repeat(7, ${cellSize}px)`,
-                          gap: GAP,
-                        }}
-                      >
-                        {() => <HeatGraph.Cell className="rounded-[2px]" />}
-                      </HeatGraph.Grid>
-                    </div>
+                      {() => <HeatGraph.Cell className="rounded-[2px]" />}
+                    </HeatGraph.Grid>
                   </div>
-                </div>
-              </div>
-              <div
-                className="flex items-center justify-between pt-1 text-[10px] text-muted-foreground"
-                style={{ paddingLeft: GRID_LEFT }}
-              >
-                <span>
-                  {formatNumber(total)} messages in {windowLabel}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <span>Less</span>
-                  <HeatGraph.Legend>
-                    {({ item }) => (
-                      <HeatGraph.LegendLevel
-                        key={item.level}
-                        className="size-[11px] rounded-[2px]"
-                        style={{ backgroundColor: item.color }}
-                      />
-                    )}
-                  </HeatGraph.Legend>
-                  <span>More</span>
                 </div>
               </div>
             </div>
-            {/*
-              Radix popper content, unstyled by the package - the popover
-              look comes from the card tokens. Rendered without a portal, it
-              stays inside the card and dies with the hover that opened it.
-            */}
-            <HeatGraph.Tooltip className="z-50 rounded-lg border bg-popover px-3 py-2 shadow-md">
-              {({ cell }) => (
-                <DayTooltip
-                  date={cell.date}
-                  entry={byDay.get(dayKey(cell.date))}
-                  tokensAvailable={tokensAvailable}
-                />
-              )}
-            </HeatGraph.Tooltip>
-          </HeatGraph.Root>
+            <div
+              className="flex items-center justify-between pt-1 text-[10px] text-muted-foreground"
+              style={{ paddingLeft: GRID_LEFT }}
+            >
+              <span>
+                {formatNumber(total)} messages in {windowLabel}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <span>Less</span>
+                <HeatGraph.Legend>
+                  {({ item }) => (
+                    <HeatGraph.LegendLevel
+                      key={item.level}
+                      className="size-[11px] rounded-[2px]"
+                      style={{ backgroundColor: item.color }}
+                    />
+                  )}
+                </HeatGraph.Legend>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
           {/*
-            The numbers the calendar shades. The graph above is aria-hidden,
-            so this table is the only thing a screen reader gets - the same
-            bargain the trend cards on the other pages strike.
+            Radix popper content, unstyled by the package - the popover
+            look comes from the card tokens. Rendered without a portal, it
+            stays inside the card and dies with the hover that opened it.
           */}
-          <table className="sr-only">
-            <caption>Activity heatmap - message volume per day</caption>
-            <thead>
-              <tr>
-                <th scope="col">Day</th>
-                <th scope="col">Messages</th>
-                <th scope="col">Conversations</th>
-                <th scope="col">Runs</th>
+          <HeatGraph.Tooltip className="z-50 rounded-lg border bg-popover px-3 py-2 shadow-md">
+            {({ cell }) => (
+              <DayTooltip
+                date={cell.date}
+                entry={byDay.get(dayKey(cell.date))}
+                tokensAvailable={tokensAvailable}
+              />
+            )}
+          </HeatGraph.Tooltip>
+        </HeatGraph.Root>
+        {/*
+          The numbers the calendar shades. The graph above is aria-hidden,
+          so this table is the only thing a screen reader gets - the same
+          bargain the trend cards on the other pages strike.
+        */}
+        <table className="sr-only">
+          <caption>Activity heatmap - message volume per day</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Messages</th>
+              <th scope="col">Conversations</th>
+              <th scope="col">Runs</th>
+              {tokensAvailable ? (
+                <>
+                  <th scope="col">Input tokens</th>
+                  <th scope="col">Output tokens</th>
+                </>
+              ) : null}
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((day) => (
+              <tr key={day.day}>
+                <th scope="row">{formatDate(day.day)}</th>
+                <td>{formatNumber(day.messages)}</td>
+                <td>{formatNumber(day.sessions)}</td>
+                <td>{formatNumber(day.assignments)}</td>
                 {tokensAvailable ? (
                   <>
-                    <th scope="col">Input tokens</th>
-                    <th scope="col">Output tokens</th>
+                    <td>{formatNumber(day.inputTokens)}</td>
+                    <td>{formatNumber(day.outputTokens)}</td>
                   </>
                 ) : null}
               </tr>
-            </thead>
-            <tbody>
-              {data.map((day) => (
-                <tr key={day.day}>
-                  <th scope="row">{formatDate(day.day)}</th>
-                  <td>{formatNumber(day.messages)}</td>
-                  <td>{formatNumber(day.sessions)}</td>
-                  <td>{formatNumber(day.assignments)}</td>
-                  {tokensAvailable ? (
-                    <>
-                      <td>{formatNumber(day.inputTokens)}</td>
-                      <td>{formatNumber(day.outputTokens)}</td>
-                    </>
-                  ) : null}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </CardContent>
-      </Fade>
+            ))}
+          </tbody>
+        </table>
+      </CardContent>
     </Card>
   );
 }

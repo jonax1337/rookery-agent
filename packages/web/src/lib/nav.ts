@@ -96,8 +96,9 @@ export const ROUTE_META: RouteMeta[] = [
   { path: '/voice', label: 'Voice', icon: VoiceIcon },
   // Notifications: what Rookery stores for the user - a schedule result, an
   // agent's question, a finished card. It keeps the old `/inbox` path so
-  // links and the Telegram `/inbox` command still land here.
-  { path: '/inbox', label: 'Notifications', icon: InboxIcon, group: 'work' },
+  // links and the Telegram `/inbox` command still land here. No `group`: the
+  // bell in the header is its door, with the unread count on it.
+  { path: '/inbox', label: 'Notifications', icon: InboxIcon },
   // Every open Claude Code terminal - conversations and agents at work - as
   // tabs or side by side.
   { path: '/workspace', label: 'Workspace', icon: TerminalIcon, group: 'work' },

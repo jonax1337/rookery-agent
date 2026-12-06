@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import { BadgeAlertIcon } from '@/components/icons';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { EmptyState } from '@/components/common/empty-state';
 import { ResultCard } from '@/components/common/result-card';
 import { RunTerminal } from '@/components/common/run-terminal';
@@ -49,7 +48,7 @@ export function AssignmentDetailTabs({
   const open = isOpenStatus(status);
 
   return (
-    <Fade delay={200}>
+    <div>
       <Tabs value={tab} onValueChange={(value) => setTab(value as TabValue)}>
         <TabsList>
           <TabsTrigger value="result">Result</TabsTrigger>
@@ -98,7 +97,7 @@ export function AssignmentDetailTabs({
           <DelegatedRunsTable runs={delegated} onCancelRun={onCancelRun} />
         </TabsContent>
       </Tabs>
-    </Fade>
+    </div>
   );
 }
 

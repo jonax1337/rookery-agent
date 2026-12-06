@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import type { AgentAction, AgentDetail, AgentPerformance } from '@/lib/types';
 
@@ -37,9 +36,9 @@ function findPendingReplacement(
 /** A block of the page that fades in and keeps the page's side gutters. */
 function GutteredFade({ delay, children }: { delay: number; children: ReactNode }) {
   return (
-    <Fade delay={delay}>
+    <div>
       <div className="px-4 lg:px-6">{children}</div>
-    </Fade>
+    </div>
   );
 }
 
@@ -65,24 +64,24 @@ export function AgentDetailBody({
 
   return (
     <PageBody>
-      <Fade>
+      <div>
         <AgentHeaderLine detail={detail} />
-      </Fade>
+      </div>
 
       <GutteredFade delay={50}>
         <AgentFacts agent={agent} />
       </GutteredFade>
 
-      <Fade delay={100}>
+      <div>
         <AgentStatCards assignments={detail.assignments} memories={detail.memories} />
-      </Fade>
+      </div>
 
-      <Fade delay={150}>
+      <div>
         <div className="grid gap-4 px-4 lg:px-6 lg:grid-cols-2">
           <PerformanceCard performance={performance} />
           <PersonnelRecordCard actions={actions} />
         </div>
-      </Fade>
+      </div>
 
       {handover ? (
         <GutteredFade delay={150}>
@@ -115,9 +114,9 @@ export function AgentDetailBody({
 
       <AgentWorkLines agent={agent} />
 
-      <Fade delay={250} className="px-4 lg:px-6">
+      <div className="px-4 lg:px-6">
         <AgentTabs detail={detail} onAssign={() => assignment.setOpen(true)} />
-      </Fade>
+      </div>
 
       <AssignmentDrawer agent={agent} assignment={assignment} />
     </PageBody>

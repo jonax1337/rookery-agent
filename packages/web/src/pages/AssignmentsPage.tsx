@@ -2,7 +2,6 @@ import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { SendIcon } from '@/components/icons';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { useCancelAssignment } from '@/components/common/entity-actions';
@@ -114,7 +113,7 @@ export function AssignmentsPage() {
 
       <AssignmentsOverview failed={baseState === 'error'} summary={summary} onRetry={retry} />
 
-      <Fade delay={100}>
+      <div>
         <DataTable
           data={rows}
           columns={columns}
@@ -147,7 +146,7 @@ export function AssignmentsPage() {
           )}
           error={listState === 'error' ? <ServerOffline onRetry={retry} size="sm" /> : undefined}
           empty={
-            <Fade>
+            <div>
               <EmptyState
                 icon={SendEmptyIcon}
                 title="Nothing has run yet"
@@ -157,10 +156,10 @@ export function AssignmentsPage() {
                 variant="plain"
                 size="sm"
               />
-            </Fade>
+            </div>
           }
         />
-      </Fade>
+      </div>
 
       <AssignAgentDrawer
         open={assignOpen}

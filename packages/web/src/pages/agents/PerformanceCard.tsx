@@ -1,4 +1,4 @@
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
+import { formatNumber } from '@/lib/stats';
 import { EMPTY_CELL } from '@/components/blocks/data-table/table-columns';
 import { TrendIndicator } from '@/components/common/trend-indicator';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -23,7 +23,7 @@ export function PerformanceCard({ performance }: { performance: AgentPerformance
         <div className="flex items-baseline gap-3">
           <span className="numeric text-3xl font-semibold">
             {performance.average !== null ? (
-              <CountingNumber number={performance.average} decimalPlaces={1} />
+              formatNumber(performance.average, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
             ) : (
               EMPTY_CELL
             )}
@@ -37,7 +37,7 @@ export function PerformanceCard({ performance }: { performance: AgentPerformance
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Failure rate (last 20)</span>
           <span className="numeric">
-            <CountingNumber number={Math.round(performance.failureRate * 100)} />%
+            {formatNumber(Math.round(performance.failureRate * 100))}%
           </span>
         </div>
       </CardContent>

@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { EmptyState } from '@/components/common/empty-state';
 import { Button } from '@/components/ui/button';
@@ -31,7 +30,7 @@ export function GetStarted({
 }: GetStartedProps) {
   return (
     <PageBody>
-      <Fade>
+      <div>
         <div className="px-4 lg:px-6">
           <EmptyState
             illustration="idle"
@@ -54,12 +53,12 @@ export function GetStarted({
             }
           />
         </div>
-      </Fade>
-      <Fade delay={50}>
+      </div>
+      <div>
         <div className="px-4 lg:px-6">
           <ProviderPanel providers={providers} quotas={quotas} defaultProvider={defaultProvider} />
         </div>
-      </Fade>
+      </div>
     </PageBody>
   );
 }

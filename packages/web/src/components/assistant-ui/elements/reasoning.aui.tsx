@@ -17,18 +17,18 @@ import {
   reasoningVariants,
   type ReasoningRootProps,
 } from "./reasoning";
-import { DISCLOSURE_ANIMATION_MS } from "./surfaces";
+import { DISCLOSURE_SCROLL_LOCK_MS } from "./surfaces";
 
 export type { ReasoningRootProps } from "./reasoning";
 
-/** `ReasoningRoot` with the thread viewport scroll locked during disclosure animations. */
+/** `ReasoningRoot` with the thread viewport scroll locked while the disclosure opens or closes. */
 function ReasoningRoot({
   ref,
   onAnimationStart,
   ...props
 }: ReasoningRootProps) {
   const collapsibleRef = useRef<HTMLDivElement | null>(null);
-  const lockScroll = useScrollLock(collapsibleRef, DISCLOSURE_ANIMATION_MS);
+  const lockScroll = useScrollLock(collapsibleRef, DISCLOSURE_SCROLL_LOCK_MS);
 
   const handleAnimationStart = useCallback(() => {
     lockScroll();

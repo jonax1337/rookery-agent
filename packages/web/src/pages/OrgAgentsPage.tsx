@@ -11,8 +11,6 @@ import { formatNumber } from '@/lib/stats';
 import type { Agent, PermissionLevel } from '@/lib/types';
 import { useOrgPerformance } from '@/hooks/useOrgPerformance';
 import { useOrgState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { useBulkAction, useConfirm } from '@/components/common/confirm-dialog';
 import { EmptyState, NoResults, ServerOffline } from '@/components/common/empty-state';
@@ -142,7 +140,7 @@ export function OrgAgentsPage() {
       {dialog}
       {bulk.dialog}
 
-      <Fade>
+      <div>
         <DataTable
           data={rows}
           columns={columns}
@@ -218,7 +216,7 @@ export function OrgAgentsPage() {
             // which, with the facet filters applied before the hand-over, is also
             // what an empty filter result looks like. The two say different
             // things, so the page picks the right sentence.
-            <Fade>
+            <div>
               {filtered ? (
                 <NoResults onReset={resetEverything} />
               ) : (
@@ -231,21 +229,21 @@ export function OrgAgentsPage() {
                   variant="plain"
                 />
               )}
-            </Fade>
+            </div>
           }
           filteredEmpty={
-            <Fade>
+            <div>
               <NoResults query={search.trim() || undefined} onReset={resetEverything} />
-            </Fade>
+            </div>
           }
         />
-      </Fade>
+      </div>
 
       {filtered && rows.length > 0 ? (
-        <Fade delay={50}>
+        <div>
           <div className="px-4 lg:px-6">
             <p className="text-xs text-muted-foreground">
-              Filtered from <CountingNumber number={org.agents.length} /> active agents.{' '}
+              Filtered from {formatNumber(org.agents.length)} active agents.{' '}
               <Button
                 variant="link"
                 className="h-auto gap-0 p-0 text-left align-baseline"
@@ -255,7 +253,7 @@ export function OrgAgentsPage() {
               </Button>
             </p>
           </div>
-        </Fade>
+        </div>
       ) : null}
 
       <AgentDrawer

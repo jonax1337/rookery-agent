@@ -5,7 +5,6 @@ import { NO_PROJECT, isSettableTaskStatus } from '@/lib/format';
 import { countSince, formatNumber } from '@/lib/stats';
 import { useConnection, useOrgState, useTasksState } from '@/providers/rookery-provider';
 import { useStatsTotals } from '@/hooks/useStatsTotals';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { usePageMeta } from '@/components/shell/page-meta';
 import { PageBody } from '@/components/blocks/page-body';
 import { DataTable } from '@/components/blocks/data-table/data-table';
@@ -158,17 +157,17 @@ export function TasksPage() {
 
       <BoardWatchLine socket={socket} />
 
-      <Fade>
+      <div>
         <TasksStatCards board={tasks.countByStatus} doneThisWeek={doneThisWeek} basis={basis} />
-      </Fade>
+      </div>
 
-      <Fade delay={50}>
+      <div>
         <div className="px-4 lg:px-6">
           <TasksTrendCard tasks={tasks.tasks} capped={capped} />
         </div>
-      </Fade>
+      </div>
 
-      <Fade delay={100} key={view}>
+      <div key={view}>
         {view === 'board' ? (
           <div className="px-4 lg:px-6">
             <TaskBoard
@@ -236,7 +235,7 @@ export function TasksPage() {
               />
             )}
             empty={
-              <Fade>
+              <div>
                 <EmptyState
                   illustration="idle"
                   title="No tasks yet"
@@ -245,11 +244,11 @@ export function TasksPage() {
                   actionTo="/tasks/new"
                   variant="plain"
                 />
-              </Fade>
+              </div>
             }
           />
         )}
-      </Fade>
+      </div>
 
       <TaskDrawer task={drawerTask} onClose={() => setDrawerId(null)} />
     </PageBody>

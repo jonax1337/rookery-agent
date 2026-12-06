@@ -1,7 +1,5 @@
 import { useRef, type ComponentProps, type ReactNode } from 'react';
 
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { Button } from '@/components/ui/button';
 import {
   Drawer,
@@ -77,9 +75,9 @@ export function DetailDrawer({
       {trigger ? <DrawerTrigger asChild>{trigger}</DrawerTrigger> : null}
       <DrawerContent className={className}>
         <DrawerHeader className="gap-1">
-          <Blur>
+          <div>
             <DrawerTitle>{title}</DrawerTitle>
-          </Blur>
+          </div>
           {/*
             Radix warns - rightly - about a dialog without a description. When
             the page has nothing to say here, the line stays for screen
@@ -87,18 +85,15 @@ export function DetailDrawer({
             sr-only sits on the Blur wrapper so the hidden line keeps taking
             no space in the header gap.
           */}
-          <Blur delay={50} className={cn(!description && 'sr-only')}>
+          <div className={cn(!description && 'sr-only')}>
             <DrawerDescription>
               {description ?? 'Details for the selected item'}
             </DrawerDescription>
-          </Blur>
+          </div>
         </DrawerHeader>
-        <Fade
-          delay={100}
-          className="flex flex-col gap-4 overflow-y-auto px-4 text-sm"
-        >
+        <div className="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
           {children}
-        </Fade>
+        </div>
         <DrawerFooter>
           {footer}
           <DrawerClose asChild>

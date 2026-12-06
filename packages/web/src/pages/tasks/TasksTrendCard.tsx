@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 
 import { cappedBadge } from '@/components/blocks/stat-cards';
 import { TrendChartCard } from '@/components/blocks/trend-chart-card';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { EmptyState } from '@/components/common/empty-state';
 import { bucketByDay, daysAgo, formatNumber, type DayPoint } from '@/lib/stats';
 import type { Task } from '@/lib/types';
@@ -40,7 +39,7 @@ export function TasksTrendCard({ tasks, capped }: TasksTrendCardProps) {
       ]}
       {...cappedBadge(capped)}
       empty={
-        <Fade>
+        <div>
           <EmptyState
             icon={ClipboardEmptyIcon}
             title="Nothing completed yet"
@@ -48,7 +47,7 @@ export function TasksTrendCard({ tasks, capped }: TasksTrendCardProps) {
             variant="plain"
             size="sm"
           />
-        </Fade>
+        </div>
       }
     />
   );

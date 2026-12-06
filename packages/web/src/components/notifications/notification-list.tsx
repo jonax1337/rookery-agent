@@ -117,9 +117,10 @@ export function NotificationList({
   const heading = archived ? 'Archive' : (NOTIFICATION_FILTERS.find((entry) => entry.id === filter)?.label ?? 'All');
 
   return (
-    <div className="flex h-full min-h-0 w-full min-w-0 flex-col">
-      <div className="flex h-[52px] shrink-0 items-center gap-2 px-4">
-        <h1 className="shrink-0 text-xl font-bold">{heading}</h1>
+    <div className="@container/list flex h-full min-h-0 w-full min-w-0 flex-col">
+      {/* `flex-wrap`: in a narrow pane the controls drop below the heading instead of being cut off. */}
+      <div className="flex min-h-[52px] shrink-0 flex-wrap items-center gap-2 px-4 py-1">
+        <h2 className="shrink-0 text-xl font-bold">{heading}</h2>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           {!archived && (
             <>
@@ -140,7 +141,8 @@ export function NotificationList({
                 disabled={!onMarkAllRead}
               >
                 <CheckIcon />
-                Mark all read
+                {/* A narrow pane has room for the icon only; the name stays for screen readers. */}
+                <span className="@max-sm/list:sr-only">Mark all read</span>
               </Button>
             </>
           )}
@@ -152,7 +154,7 @@ export function NotificationList({
       <div className="shrink-0 p-4">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input value={search} onChange={(event) => onSearch(event.target.value)} placeholder="Search" className="pl-8" />
+          <Input value={search} onChange={(event) => onSearch(event.target.value)} placeholder="Search" aria-label="Search notifications" className="pl-8" />
         </div>
       </div>
 
@@ -173,7 +175,7 @@ export function NotificationList({
           // it grows to the widest row instead of the pane and every `truncate`
           // below measures against that. Only `!important` beats an inline style.
           <ScrollArea className="h-full [&>[data-slot=scroll-area-viewport]>div]:block!">
-            <div className="flex flex-col gap-2 px-4 pb-4">
+            <div className="flex flex-col gap-1 px-2 pb-2">
               {notifications.map((notification) => {
                 const unread = notification.readAt == null && !archived;
                 const selected = notification.id === selectedId;
@@ -184,7 +186,7 @@ export function NotificationList({
                     type="button"
                     onClick={() => onSelect(notification.id)}
                     className={cn(
-                      'flex w-full min-w-0 flex-col items-start gap-2 rounded-lg border p-3 text-left text-sm transition-all hover:bg-accent',
+                      'flex w-full min-w-0 flex-col items-start gap-2 rounded-2xl p-3 text-left text-sm hover:bg-muted/70',
                       selected && 'bg-muted',
                     )}
                   >

@@ -1,4 +1,3 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { FieldSet } from '@/components/ui/field';
 import type { OrgConfig, PublicConfig } from '@/lib/types';
 import { NumberField, SwitchField } from './fields';
@@ -13,7 +12,7 @@ export function OrgSection({
   const org = draft.org;
 
   return (
-    <Fade>
+    <div>
       <FieldSet>
         <NumberField
           id="set-concurrency"
@@ -81,6 +80,6 @@ export function OrgSection({
           onChange={(on) => setOrg({ interactiveRuns: on })}
         />
       </FieldSet>
-    </Fade>
+    </div>
   );
 }

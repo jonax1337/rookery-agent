@@ -1,42 +1,38 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
+
+import { ArrowLeftIcon, BellIcon, MenuIcon, SearchIcon } from '@/components/icons';
 import { useBreadcrumbs } from '@/lib/nav';
-import { useConfig, useConnection } from '@/providers/rookery-provider';
+import { formatNumber } from '@/lib/stats';
+import { useConfig, useConnection, useNotificationState } from '@/providers/rookery-provider';
+import { CountBubble } from '@/components/shell/app-rail';
 import { CONNECTION_LABEL, connectionStatus } from '@/components/shell/connection-status';
 import { usePageMetaValue } from '@/components/shell/page-meta';
 import { Badge } from '@/components/ui/badge';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Kbd, KbdGroup } from '@/components/ui/kbd';
-import { Separator } from '@/components/ui/separator';
-import { useSidebar } from '@/components/ui/sidebar';
-import { ArrowLeftIcon, PanelLeftCloseIcon as PanelLeftIcon, SearchIcon } from "@/components/icons";
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface SiteHeaderProps {
   /** Opens the command palette the shell owns. */
   onSearch(): void;
+  /** Opens the navigation sheet on screens too narrow for the rail. */
+  onOpenNav(): void;
 }
 
 /**
- * The one header, above both sidebar and content (sidebar-16).
+ * The top of every page: where you are, in large type, and the few things
+ * reachable from anywhere - search, notifications - as round controls on the
+ * right.
  *
- * It shows where the reader is, what the page offers, and whether the server
- * is there. Losing the connection used to push a full-width Alert above every
- * page and shove the layout down by four rem; here it is a badge that changes
- * nothing about the geometry.
+ * The page's name is the one level-one heading in the app; the ancestors above
+ * it are links back up. Losing the connection shows as a badge beside the
+ * title rather than a banner, so the layout never shifts.
  */
-export function SiteHeader({ onSearch }: SiteHeaderProps) {
-  const { toggleSidebar } = useSidebar();
+export function SiteHeader({ onSearch, onOpenNav }: SiteHeaderProps) {
   const { connected, offline } = useConnection();
   const { assistantName } = useConfig();
+  const notifications = useNotificationState();
   const { title, breadcrumb, actions } = usePageMetaValue();
   const { pathname } = useLocation();
 
@@ -45,7 +41,8 @@ export function SiteHeader({ onSearch }: SiteHeaderProps) {
   const fallback = useBreadcrumbs(title);
   const crumbs = breadcrumb ?? fallback;
   const leaf = crumbs[crumbs.length - 1]?.label;
-  const parent = crumbs.slice(0, -1).reverse().find((crumb) => crumb.to && crumb.to !== pathname);
+  const ancestors = crumbs.slice(0, -1);
+  const parent = ancestors.slice().reverse().find((crumb) => crumb.to && crumb.to !== pathname);
 
   useEffect(() => {
     document.title = leaf ? leaf + ' · ' + assistantName : assistantName;
@@ -82,117 +79,95 @@ export function SiteHeader({ onSearch }: SiteHeaderProps) {
     setConnectionMessage(CONNECTION_LABEL[status]);
   }, [status]);
 
-  return (
-    <header className="sticky top-0 z-50 flex w-full shrink-0 items-center border-b bg-background">
-      <div className="flex min-h-(--header-height) w-full flex-wrap items-center gap-2 px-4 py-2 sm:h-(--header-height) sm:flex-nowrap sm:py-0">
-        <Button
-          className="h-8 w-8"
-          variant="ghost"
-          size="icon"
-          onClick={toggleSidebar}
-          aria-label="Toggle sidebar"
-        >
-          <PanelLeftIcon />
-        </Button>
-        <Separator
-          orientation="vertical"
-          className="mr-2 hidden data-vertical:h-4 data-vertical:self-auto sm:block"
-        />
-        {parent?.to ? (
-          <Button variant="ghost" size="icon" className="size-8 shrink-0 sm:hidden" asChild>
-            <Link to={parent.to} aria-label={'Back: ' + parent.label}>
-              <ArrowLeftIcon />
-            </Link>
-          </Button>
-        ) : null}
+  const unread = notifications.unreadCount;
+  const bellLabel = unread > 0 ? 'Notifications, ' + formatNumber(unread) + ' unread' : 'Notifications';
 
-        <Fade asChild>
-          <Breadcrumb className="hidden min-w-0 flex-1 sm:block">
-            <BreadcrumbList className="flex-nowrap">
-              {crumbs.map((crumb, index) => (
+  return (
+    <header className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-3 px-4 pt-4 pb-2 md:pt-6 lg:px-6">
+      <Button variant="outline" size="icon" className="md:hidden" onClick={onOpenNav} aria-label="Open navigation">
+        <MenuIcon />
+      </Button>
+      {parent?.to ? (
+        <Button variant="ghost" size="icon" className="shrink-0 sm:hidden" asChild>
+          <Link to={parent.to} aria-label={'Back: ' + parent.label}>
+            <ArrowLeftIcon />
+          </Link>
+        </Button>
+      ) : null}
+
+      <div className="min-w-0 flex-1">
+        {ancestors.length > 0 && (
+          <nav aria-label="Breadcrumb" className="hidden sm:block">
+            <ol className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+              {ancestors.map((crumb, index) => (
                 <Fragment key={crumb.label + index}>
-                  {index > 0 && <BreadcrumbSeparator />}
-                  <BreadcrumbItem className="min-w-0">
-                    {/*
-                      The last crumb is where you already stand, so it never
-                      becomes a link - not even when a page hands one a `to`.
-                      Guarding it here rather than at every call site is the only
-                      way it stays true for pages written later.
-                    */}
-                    {crumb.to && index < crumbs.length - 1 ? (
-                      <BreadcrumbLink asChild>
-                        <Link to={crumb.to} className="truncate">{crumb.label}</Link>
-                      </BreadcrumbLink>
+                  {index > 0 && <li aria-hidden="true">/</li>}
+                  <li className="min-w-0 truncate">
+                    {crumb.to ? (
+                      <Link to={crumb.to} className="rounded-sm outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40">
+                        {crumb.label}
+                      </Link>
                     ) : (
-                      <BreadcrumbPage className="truncate">{crumb.label}</BreadcrumbPage>
+                      crumb.label
                     )}
-                  </BreadcrumbItem>
+                  </li>
                 </Fragment>
               ))}
-            </BreadcrumbList>
-          </Breadcrumb>
-        </Fade>
-        {/*
-          Narrow screens have no room for a chain, only for where you are -
-          and from `sm` up the breadcrumb takes that job over visually. The
-          heading stays either way: `sr-only` is absolutely positioned and
-          takes no room in this flex row, and without it no page in the app
-          would have a level-one heading at all.
-        */}
-        <Fade asChild delay={50}>
-          <h1 className="min-w-0 flex-1 truncate text-base font-medium sm:sr-only">{leaf}</h1>
-        </Fade>
-
-        {!connected && (
-          <Badge variant="destructive" className="ml-1">
-            Disconnected
-          </Badge>
+            </ol>
+          </nav>
         )}
+        <div className="flex min-w-0 items-center gap-3">
+          <h1 className="min-w-0 truncate text-2xl leading-tight md:text-[1.875rem]">{leaf}</h1>
+          {!connected && <Badge variant="destructive">Disconnected</Badge>}
+        </div>
+      </div>
 
-        <div className="sr-only" role="status" aria-live="polite">
-          {connectionMessage}
-        </div>
-        <div className="sr-only" role="status" aria-live="polite">
-          {routeMessage}
-        </div>
+      <div className="sr-only" role="status" aria-live="polite">
+        {connectionMessage}
+      </div>
+      <div className="sr-only" role="status" aria-live="polite">
+        {routeMessage}
+      </div>
 
-        {/*
-          `gap-2`, not `gap-1`: page actions are separate controls and have to
-          look separate. They used to be welded into a `ButtonGroup`, which is
-          built for buttons of one variant - a filled primary glued to an
-          outlined secondary reads as a control missing a border.
-        */}
-        {actions ? (
-          <div className="order-last flex w-full min-w-0 flex-wrap items-center justify-end gap-2 [&>div]:max-w-full [&>div]:flex-wrap has-[>[data-size=icon-sm]:only-child]:order-none has-[>[data-size=icon-sm]:only-child]:w-auto sm:order-none sm:ml-auto sm:w-auto">
-            {actions}
-          </div>
-        ) : null}
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onSearch}
-            className="hidden w-56 justify-start text-muted-foreground xl:flex"
-          >
-            <SearchIcon />
-            Search …
-            <KbdGroup className="ml-auto">
-              <Kbd>Ctrl</Kbd>
-              <Kbd>K</Kbd>
-            </KbdGroup>
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onSearch}
-            aria-label="Search"
-            className="xl:hidden"
-          >
-            <SearchIcon />
-          </Button>
+      {/*
+        Page actions sit between the title and the global controls, and drop
+        to a row of their own below the title when the screen is narrow.
+      */}
+      {actions ? (
+        <div className="order-last flex w-full min-w-0 flex-wrap items-center justify-end gap-2 [&>div]:max-w-full [&>div]:flex-wrap sm:order-none sm:w-auto">
+          {actions}
         </div>
+      ) : null}
+
+      <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={onSearch}
+          className="hidden h-11 w-72 items-center gap-2 rounded-full bg-card pr-1.5 pl-5 text-sm text-muted-foreground shadow-card outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 xl:flex"
+        >
+          Search anything …
+          <KbdGroup className="ml-auto">
+            <Kbd>Ctrl</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+          <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
+            <SearchIcon className="size-4" />
+          </span>
+        </button>
+        <Button variant="outline" size="icon-lg" onClick={onSearch} aria-label="Search" className="xl:hidden">
+          <SearchIcon />
+        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button asChild variant="outline" size="icon-lg" className="relative" aria-label={bellLabel}>
+              <Link to="/inbox">
+                <BellIcon />
+                {unread > 0 && <CountBubble value={unread} tone="alert" />}
+              </Link>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">{bellLabel}</TooltipContent>
+        </Tooltip>
       </div>
     </header>
   );

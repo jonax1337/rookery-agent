@@ -10,8 +10,6 @@ import {
 } from '@/components/icons';
 import { toast } from 'sonner';
 
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 
 import { PageBody } from '@/components/blocks/page-body';
 import { EmptyState, NoResults } from '@/components/common/empty-state';
@@ -113,14 +111,14 @@ export function SkillImportPage() {
 
   return (
     <PageBody width="3xl">
-      <Blur>
+      <div>
         <p className="text-sm text-muted-foreground">
           Skills use an open format: a folder containing SKILL.md. Import compatible folders from
           Anthropic, skills.sh, or your own GitHub repository.
         </p>
-      </Blur>
+      </div>
 
-      <Fade delay={50}>
+      <div>
         <GitHubImportCard
           source={source}
           onSourceChange={setSource}
@@ -128,9 +126,9 @@ export function SkillImportPage() {
           candidates={candidates}
           onImport={(value) => void run(value)}
         />
-      </Fade>
+      </div>
 
-      <Fade delay={100}>
+      <div>
         <CollectionCard
           catalog={catalog}
           loading={catalogLoading}
@@ -140,7 +138,7 @@ export function SkillImportPage() {
           busy={busy}
           onImport={(value) => void run(value)}
         />
-      </Fade>
+      </div>
     </PageBody>
   );
 }
@@ -194,9 +192,7 @@ function GitHubImportCard({
               {busy === source.trim() ? (
                 <Spinner data-icon="inline-start" aria-label="Importing" />
               ) : (
-                /* size-3.5 keeps the rest-pose size: the xs button sizes only
-                   direct svg children, and the animated icon sits in a span. */
-                <DownloadIcon data-icon="inline-start" className="size-3.5" />
+                <DownloadIcon data-icon="inline-start" />
               )}
               Import
             </InputGroupButton>
@@ -204,7 +200,7 @@ function GitHubImportCard({
         </InputGroup>
 
         {candidates !== null ? (
-          <Fade>
+          <div>
             {candidates.length > 0 ? (
               <CandidateList candidates={candidates} busy={busy} onImport={onImport} />
             ) : (
@@ -216,7 +212,7 @@ function GitHubImportCard({
                 size="sm"
               />
             )}
-          </Fade>
+          </div>
         ) : null}
       </CardContent>
     </Card>
@@ -289,7 +285,7 @@ function CollectionCard({
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {failed ? (
-          <Fade>
+          <div>
             <EmptyState
               icon={SparklesIcon}
               title="The collection cannot be loaded right now"
@@ -299,7 +295,7 @@ function CollectionCard({
               variant="plain"
               size="sm"
             />
-          </Fade>
+          </div>
         ) : loading && catalog.length === 0 ? (
           <div className="flex flex-col gap-2">
             {Array.from({ length: SKELETON_ROWS }, (_, index) => (
@@ -351,9 +347,9 @@ function SearchableShelf({
       </InputGroup>
 
       {shelf.length === 0 ? (
-        <Fade>
+        <div>
           <NoResults query={filter.trim() || undefined} onReset={() => setFilter('')} />
-        </Fade>
+        </div>
       ) : (
         <ItemGroup className="gap-2">
           {shelf.map((entry) => {

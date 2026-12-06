@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { usePageMeta } from '@/components/shell/page-meta';
 import { PageBody } from '@/components/blocks/page-body';
 import { StatCards } from '@/components/blocks/stat-cards';
@@ -110,9 +109,9 @@ export function DashboardPage() {
   if (statsFailed && !stats) {
     return (
       <PageBody width="3xl">
-        <Fade>
+        <div>
           <ServerOffline onRetry={() => void Promise.all([reloadConnection(), reload()])} />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -131,20 +130,20 @@ export function DashboardPage() {
 
   return (
     <PageBody>
-      <Fade>
+      <div>
         <StatCards items={cards} />
-      </Fade>
+      </div>
 
       {/*
         The activity view: the same window the headline numbers rest on,
         drawn as a calendar. A three-week drought reads as a pale stretch
         here - a curve would average it into a gentle dip.
       */}
-      <Fade delay={50}>
+      <div>
         <div className="px-4 lg:px-6">
           <ActivityHeatmapCard data={chartData} tokensAvailable={stats?.tokensAvailable ?? false} />
         </div>
-      </Fade>
+      </div>
 
       <RecentActivity
         totals={totals}
@@ -153,7 +152,7 @@ export function DashboardPage() {
         onRetryRuns={() => void reload()}
       />
 
-      <Fade delay={150}>
+      <div>
         <div className="px-4 lg:px-6">
           <ProviderPanel
             providers={providers}
@@ -162,7 +161,7 @@ export function DashboardPage() {
             offline={offline}
           />
         </div>
-      </Fade>
+      </div>
     </PageBody>
   );
 }

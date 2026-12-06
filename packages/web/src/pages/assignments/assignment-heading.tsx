@@ -1,5 +1,3 @@
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { StatusBadge } from '@/components/common/status-badge';
 import { ResultMarkdown } from '@/components/result-markdown';
 import { Badge } from '@/components/ui/badge';
@@ -22,7 +20,7 @@ export function AssignmentHeading({
 }) {
   return (
     <>
-      <Fade>
+      <div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge kind="assignment" status={status} />
           {agent ? (
@@ -36,14 +34,14 @@ export function AssignmentHeading({
             </Badge>
           ) : null}
         </div>
-      </Fade>
+      </div>
 
-      <Blur delay={50}>
+      <div>
         <div className="flex flex-col gap-2">
           <h1 className="text-lg leading-snug font-semibold">{assignment.title}</h1>
           <ResultMarkdown text={assignment.task} preview className="text-muted-foreground" />
         </div>
-      </Blur>
+      </div>
     </>
   );
 }

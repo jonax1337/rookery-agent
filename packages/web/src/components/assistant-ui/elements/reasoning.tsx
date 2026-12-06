@@ -18,7 +18,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
-import { DISCLOSURE_ANIMATION_MS } from "./surfaces";
 
 /** How close to the bottom, in px, still counts as pinned to the newest tokens. */
 const PIN_TOLERANCE_PX = 1;
@@ -56,7 +55,7 @@ export type ReasoningRootProps = Omit<
      * scrolled up.
      */
     streaming?: boolean;
-    /** Called right before the disclosure animates, on toggle and on streaming transitions. */
+    /** Called right before the disclosure opens or closes, on toggle and on streaming transitions. */
     onAnimationStart?: () => void;
   };
 
@@ -84,8 +83,8 @@ function ReasoningRoot({
   useLayoutEffect(() => {
     if (prevStreamingRef.current === streaming) return;
     prevStreamingRef.current = streaming;
-    // A streaming transition only animates the panel when the resting state
-    // is collapsed; with `defaultOpen` the disclosure stays open across it.
+    // A streaming transition only moves the panel when the resting state is
+    // collapsed; with `defaultOpen` the disclosure stays open across it.
     if (!isControlled && userOpen === null && !initialOpen) {
       onAnimationStart?.();
     }
@@ -112,11 +111,6 @@ function ReasoningRoot({
         "group/reasoning-root",
         reasoningVariants({ variant, className }),
       )}
-      style={
-        {
-          "--animation-duration": `${DISCLOSURE_ANIMATION_MS}ms`,
-        } as React.CSSProperties
-      }
       {...props}
     >
       <ReasoningPreviewContext.Provider value={isPreview}>
@@ -150,8 +144,6 @@ function ReasoningFade({
       className={cn(
         "aui-reasoning-fade pointer-events-none absolute inset-x-0 z-10 h-8",
         FADE_SIDE_CLASSES[side],
-        "fade-in-0 animate-in",
-        "animation-duration-(--animation-duration)",
         className,
       )}
       {...props}
@@ -174,7 +166,7 @@ function ReasoningTrigger({
     <CollapsibleTrigger
       data-slot="reasoning-trigger"
       className={cn(
-        "aui-reasoning-trigger group/trigger text-muted-foreground hover:text-foreground flex max-w-[75%] origin-left items-center gap-2 py-1.5 text-sm transition-[color,scale] active:scale-[0.98]",
+        "aui-reasoning-trigger group/trigger text-muted-foreground hover:text-foreground flex max-w-[75%] origin-left items-center gap-2 py-1.5 text-sm",
         className,
       )}
       {...props}
@@ -187,7 +179,7 @@ function ReasoningTrigger({
         data-slot="reasoning-trigger-label"
         className={cn(
           "aui-reasoning-trigger-label-wrapper inline-block leading-none tabular-nums",
-          active && "shimmer motion-reduce:animate-none",
+          active && "shimmer",
         )}
       >
         Reasoning{durationText}
@@ -196,7 +188,6 @@ function ReasoningTrigger({
         data-slot="reasoning-trigger-chevron"
         className={cn(
           "aui-reasoning-trigger-chevron mt-0.5 size-4 shrink-0",
-          "transition-transform duration-(--animation-duration) ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
           "-rotate-90",
           "group-data-open/trigger:rotate-0",
           "group-data-panel-open/trigger:rotate-0",
@@ -218,12 +209,8 @@ function ReasoningContent({
       data-slot="reasoning-content"
       className={cn(
         "aui-reasoning-content text-muted-foreground relative overflow-hidden text-sm outline-none",
-        "group/collapsible-content ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
-        "data-closed:animate-collapsible-up",
-        "data-open:animate-collapsible-down",
-        "data-closed:fill-mode-forwards",
+        "group/collapsible-content",
         "data-closed:pointer-events-none",
-        "[--tw-duration:var(--animation-duration)]",
         className,
       )}
       {...props}
@@ -294,18 +281,7 @@ function ReasoningText({
       data-slot="reasoning-text"
       className={cn(
         "aui-reasoning-text relative z-0 max-h-64 overflow-y-auto ps-6 pt-2 pb-2 leading-relaxed text-pretty",
-        "transform-gpu transition-[transform,opacity] ease-[cubic-bezier(0.32,0.72,0,1)]",
-        "motion-reduce:animate-none",
-        "group-data-open/collapsible-content:animate-in",
-        "group-data-closed/collapsible-content:animate-out",
-        "group-data-open/collapsible-content:fade-in-0",
-        "group-data-closed/collapsible-content:fade-out-0",
-        "group-data-open/collapsible-content:slide-in-from-top-4",
-        "group-data-closed/collapsible-content:slide-out-to-top-4",
-        "group-data-open/collapsible-content:blur-in-[2px]",
-        "group-data-closed/collapsible-content:blur-out-[2px]",
-        "group-data-open/collapsible-content:animation-duration-(--animation-duration)",
-        "group-data-closed/collapsible-content:animation-duration-(--animation-duration)",
+        "transform-gpu",
         className,
       )}
       {...props}

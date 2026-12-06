@@ -15,7 +15,6 @@ import {
 import { ClipboardCheckIcon } from '@/components/icons';
 import type { Task, TaskPriority } from '@/lib/types';
 import { useOrgState, useTasksState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { FormPage } from '@/components/blocks/form-page';
 import { usePageMeta } from '@/components/shell/page-meta';
@@ -188,7 +187,7 @@ export function TaskFormPage() {
   if (editing && !task && !tasks.loading) {
     return (
       <PageBody width="2xl">
-        <Fade>
+        <div>
           <EmptyState
             icon={ClipboardCheckIcon}
             title="This task no longer exists"
@@ -196,7 +195,7 @@ export function TaskFormPage() {
             actionLabel="View tasks"
             actionTo="/tasks"
           />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -206,9 +205,9 @@ export function TaskFormPage() {
   if (editing && !task) {
     return (
       <PageBody width="2xl">
-        <Fade>
+        <div>
           <FormFieldsSkeleton fields={4} />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -222,7 +221,7 @@ export function TaskFormPage() {
         error={failure}
         description="Make the description self-contained: it is the brief the agent receives."
       >
-        <Fade>
+        <div>
           <FieldSet>
             <Field>
               <FieldLabel htmlFor="task-title">Title</FieldLabel>
@@ -249,11 +248,11 @@ export function TaskFormPage() {
               <FieldError>{errors.description}</FieldError>
             </Field>
           </FieldSet>
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={50}>
+        <div>
           <FieldSet>
             <Field>
               <FieldLabel htmlFor="task-priority-high">Priority</FieldLabel>
@@ -328,7 +327,7 @@ export function TaskFormPage() {
               </Field>
             ) : null}
           </FieldSet>
-        </Fade>
+        </div>
       </FormPage>
     </PageBody>
   );

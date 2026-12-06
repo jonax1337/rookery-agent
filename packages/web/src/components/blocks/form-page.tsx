@@ -2,7 +2,6 @@ import type { FormEvent, ReactNode } from 'react';
 import { useId } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -156,36 +155,36 @@ export function FormPage({
         {title !== undefined || description !== undefined ? (
           <CardHeader>
             {title !== undefined ? (
-              <Fade>
+              <div>
                 <CardTitle>{title}</CardTitle>
-              </Fade>
+              </div>
             ) : null}
             {description !== undefined ? (
-              <Fade delay={50}>
+              <div>
                 <CardDescription>{description}</CardDescription>
-              </Fade>
+              </div>
             ) : null}
           </CardHeader>
         ) : null}
-        <Fade delay={100}>
+        <div>
           <CardContent>
             <FieldGroup>{children}</FieldGroup>
           </CardContent>
-        </Fade>
+        </div>
       </Card>
-      {aside ? <Fade delay={150}>{aside}</Fade> : null}
+      {aside ? <div>{aside}</div> : null}
       {error ? (
-        <Fade>
+        <div>
           <Alert variant="destructive">
             <AlertTitle>Not saved</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
           </Alert>
-        </Fade>
+        </div>
       ) : null}
       {showActions ? (
-        <Fade delay={200}>
+        <div>
           <FormActions form={id} {...actions} />
-        </Fade>
+        </div>
       ) : null}
     </form>
   );

@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 
-import { PlusIcon, WrenchIcon } from '@/components/icons';
-
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
+import { CloudCogIcon, CompassIcon, KeyIcon, PlugZapIcon, PlusIcon, WrenchIcon } from '@/components/icons';
 
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { PageBody } from '@/components/blocks/page-body';
@@ -97,11 +94,11 @@ export function ToolsPage() {
     <PageBody>
       {dialog}
 
-      <Fade>
+      <div>
         <StatCards items={buildToolCards(counts)} />
-      </Fade>
+      </div>
 
-      <Fade delay={50}>
+      <div>
         <DataTable
           data={rows}
           columns={columns}
@@ -152,7 +149,7 @@ export function ToolsPage() {
             </>
           )}
           empty={
-            <Fade>
+            <div>
               <EmptyState
                 icon={WrenchIcon}
                 title="No tools in this selection"
@@ -165,15 +162,15 @@ export function ToolsPage() {
                 variant="plain"
                 size="sm"
               />
-            </Fade>
+            </div>
           }
           filteredEmpty={
-            <Fade>
+            <div>
               <NoResults query={search.trim() || undefined} onReset={() => setSearch('')} />
-            </Fade>
+            </div>
           }
         />
-      </Fade>
+      </div>
 
       <PrepareOutputDrawer result={preparation.result} onDismiss={preparation.dismiss} />
     </PageBody>
@@ -187,25 +184,29 @@ function buildToolCards(counts: Record<Tab, number>): StatCardProps[] {
   return [
     {
       label: 'Active',
-      value: <CountingNumber number={counts.active} />,
+      icon: PlugZapIcon,
+      value: formatNumber(counts.active),
       headline: 'Of ' + formatNumber(counts.all) + ' in the catalog',
       footnote: 'Enabled, installed, and configured with all required keys',
     },
     {
       label: 'Requires keys',
-      value: <CountingNumber number={counts.keys} />,
+      icon: KeyIcon,
+      value: formatNumber(counts.keys),
       badge: counts.keys > 0 ? <Badge variant="destructive">remains disabled</Badge> : undefined,
       headline: counts.keys > 0 ? 'Waiting for credentials' : 'Nothing pending',
     },
     {
       label: 'Found here',
-      value: <CountingNumber number={counts.found} />,
+      icon: CompassIcon,
+      value: formatNumber(counts.found),
       headline: 'Installed in Claude Code',
       footnote: 'Read from ~/.claude; each one runs only once you switch it on',
     },
     {
       label: 'Custom servers',
-      value: <CountingNumber number={counts.custom} />,
+      icon: CloudCogIcon,
+      value: formatNumber(counts.custom),
       headline: 'Added manually',
       to: '/tools',
     },

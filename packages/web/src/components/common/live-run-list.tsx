@@ -2,8 +2,6 @@ import { TerminalIcon, XIcon } from '@/components/icons';
 import * as React from 'react';
 import { NavLink } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 import { StatusBadge } from '@/components/common/status-badge';
 import { ResultMarkdown } from '@/components/result-markdown';
 import { Badge } from '@/components/ui/badge';
@@ -103,48 +101,40 @@ export function LiveRunList({
 
   if (variant === 'plain')
     return (
-      <Fade asChild>
-        <div className={className}>{body}</div>
-      </Fade>
+      <div className={className}>{body}</div>
     );
 
   return (
-    <Fade asChild>
-      <Card className={cn('py-3', className)} aria-label="Runs for this turn">
-        <CardHeader className="flex flex-wrap items-center gap-2 border-b px-3!">
-          <CardTitle className="text-sm">{title}</CardTitle>
-          <Badge variant="secondary" className="numeric">
-            {/* One inline wrapper so the animated count and its label stay a
-                single flex item: the badge's own gap must not widen the space. */}
-            <span>
-              <SlidingNumber number={assignments.length} fromNumber={0} />{' '}
-              {assignments.length === 1 ? 'run' : 'runs'}
-            </span>
-          </Badge>
-
-          <span className="numeric ml-auto text-xs text-muted-foreground">
-            {running > 0 && (
-              <>
-                <SlidingNumber number={running} fromNumber={0} /> running ·{' '}
-              </>
-            )}
-            <SlidingNumber number={done} fromNumber={0} /> done
-            {failed > 0 && (
-              <span className="text-destructive">
-                {' · '}
-                <SlidingNumber number={failed} fromNumber={0} /> failed
-              </span>
-            )}
+    <Card className={cn('py-3', className)} aria-label="Runs for this turn">
+      <CardHeader className="flex flex-wrap items-center gap-2 border-b px-3!">
+        <CardTitle className="text-sm">{title}</CardTitle>
+        <Badge variant="secondary" className="numeric">
+          {/* One inline wrapper so the count and its label stay a
+              single flex item: the badge's own gap must not widen the space. */}
+          <span>
+            {formatNumber(assignments.length)}{' '}
+            {assignments.length === 1 ? 'run' : 'runs'}
           </span>
-        </CardHeader>
+        </Badge>
 
-        {/* One stagger step behind the head: the section moves, not the
-            single rows - their status badges and cancel buttons stay put. */}
-        <Fade asChild delay={50}>
-          <CardContent className="px-3!">{body}</CardContent>
-        </Fade>
-      </Card>
-    </Fade>
+        <span className="numeric ml-auto text-xs text-muted-foreground">
+          {running > 0 && (
+            <>
+              {formatNumber(running)} running ·{' '}
+            </>
+          )}
+          {formatNumber(done)} done
+          {failed > 0 && (
+            <span className="text-destructive">
+              {' · '}
+              {formatNumber(failed)} failed
+            </span>
+          )}
+        </span>
+      </CardHeader>
+
+      <CardContent className="px-3!">{body}</CardContent>
+    </Card>
   );
 }
 

@@ -2,8 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { toast } from 'sonner';
 
-import { UserRoundCogIcon as UserMinusIcon } from '@/components/icons';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
+import { UserRoundCogIcon as UserMinusIcon, UsersRoundIcon } from '@/components/icons';
 import { EmptyState } from '@/components/common/empty-state';
 import { EntityCombobox, type EntityOption } from '@/components/forms/entity-combobox';
 import { Button } from '@/components/ui/button';
@@ -14,7 +13,6 @@ import { reportFailure } from '@/lib/errors';
 import type { Agent } from '@/lib/types';
 import { useOrgState } from '@/providers/rookery-provider';
 
-import { EmptyUsersRoundIcon } from './teamIcons';
 
 /** The agents that belong to a team and are still active. */
 export function activeMembersOf(agents: readonly Agent[], teamId: string | undefined): Agent[] {
@@ -99,15 +97,15 @@ export function TeamMembersField({ teamId, teamName }: TeamMembersFieldProps) {
           ))}
         </ItemGroup>
       ) : (
-        <Fade>
+        <div>
           <EmptyState
-            icon={EmptyUsersRoundIcon}
+            icon={UsersRoundIcon}
             title="No team members yet"
             description="Use the selection below to add the first agent."
             variant="plain"
             size="sm"
           />
-        </Fade>
+        </div>
       )}
       <EntityCombobox
         id="team-add-member"

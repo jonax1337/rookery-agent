@@ -1,4 +1,4 @@
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
+import { ClipboardCheckIcon, ClockIcon, GitBranchIcon, PlayIcon } from '@/components/icons';
 import { StatCards, type StatCardProps } from '@/components/blocks/stat-cards';
 import { StatusBadge } from '@/components/common/status-badge';
 import { Badge } from '@/components/ui/badge';
@@ -29,6 +29,7 @@ export function TaskStats({ task, assignee, subtasks, runCount, openRunCount }: 
 function statusCard(task: Task, assignee: Agent | null): StatCardProps {
   return {
     label: 'Status',
+    icon: ClipboardCheckIcon,
     value: TASK_STATUS_LABEL[task.status],
     badge: <StatusBadge kind="priority" status={task.priority} />,
     headline: assignee ? assignee.name + ' is assigned' : 'No assignee yet',
@@ -42,10 +43,11 @@ function subtasksCard(subtasks: readonly Task[]): StatCardProps {
 
   return {
     label: 'Subtasks',
+    icon: GitBranchIcon,
     value:
       total > 0 ? (
         <>
-          <CountingNumber number={done} />
+          {formatNumber(done)}
           {'/'}
           {total}
         </>
@@ -65,7 +67,8 @@ function subtasksCard(subtasks: readonly Task[]): StatCardProps {
 function runsCard(runCount: number, openRunCount: number): StatCardProps {
   return {
     label: 'Runs',
-    value: <CountingNumber number={runCount} />,
+    icon: PlayIcon,
+    value: formatNumber(runCount),
     // Not `RunningBadge`: this counts pending *and* running, which is a
     // different state than "running". It borrows the look, not the word.
     ...(openRunCount > 0
@@ -86,6 +89,7 @@ function durationCard(task: Task): StatCardProps {
   const { startedAt, finishedAt } = task;
   return {
     label: 'Duration',
+    icon: ClockIcon,
     value: runtimeOf(task),
     headline:
       finishedAt && startedAt

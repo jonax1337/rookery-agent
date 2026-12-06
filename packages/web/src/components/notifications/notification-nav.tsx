@@ -86,8 +86,9 @@ function NavRow({ icon, label, badge, active, collapsed, onClick }: NavRowProps)
       // control without naming it - so the name has to be said outright.
       aria-label={collapsed ? label : undefined}
       className={cn(
-        buttonVariants({ variant: active ? 'default' : 'ghost', size: 'sm' }),
+        buttonVariants({ variant: 'ghost', size: 'sm' }),
         'w-full',
+        active && 'bg-foreground text-background hover:bg-foreground hover:text-background',
         collapsed ? 'justify-center px-0' : 'justify-start gap-2',
       )}
     >
@@ -97,7 +98,7 @@ function NavRow({ icon, label, badge, active, collapsed, onClick }: NavRowProps)
         <span
           className={cn(
             'shrink-0 text-xs tabular-nums',
-            active ? 'text-primary-foreground' : 'text-muted-foreground',
+            active ? 'text-background/70' : 'text-muted-foreground',
           )}
         >
           {count}
@@ -132,7 +133,8 @@ interface NotificationNavProps {
   /** Unread per kind, and in total under `all`, when known. */
   unread: Partial<Record<NotificationFilter, number>> | null;
   collapsed: boolean;
-  onCollapsedChange(collapsed: boolean): void;
+  /** Without it the rail stays as `collapsed` says and offers no toggle. */
+  onCollapsedChange?(collapsed: boolean): void;
 }
 
 export function NotificationNav({
@@ -147,38 +149,34 @@ export function NotificationNav({
     // `delayDuration={0}`: collapsed, the tooltip is the only label there is,
     // so it has to arrive the moment the pointer does.
     <TooltipProvider delayDuration={0}>
-      <div
-        className={cn(
-          'flex shrink-0 flex-col border-r transition-[width] duration-200 ease-in-out',
-          collapsed ? 'w-[52px]' : 'w-64',
-        )}
-      >
-        <div
-          className={cn(
-            'flex shrink-0 items-center gap-1 py-2',
-            collapsed ? 'w-[52px] flex-col' : 'h-[52px] px-2',
-          )}
-        >
-          {!collapsed && (
-            <div className="flex min-w-0 flex-1 items-center gap-2 px-2">
-              <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted [&_svg]:size-3.5">
-                <BellIcon />
-              </span>
-              <span className="truncate text-sm font-medium">Notifications</span>
+      <div className={cn('flex shrink-0 flex-col', collapsed ? 'w-[52px] pointer-coarse:w-[60px]' : 'w-64')}>
+        {onCollapsedChange && (
+          <>
+            <div
+              className={cn('flex shrink-0 items-center gap-1 py-2', collapsed ? 'w-[52px] flex-col' : 'h-[52px] px-2')}
+            >
+              {!collapsed && (
+                <div className="flex min-w-0 flex-1 items-center gap-2 px-2">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted [&_svg]:size-3.5">
+                    <BellIcon />
+                  </span>
+                  <span className="truncate text-sm font-medium">Notifications</span>
+                </div>
+              )}
+              <Button
+                type="button"
+                size="icon-sm"
+                variant="ghost"
+                onClick={() => onCollapsedChange(!collapsed)}
+                aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              >
+                {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
+              </Button>
             </div>
-          )}
-          <Button
-            type="button"
-            size="icon-sm"
-            variant="ghost"
-            onClick={() => onCollapsedChange(!collapsed)}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          >
-            {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
-          </Button>
-        </div>
 
-        <Separator />
+            <Separator />
+          </>
+        )}
 
         <ScrollArea className="min-h-0 flex-1">
           <div className="flex flex-col gap-1 p-2">

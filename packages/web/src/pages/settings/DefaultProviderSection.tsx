@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { EntityCombobox, type EntityOption } from '@/components/forms/entity-combobox';
 import { ProviderIcon } from '@/components/provider-icon';
 import {
@@ -14,7 +13,6 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { PROVIDER_LABEL } from '@/lib/format';
 import type { ProviderId, ProviderStatus, PublicConfig } from '@/lib/types';
-import { FADE_STEP_MS } from './fields';
 
 export function DefaultProviderSection({
   draft,
@@ -39,7 +37,7 @@ export function DefaultProviderSection({
 
   return (
     <>
-      <Fade>
+      <div>
         <FieldSet>
           <FieldLegend variant="label">Provider</FieldLegend>
           <FieldDescription>
@@ -57,9 +55,9 @@ export function DefaultProviderSection({
             ))}
           </RadioGroup>
         </FieldSet>
-      </Fade>
+      </div>
 
-      <Fade delay={FADE_STEP_MS}>
+      <div>
         <FieldSet>
           <Field>
             <FieldLabel htmlFor="set-model">Model</FieldLabel>
@@ -76,7 +74,7 @@ export function DefaultProviderSection({
             </FieldDescription>
           </Field>
         </FieldSet>
-      </Fade>
+      </div>
     </>
   );
 }

@@ -16,9 +16,6 @@ import {
 import { RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 
-/** Stagger between the blocks of a section as they fade in. */
-export const FADE_STEP_MS = 50;
-
 /** Radix' radio groups have no empty value, so "provider default" needs one. */
 export const DEFAULT_OPTION_VALUE = '__default__';
 

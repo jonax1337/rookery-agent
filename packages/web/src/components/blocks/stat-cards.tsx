@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
 
+import type { IconComponent } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -31,6 +32,8 @@ import { cn } from '@/lib/utils';
 export interface StatCardProps {
   /** The small line above the number. Plain text: it doubles as the link label. */
   label: string;
+  /** A glyph for what is counted, shown in a round chip before the label. */
+  icon?: IconComponent;
   /** The number itself, already formatted (`formatNumber` from `@/lib/stats`). */
   value: ReactNode;
   /** Provable badge only - a count, a state, "capped". Never a trend. */
@@ -44,14 +47,21 @@ export interface StatCardProps {
   className?: string;
 }
 
-export function StatCard({ label, value, badge, headline, footnote, to, className }: StatCardProps) {
+export function StatCard({ label, icon: Icon, value, badge, headline, footnote, to, className }: StatCardProps) {
   const hasFooter = headline !== undefined || footnote !== undefined;
 
   return (
     <Card size="sm" className={cn('@container/card min-w-0', to && 'relative', className)}>
       <CardHeader className="flex flex-col gap-1">
-        <CardDescription className="font-mono text-xs tracking-[0.08em] uppercase">{label}</CardDescription>
-        <CardTitle className="numeric max-w-full break-words font-semibold group-data-[size=sm]/card:text-2xl">
+        <div className="flex min-w-0 items-center gap-3">
+          {Icon ? (
+            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-foreground">
+              <Icon className="size-[1.125rem]" />
+            </span>
+          ) : null}
+          <CardDescription className="truncate text-[0.9375rem] font-semibold text-foreground">{label}</CardDescription>
+        </div>
+        <CardTitle className="mt-3 max-w-full break-words text-[2rem] leading-none font-semibold tracking-tight tabular-nums group-data-[size=sm]/card:text-[2rem]">
           {value}
         </CardTitle>
         {badge ? (
@@ -61,7 +71,7 @@ export function StatCard({ label, value, badge, headline, footnote, to, classNam
         ) : null}
       </CardHeader>
       {hasFooter ? (
-        <CardFooter className="flex-col items-start gap-1 text-xs leading-relaxed">
+        <CardFooter className="mt-auto flex-col items-start gap-1 text-xs leading-relaxed">
           {headline !== undefined ? (
             <div className="max-w-full break-words font-medium">{headline}</div>
           ) : null}
@@ -69,15 +79,14 @@ export function StatCard({ label, value, badge, headline, footnote, to, classNam
         </CardFooter>
       ) : null}
       {/*
-        The link is an overlay rather than a wrapper: the grid styles its
-        *direct* children (`*:data-[slot=card]:...`), so wrapping the card in a
-        NavLink would quietly drop the gradient and the shadow.
+        The link is an overlay rather than a wrapper, so the card keeps its
+        own surface and the whole card stays one target.
       */}
       {to ? (
         <NavLink
           to={to}
           aria-label={label}
-          className="absolute inset-0 z-10 rounded-xl transition-colors outline-none hover:bg-foreground/[0.03] focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="absolute inset-0 z-10 rounded-3xl outline-none hover:bg-foreground/[0.025] focus-visible:ring-3 focus-visible:ring-ring/40"
         />
       ) : null}
     </Card>
@@ -96,7 +105,7 @@ export function StatCards({ items, children, className }: StatCardsProps) {
   return (
     <div
       className={cn(
-        'grid grid-cols-1 gap-4 px-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs lg:px-6 @xl/main:grid-cols-2 @4xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card',
+        'grid grid-cols-1 gap-4 px-4 lg:px-6 @xl/main:grid-cols-2 @4xl/main:grid-cols-4',
         className,
       )}
     >

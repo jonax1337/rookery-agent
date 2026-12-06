@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { DataTableColumnHeader } from '@/components/blocks/data-table/column-header';
 import { actionsColumn } from '@/components/blocks/data-table/table-columns';
@@ -33,13 +32,8 @@ const COLUMN_LABELS: Record<string, string> = {
   actions: 'Actions',
 };
 
-/**
- * The empty-state icon as its animate-ui twin: same 24px silhouette and
- * stroke as the lucide original, but the arcs blink once when the empty
- * state enters the viewport. Needs this shim because `EmptyState` types its
- * `icon` as `IconComponent` and renders it without any props.
- */
-const RadioTowerAnimated = (() => <RadioTower size={24} />) as unknown as IconComponent;
+/** `EmptyState` renders its `icon` without props, so the 24px size is fixed here. */
+const RadioTowerEmptyIcon: IconComponent = () => <RadioTower size={24} />;
 
 /**
  * Every chat gateway, as one table.
@@ -112,7 +106,7 @@ export function GatewaysPage() {
 
   return (
     <PageBody>
-      <Fade>
+      <div>
         <DataTable
           data={gateways}
           columns={columns}
@@ -125,10 +119,9 @@ export function GatewaysPage() {
           rowLabel={{ singular: 'Gateway', plural: 'Gateways' }}
           loading={loading}
           error={error ? <ServerOffline onRetry={() => void refresh()} /> : undefined}
-          // EmptyState brings its own Fade, so no wrapper here - one fade, not two.
           empty={
             <EmptyState
-              icon={RadioTowerAnimated}
+              icon={RadioTowerEmptyIcon}
               title="No gateway configured yet"
               description="A gateway connects the assistant to a channel such as Telegram."
               variant="plain"
@@ -136,7 +129,7 @@ export function GatewaysPage() {
             />
           }
         />
-      </Fade>
+      </div>
     </PageBody>
   );
 }

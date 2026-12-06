@@ -55,7 +55,7 @@ export function DataTableColumnHeader({
     return (
       <div
         className={cn(
-          'text-sm font-medium',
+          'text-xs font-medium text-muted-foreground',
           align === 'end' && 'w-full text-right',
           className,
         )}
@@ -74,7 +74,7 @@ export function DataTableColumnHeader({
           <Button
             variant="ghost"
             size="sm"
-            className="-ml-2 h-8 data-[state=open]:bg-accent"
+            className="-ml-3 h-8 px-3 pointer-coarse:h-11 text-xs text-muted-foreground hover:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground"
           >
             <span>{title}</span>
             <SortIcon sorted={sorted} />

@@ -10,7 +10,6 @@ import {
   SendIcon,
   UsersIcon,
 } from '@/components/icons';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import {
   Command,
   CommandDialog,
@@ -163,23 +162,17 @@ export function CommandPalette({
       <Command>
         <CommandInput value={query} onValueChange={setQuery} placeholder="Search loaded items…" />
         <CommandList className="max-h-[60svh]">
-          {/* cmdk unmounts Empty as soon as a query matches again, so the fade
-              and the search-icon wiggle re-trigger on every dry search. */}
           <CommandEmpty>
-            <Fade>
+            <div>
               <div className="flex flex-col items-center gap-2">
                 <SearchIcon className="size-6 text-muted-foreground" />
                 Nothing found.
               </div>
-            </Fade>
+            </div>
           </CommandEmpty>
 
-          {/* Each group fades in as the palette opens, staggered by section
-              index: min(i * 0.05s, 0.4s) - Fade takes the delay in ms. Row
-              icons stay plain lucide: these are dense list rows, not
-              single prominent icons. */}
           {actions.length > 0 && (
-            <Fade delay={0}>
+            <div>
               <CommandGroup heading="Actions">
                 {actions.map((action) => (
                   <CommandItem
@@ -193,11 +186,11 @@ export function CommandPalette({
                   </CommandItem>
                 ))}
               </CommandGroup>
-            </Fade>
+            </div>
           )}
 
           {recentSessions.length > 0 && (
-            <Fade delay={50}>
+            <div>
               <CommandSeparator />
               <CommandGroup heading="Conversations">
                 {recentSessions.map((session) => (
@@ -212,11 +205,11 @@ export function CommandPalette({
                   </CommandItem>
                 ))}
               </CommandGroup>
-            </Fade>
+            </div>
           )}
 
           {agents.length > 0 && (
-            <Fade delay={100}>
+            <div>
               <CommandSeparator />
               <CommandGroup heading="Agents">
                 {agents.map((agent) => (
@@ -231,11 +224,11 @@ export function CommandPalette({
                   </CommandItem>
                 ))}
               </CommandGroup>
-            </Fade>
+            </div>
           )}
 
           {teams.length > 0 && (
-            <Fade delay={150}>
+            <div>
               <CommandSeparator />
               <CommandGroup heading="Teams">
                 {teams.map((team) => (
@@ -249,11 +242,11 @@ export function CommandPalette({
                   </CommandItem>
                 ))}
               </CommandGroup>
-            </Fade>
+            </div>
           )}
 
           {projects.length > 0 && (
-            <Fade delay={200}>
+            <div>
               <CommandSeparator />
               <CommandGroup heading="Projects">
                 {projects.map((project) => (
@@ -267,11 +260,11 @@ export function CommandPalette({
                   </CommandItem>
                 ))}
               </CommandGroup>
-            </Fade>
+            </div>
           )}
 
           {liveAssignments.length > 0 && (
-            <Fade delay={250}>
+            <div>
               <CommandSeparator />
               <CommandGroup heading="Runs">
                 {liveAssignments.map((assignment) => (
@@ -286,11 +279,11 @@ export function CommandPalette({
                   </CommandItem>
                 ))}
               </CommandGroup>
-            </Fade>
+            </div>
           )}
 
           {recentTasks.length > 0 && (
-            <Fade delay={300}>
+            <div>
               <CommandSeparator />
               <CommandGroup heading="Tasks">
                 {recentTasks.map((task) => (
@@ -304,10 +297,10 @@ export function CommandPalette({
                   </CommandItem>
                 ))}
               </CommandGroup>
-            </Fade>
+            </div>
           )}
 
-          <Fade delay={350}>
+          <div>
             <CommandSeparator />
             <CommandGroup heading="Pages">
               {pages.map((page) => (
@@ -324,7 +317,7 @@ export function CommandPalette({
                 </CommandItem>
               ))}
             </CommandGroup>
-          </Fade>
+          </div>
         </CommandList>
       </Command>
     </CommandDialog>

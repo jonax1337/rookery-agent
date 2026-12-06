@@ -74,7 +74,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast",
+          toast: "cn-toast animate-none! transition-none!",
         },
       }}
       {...props}

@@ -1,8 +1,16 @@
-import { ThemeTogglerButton } from '@/components/animate-ui/components/buttons/theme-toggler';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
+import { useTheme } from 'next-themes';
+
+import { MonitorCogIcon, MoonIcon, SunIcon } from '@/components/icons';
 import { FieldDescription, FieldLegend, FieldSet } from '@/components/ui/field';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 const LOCAL_HINT = 'Applies immediately and is saved in this browser only.';
+
+const THEMES = [
+  { value: 'light', label: 'Light', icon: SunIcon },
+  { value: 'dark', label: 'Dark', icon: MoonIcon },
+  { value: 'system', label: 'System', icon: MonitorCogIcon },
+] as const;
 
 /**
  * Appearance preferences never reach the server.
@@ -10,28 +18,34 @@ const LOCAL_HINT = 'Applies immediately and is saved in this browser only.';
  * They sit in their own section instead of hanging below the tabs, because
  * the two storage models are genuinely different: everything else on this
  * page needs "Save" and then applies everywhere, these apply at once and
- * only here. The theme choice is the same one the sidebar footer offers; the
- * toggler cycles light, dark and system, and the icon says where the cycle
- * stands.
+ * only here. The same choice sits in the assistant menu at the foot of the
+ * rail; all three options are visible, so nobody has to cycle to find one.
  */
 export function AppearanceSection() {
+  const { theme, setTheme } = useTheme();
+
   return (
-    <Fade>
+    <div>
       <FieldSet>
         <FieldLegend variant="label">Theme</FieldLegend>
         <FieldDescription>{LOCAL_HINT}</FieldDescription>
-        {/*
-          Policy B9: the three-way radio gave way to a ThemeTogglerButton that
-          cycles light - dark - system and plays the change as a wipe across
-          the surface. Styled like our outline button (muted instead of
-          accent on hover).
-        */}
-        <ThemeTogglerButton
+        <ToggleGroup
+          type="single"
           variant="outline"
-          aria-label="Change theme"
-          className="hover:bg-muted hover:text-foreground"
-        />
+          value={theme ?? 'system'}
+          onValueChange={(value) => {
+            if (value) setTheme(value);
+          }}
+          aria-label="Theme"
+        >
+          {THEMES.map(({ value, label, icon: Icon }) => (
+            <ToggleGroupItem key={value} value={value}>
+              <Icon data-icon="inline-start" />
+              {label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </FieldSet>
-    </Fade>
+    </div>
   );
 }

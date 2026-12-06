@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
 import { toast } from 'sonner';
@@ -18,7 +18,6 @@ import type { CronJob, CronPreview, CronTriggerMode } from '@/lib/types';
 import { useCronState, useOrgState } from '@/providers/rookery-provider';
 import { useCronPreview } from '@/hooks/useCronPreview';
 import { useDeleteCronJob } from '@/hooks/useDeleteCronJob';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { FormPage } from '@/components/blocks/form-page';
 import { usePageMeta } from '@/components/shell/page-meta';
@@ -70,7 +69,7 @@ import { Textarea } from '@/components/ui/textarea';
 import {
   CalendarCheckIcon as CalendarClockIcon,
   ChevronDownIcon,
-  DeleteIcon as AnimatedTrash2Icon,
+  DeleteIcon as Trash2Icon,
 } from "@/components/icons";
 
 /**
@@ -229,10 +228,6 @@ function toInput(patch: CronJobPatch): CronJobInput {
   };
 }
 
-const MenuTrash2Icon = forwardRef<SVGSVGElement>(function MenuTrash2Icon() {
-  return <AnimatedTrash2Icon />;
-});
-
 export function CronFormPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -302,7 +297,7 @@ export function CronFormPage() {
               ? [
                   {
                     label: 'Delete',
-                    icon: MenuTrash2Icon,
+                    icon: Trash2Icon,
                     destructive: true,
                     onSelect: () => void remove(),
                   },
@@ -369,7 +364,7 @@ export function CronFormPage() {
           )
         }
       >
-        <Fade>
+        <div>
           <ScheduleSection
             draft={draft}
             set={set}
@@ -377,11 +372,11 @@ export function CronFormPage() {
             invalidSchedule={invalidSchedule}
             checking={checking}
           />
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={50}>
+        <div>
           <ExecutionSection
             draft={draft}
             set={set}
@@ -390,19 +385,19 @@ export function CronFormPage() {
             agentOptions={agentOptions}
             projectOptions={projectOptions}
           />
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={100}>
+        <div>
           <InstructionsSection draft={draft} set={set} errors={errors} />
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={150}>
+        <div>
           <ActiveSection draft={draft} set={set} job={job} />
-        </Fade>
+        </div>
       </FormPage>
     </PageBody>
   );
@@ -411,7 +406,7 @@ export function CronFormPage() {
 function Notice({ children }: { children: ReactNode }) {
   return (
     <PageBody width="3xl">
-      <Fade>{children}</Fade>
+      <div>{children}</div>
     </PageBody>
   );
 }
@@ -730,7 +725,7 @@ function ActiveSection({
 
 function EventCard() {
   return (
-    <Fade delay={200}>
+    <div>
       <Card>
         <CardHeader>
           <CardTitle>Fired by events</CardTitle>
@@ -748,17 +743,17 @@ function EventCard() {
           </p>
         </CardContent>
       </Card>
-    </Fade>
+    </div>
   );
 }
 
 function PreviewCard({ preview }: { preview: CronPreview | null }) {
   return (
-    <Fade delay={200}>
+    <div>
       <Card>
         <PreviewCardBody preview={preview} />
       </Card>
-    </Fade>
+    </div>
   );
 }
 

@@ -1,4 +1,3 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { AppUpdates } from '@/components/forms/app-updates';
 import { AssistantMigration } from '@/components/forms/assistant-migration';
 import type { VoiceOutput } from '@/hooks/useVoiceOutput';
@@ -64,15 +63,15 @@ export function SettingsSectionBody({
       return <AppearanceSection />;
     case 'updates':
       return (
-        <Fade>
+        <div>
           <AppUpdates settings={draft.updates ?? DEFAULT_UPDATES} onChange={editor.setUpdates} />
-        </Fade>
+        </div>
       );
     case 'import':
       return (
-        <Fade>
+        <div>
           <AssistantMigration />
-        </Fade>
+        </div>
       );
     default:
       return null;

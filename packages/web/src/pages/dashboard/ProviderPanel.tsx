@@ -23,7 +23,7 @@ import type { ProviderQuotas } from '@/hooks/useProviderQuotas';
 import { PROVIDER_LABEL } from '@/lib/format';
 import { formatDateTime, formatNumber } from '@/lib/stats';
 import type { ProviderId, ProviderQuota, ProviderStatus } from '@/lib/types';
-import { AnimatedBotIcon } from './animated-icons';
+import { BotIcon } from '@/components/icons';
 
 interface ProviderPanelProps {
   providers: ProviderStatus[];
@@ -82,7 +82,7 @@ function NoProviderStatus({ offline }: { offline: boolean }) {
   if (offline) return <ServerOffline size="sm" />;
   return (
     <EmptyState
-      icon={AnimatedBotIcon}
+      icon={BotIcon}
       title="No status data yet"
       description="The server has not reported which CLIs it found yet."
       variant="plain"

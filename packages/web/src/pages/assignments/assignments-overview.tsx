@@ -1,4 +1,3 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { StatCards } from '@/components/blocks/stat-cards';
 import { ServerOffline } from '@/components/common/empty-state';
 
@@ -20,21 +19,21 @@ export function AssignmentsOverview({
 }) {
   if (failed) {
     return (
-      <Fade>
+      <div>
         <div className="px-4 lg:px-6">
           <ServerOffline onRetry={onRetry} />
         </div>
-      </Fade>
+      </div>
     );
   }
 
   return (
     <>
-      <Fade>
+      <div>
         <StatCards items={summary.cards} />
-      </Fade>
+      </div>
 
-      <Fade delay={50}>
+      <div>
         <div className="px-4 lg:px-6">
           <AssignmentsTrendChart
             chartData={summary.chartData}
@@ -42,7 +41,7 @@ export function AssignmentsOverview({
             capped={summary.capped}
           />
         </div>
-      </Fade>
+      </div>
     </>
   );
 }

@@ -3,7 +3,11 @@ import type { ReactNode } from 'react';
 import { NavLink, useNavigate, type NavigateFunction } from 'react-router';
 
 import {
+  ActivityIcon,
   AlarmClockIcon as ClockAlertIcon,
+  BadgeAlertIcon,
+  CalendarCheckIcon,
+  ClockIcon,
   DeleteIcon as Trash2Icon,
   ExternalLinkIcon as SquareArrowOutUpRightIcon,
   HistoryIcon,
@@ -22,12 +26,6 @@ import { daysAgo, formatNumber } from '@/lib/stats';
 import type { Agent, CronJob, CronRun } from '@/lib/types';
 import type { CronState } from '@/hooks/useCron';
 import { useCronState, useOrgState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { LiveNumber } from '@/components/common/live-number';
-import {
-  RotatingText,
-  RotatingTextContainer,
-} from '@/components/animate-ui/primitives/texts/rotating';
 import { usePageMeta } from '@/components/shell/page-meta';
 import { PageBody } from '@/components/blocks/page-body';
 import { SectionHeading } from '@/components/blocks/section-heading';
@@ -229,52 +227,52 @@ export function CronPage() {
   const runColumns = useRunColumns(cron, setReport);
 
   const offline = cron.error ? (
-    <Fade>
+    <div>
       <ServerOffline onRetry={() => void cron.refresh()} />
-    </Fade>
+    </div>
   ) : undefined;
 
   return (
     <PageBody>
       {dialog}
 
-      <Fade>
+      <div>
         <StatCards
           items={[
             {
               label: 'Active',
-              value: <LiveNumber value={active} />,
+              icon: CalendarCheckIcon,
+              value: formatNumber(active),
               headline: 'Run on schedule',
               footnote: 'The system memory sleep schedule is not included',
             },
             {
               label: 'Paused',
-              value: <LiveNumber value={paused} />,
+              icon: ClockIcon,
+              value: formatNumber(paused),
               headline: 'Disabled but retained',
               footnote: 'A paused schedule will not run again until it is enabled',
             },
             {
               label: 'Running now',
-              value: <LiveNumber value={cron.running.size} />,
-              headline: (
-                <RotatingHeadline
-                  text={cron.running.size > 0 ? 'Work in progress' : 'No work in progress'}
-                />
-              ),
+              icon: ActivityIcon,
+              value: formatNumber(cron.running.size),
+              headline: cron.running.size > 0 ? 'Work in progress' : 'No work in progress',
               footnote: 'Runs whose assignments have not returned yet',
             },
             {
               label: 'Failed (24 h)',
-              value: <LiveNumber value={failed} />,
+              icon: BadgeAlertIcon,
+              value: formatNumber(failed),
               ...cappedBadge(runsCapped),
-              headline: <RotatingHeadline text={failed > 0 ? 'Needs attention' : 'No incidents'} />,
+              headline: failed > 0 ? 'Needs attention' : 'No incidents',
               footnote: 'Based on the latest ' + RUN_LIST_CEILING + ' runs across all schedules',
             },
           ]}
         />
-      </Fade>
+      </div>
 
-      <Fade delay={50}>
+      <div>
         <DataTable
           data={jobs}
           columns={jobColumns}
@@ -296,7 +294,7 @@ export function CronPage() {
           loading={cron.loading}
           error={offline}
           empty={
-            <Fade>
+            <div>
               <EmptyState
                 illustration="schedule"
                 title="No schedules yet"
@@ -306,17 +304,17 @@ export function CronPage() {
                 variant="plain"
                 size="sm"
               />
-            </Fade>
+            </div>
           }
           filteredEmpty={
-            <Fade>
+            <div>
               <NoResults />
-            </Fade>
+            </div>
           }
         />
-      </Fade>
+      </div>
 
-      <Fade delay={100}>
+      <div>
         <SectionHeading title="Recent runs" hint={'The latest ' + RUN_LIST_CEILING + ' runs across all schedules.'}>
           <DataTable
             data={runs}
@@ -331,7 +329,7 @@ export function CronPage() {
             loading={cron.loading}
             error={offline}
             empty={
-              <Fade>
+              <div>
                 <EmptyState
                   icon={HistoryIcon}
                   title="No runs yet"
@@ -341,11 +339,11 @@ export function CronPage() {
                   variant="plain"
                   size="sm"
                 />
-              </Fade>
+              </div>
             }
           />
         </SectionHeading>
-      </Fade>
+      </div>
 
       {/*
         One drawer for the whole table instead of one per row: fifty mounted
@@ -387,19 +385,6 @@ const RUN_COLUMN_LABELS: Record<string, string> = {
 function ownerLabel(job: CronJob, agentName: string | undefined): string {
   if (job.kind === 'agent') return agentName ?? CRON_JOB_KIND_LABEL.agent;
   return CRON_JOB_KIND_LABEL[job.kind];
-}
-
-/**
- * The stat-card sentence that flips with live data: the number rolls its
- * digits (`SlidingNumber`), the headline rolls its words when the socket
- * turns the state around.
- */
-function RotatingHeadline({ text }: { text: string }) {
-  return (
-    <RotatingTextContainer text={text}>
-      <RotatingText />
-    </RotatingTextContainer>
-  );
 }
 
 /**

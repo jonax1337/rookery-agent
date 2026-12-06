@@ -2,9 +2,12 @@ import { useCallback, useEffect, useMemo, type ReactNode } from 'react';
 import { NavLink, useParams } from 'react-router';
 
 import {
+  ActivityIcon,
   BriefcaseBusinessIcon as Building2Icon,
+  CalendarCheckIcon,
   CalendarCheckIcon as CalendarClockIcon,
   CheckIcon,
+  ClockIcon,
   CopyIcon,
   DeleteIcon as Trash2Icon,
   HistoryIcon,
@@ -13,15 +16,12 @@ import {
   MailboxIcon,
   MessageSquareIcon as MessagesSquareIcon,
   PenToolIcon as PencilIcon,
-  PlayIcon as AnimatedPlayIcon,
+  PlayIcon,
   RadioTowerIcon,
   ShieldCheckIcon as ShieldIcon,
   UserIcon as UserRoundIcon,
 } from "@/components/icons";
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { RotatingText, RotatingTextContainer } from '@/components/animate-ui/primitives/texts/rotating';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 
 import { api } from '@/lib/api';
 import { isRunBlocked } from '@/lib/cron-availability';
@@ -86,7 +86,6 @@ import { Switch } from '@/components/ui/switch';
 const RUN_LIST_LIMIT = 50;
 const RUNS_PAGE_SIZE = 10;
 const SKELETON_CARD_COUNT = 4;
-const SECTION_FADE_STEP_MS = 50;
 
 const RUN_COLUMN_LABELS: Record<string, string> = {
   status: 'Status',
@@ -168,7 +167,7 @@ export function CronDetailPage() {
   if (missing) {
     return (
       <PageBody width="3xl">
-        <Fade>
+        <div>
           <EmptyState
             icon={CalendarClockIcon}
             title="Schedule not found"
@@ -176,7 +175,7 @@ export function CronDetailPage() {
             actionLabel="View schedules"
             actionTo="/cron"
           />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -184,9 +183,9 @@ export function CronDetailPage() {
   if (error && !detail) {
     return (
       <PageBody width="3xl">
-        <Fade>
+        <div>
           <ServerOffline onRetry={() => void reload()} />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -210,17 +209,12 @@ export function CronDetailPage() {
   const firedByEvents = Boolean(job.webhookToken) || listeners.length > 0;
   const hookUrl = job.webhookToken ? window.location.origin + '/hooks/' + job.webhookToken : '';
 
-  // Fade stagger for the sections below (policy: delay = min(i * 0.05, 0.4));
-  // the optional script card on top takes index 0 and shifts the rest by one.
-  const sectionBase = job.script ? 1 : 0;
-  const delayOf = (section: number) => (sectionBase + section) * SECTION_FADE_STEP_MS;
-
   return (
     <PageBody>
       {dialog}
 
       {job.script && (
-        <Fade>
+        <div>
           <div className="px-4 lg:px-6">
             <ScriptReviewCard
               script={job.script}
@@ -230,10 +224,10 @@ export function CronDetailPage() {
               onReview={() => void actions.reviewScript()}
             />
           </div>
-        </Fade>
+        </div>
       )}
 
-      <Fade delay={delayOf(0)}>
+      <div>
         <RunStatCards
           job={job}
           runs={runs}
@@ -241,9 +235,9 @@ export function CronDetailPage() {
           description={description}
           cooldownText={cooldownText}
         />
-      </Fade>
+      </div>
 
-      <Fade delay={delayOf(1)}>
+      <div>
         <div className="grid gap-4 px-4 md:gap-6 lg:px-6 @4xl/main:grid-cols-[2fr_1fr]">
           <InstructionsCard job={job} managed={managed} />
           {eventOnly || firedByEvents ? (
@@ -253,9 +247,9 @@ export function CronDetailPage() {
             <UpcomingRunsCard job={job} description={description} upcoming={upcoming} />
           ) : null}
         </div>
-      </Fade>
+      </div>
 
-      <Fade delay={delayOf(2)}>
+      <div>
         <div className="px-4 lg:px-6">
           <MetaList
             columns={3}
@@ -291,10 +285,10 @@ export function CronDetailPage() {
             ]}
           />
         </div>
-      </Fade>
+      </div>
 
       {managed ? null : (
-        <Fade delay={delayOf(3)}>
+        <div>
           <div className="px-4 lg:px-6">
             <WebhookCard
               url={hookUrl}
@@ -303,10 +297,10 @@ export function CronDetailPage() {
               onRemove={() => void actions.removeWebhook()}
             />
           </div>
-        </Fade>
+        </div>
       )}
 
-      <Fade delay={delayOf(4)}>
+      <div>
         <DataTable
           data={runs}
           columns={columns}
@@ -328,7 +322,7 @@ export function CronDetailPage() {
             />
           }
         />
-      </Fade>
+      </div>
 
       <RunReportDrawer jobName={job.name} report={report} onClose={() => setReport(null)} />
     </PageBody>
@@ -338,7 +332,7 @@ export function CronDetailPage() {
 function DetailSkeleton() {
   return (
     <PageBody>
-      <Fade>
+      <div>
         <div className="grid grid-cols-1 gap-4 px-4 lg:px-6 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
           {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
             <Skeleton key={index} className="h-32 w-full rounded-xl" />
@@ -347,7 +341,7 @@ function DetailSkeleton() {
         <div className="px-4 lg:px-6">
           <Skeleton className="h-64 w-full rounded-xl" />
         </div>
-      </Fade>
+      </div>
     </PageBody>
   );
 }
@@ -391,7 +385,7 @@ function DetailHeaderActions({
           <Spinner aria-label="Running" data-icon="inline-start" />
         ) : (
           // Animates on hover of its wrapper span - the button base `[&_svg]:pointer-events-none` mutes only the svg, not the span.
-          <AnimatedPlayIcon data-icon="inline-start" />
+          <PlayIcon data-icon="inline-start" />
         )}
         Run now
       </Button>
@@ -575,12 +569,8 @@ function RunStatCards({ job, runs, running, description, cooldownText }: RunStat
       items={[
         {
           label: 'Runs',
-          // The count rolls its digits rather than counts up: it keeps
-          // changing with the socket, and only SlidingNumber holds
-          // formatNumber's en-GB grouping ("1,234") once it settles -
-          // CountingNumber would drop the separator and change the
-          // resting pose.
-          value: <SlidingNumber number={job.runCount} thousandSeparator="," />,
+          icon: PlayIcon,
+          value: formatNumber(job.runCount),
           badge: job.once ? <Badge variant="outline">once</Badge> : undefined,
           headline: job.lastRunAt ? 'Last run ' + timeAgo(job.lastRunAt) : 'Not run yet',
           footnote:
@@ -590,31 +580,29 @@ function RunStatCards({ job, runs, running, description, cooldownText }: RunStat
         },
         {
           label: 'Latest status',
-          // The label flips with every finished run; RotatingText rolls
-          // it instead of snapping it.
-          value: (
-            <RotatingTextContainer text={latestStatus}>
-              <RotatingText />
-            </RotatingTextContainer>
-          ),
+          icon: ActivityIcon,
+          value: latestStatus,
           headline: job.lastRunAt ? timeAgo(job.lastRunAt) : 'No runs',
           footnote: job.lastError ? job.lastError : undefined,
         },
         job.triggerMode === 'event'
           ? {
               label: 'Next run',
+              icon: CalendarCheckIcon,
               value: job.enabled ? 'On event' : 'Disabled',
               headline: job.enabled ? 'No timetable - it waits' : 'Paused',
               footnote: cooldownText,
             }
           : {
               label: 'Next run',
+              icon: CalendarCheckIcon,
               value: job.enabled ? formatDateTime(job.nextRunAt) : 'Disabled',
               headline: job.enabled ? description : 'Paused',
               footnote: job.schedule,
             },
         {
           label: 'Average duration',
+          icon: ClockIcon,
           value: meanDuration || '–',
           headline: meanDuration ? 'How long a run takes' : 'Nothing measured yet',
           footnote: durations.length

@@ -1,7 +1,5 @@
 import { useLocation, useNavigate } from 'react-router';
 
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { RollingText } from '@/components/animate-ui/primitives/texts/rolling';
 import { PageBody } from '@/components/blocks/page-body';
 import { usePageMeta } from '@/components/shell/page-meta';
 import { Button } from '@/components/ui/button';
@@ -14,7 +12,7 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty';
 import { Kbd, KbdGroup } from '@/components/ui/kbd';
-import { CompassIcon as AnimatedCompassIcon } from '@/components/icons';
+import { CompassIcon } from '@/components/icons';
 
 /**
  * A route nobody has.
@@ -47,14 +45,14 @@ export function NotFoundPage() {
           it without animation props: inline, the compass and the title get
           to move. The Blur wrapper carries the flex growth the card had as
           a direct child of the page rhythm, so it still owns the page. */}
-      <Blur className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col">
         <Empty className="border">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <AnimatedCompassIcon />
+              <CompassIcon />
             </EmptyMedia>
             <EmptyTitle>
-              <RollingText text="This page does not exist" />
+              This page does not exist
             </EmptyTitle>
             <EmptyDescription>
               <span className="font-mono text-foreground">{pathname}</span> was not found. The link may
@@ -77,7 +75,7 @@ export function NotFoundPage() {
             </div>
           </EmptyContent>
         </Empty>
-      </Blur>
+      </div>
     </PageBody>
   );
 }

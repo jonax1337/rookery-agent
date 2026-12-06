@@ -10,7 +10,6 @@ import { groupBy } from '@/lib/group-by';
 import { formatNumber } from '@/lib/stats';
 import type { Team } from '@/lib/types';
 import { useOrgState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { useBulkAction, useConfirm } from '@/components/common/confirm-dialog';
 import { EmptyState, NoResults, ServerOffline } from '@/components/common/empty-state';
@@ -89,7 +88,7 @@ export function OrgTeamsPage() {
       {dialog}
       {bulk.dialog}
 
-      <Fade>
+      <div>
         <DataTable
           data={org.teams}
           columns={columns}
@@ -150,7 +149,7 @@ export function OrgTeamsPage() {
             <NoResults query={search.trim() || undefined} onReset={() => setSearch('')} />
           }
         />
-      </Fade>
+      </div>
 
       <TeamDrawer
         team={drawerTeam}

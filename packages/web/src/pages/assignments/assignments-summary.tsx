@@ -1,6 +1,6 @@
+import { ActivityIcon, BadgeAlertIcon, CircleCheckIcon, ClockIcon } from '@/components/icons';
 import { useMemo } from 'react';
 
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 import { RunningBadge } from '@/components/common/status-badge';
 import type { StatCardProps } from '@/components/blocks/stat-cards';
 import type { TrendSeries } from '@/components/blocks/trend-chart-card';
@@ -79,20 +79,11 @@ function describeBasis(loaded: number, totals: StatsTotals | null): string {
     : latest + ' Assignments';
 }
 
-/**
- * The number cards roll their digits rather than count: the counts keep
- * changing with the socket, and only SlidingNumber holds formatNumber's
- * en-GB grouping ("1,234") once it settles - CountingNumber would drop the
- * separator and change the resting pose.
- */
-function rollingNumber(value: number) {
-  return <SlidingNumber number={value} thousandSeparator="," />;
-}
-
 function runningCard(running: number): StatCardProps {
   return {
     label: 'Running now',
-    value: rollingNumber(running),
+    icon: ActivityIcon,
+    value: formatNumber(running),
     ...(running > 0 ? { badge: <RunningBadge count={running} /> } : {}),
     headline: running > 0 ? 'The organization is working' : 'No work in progress',
     // The one card that is not an estimate at all: the socket knows every
@@ -104,7 +95,8 @@ function runningCard(running: number): StatCardProps {
 function completedCard(counts: StatusCounts, loaded: number, basis: string): StatCardProps {
   return {
     label: 'Completed',
-    value: rollingNumber(counts.done),
+    icon: CircleCheckIcon,
+    value: formatNumber(counts.done),
     headline:
       loaded > 0
         ? formatPercent(ratePercent(counts.done, loaded)) + ' of loaded assignments'
@@ -116,7 +108,8 @@ function completedCard(counts: StatusCounts, loaded: number, basis: string): Sta
 function failedCard(counts: StatusCounts, loaded: number, basis: string): StatCardProps {
   return {
     label: 'Failed',
-    value: rollingNumber(counts.failed),
+    icon: BadgeAlertIcon,
+    value: formatNumber(counts.failed),
     ...(counts.cancelled > 0
       ? {
           badge: (
@@ -135,6 +128,7 @@ function failedCard(counts: StatusCounts, loaded: number, basis: string): StatCa
 function durationCard(meanDuration: number, doneCount: number, basis: string): StatCardProps {
   return {
     label: 'Average duration',
+    icon: ClockIcon,
     value: meanDuration > 0 ? formatDuration(meanDuration) : '–',
     headline: 'Across ' + formatNumber(doneCount) + ' completed assignments',
     footnote: basis,

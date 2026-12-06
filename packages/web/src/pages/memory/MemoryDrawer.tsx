@@ -16,7 +16,6 @@ import { reportFailure } from '@/lib/errors';
 import { MEMORY_KIND_LABEL, MEMORY_KINDS, ORIGIN_LABEL, RELATION_LABEL } from '@/lib/format';
 import { formatDateTime, formatNumber } from '@/lib/stats';
 import type { MemoryKind, MemoryNeighbourhood, MemoryRecord, MemoryRelation } from '@/lib/types';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 import { DetailDrawer } from '@/components/blocks/detail-drawer';
 import { SectionHeading } from '@/components/blocks/section-heading';
 import { EmptyState } from '@/components/common/empty-state';
@@ -284,10 +283,8 @@ function MemoryEditor({ memory, onChange }: { memory: MemoryRecord; onChange: Ap
             onValueChange={(value) => setImportance(value[0] ?? importance)}
             className="flex-1"
           />
-          {/* The slider's live value: the digits roll while formatPercent's
-              resting pose ("50%") stays exactly as it was. */}
           <Badge variant="secondary" className="tabular-nums">
-            <SlidingNumber number={Math.round(importance * 100)} />%
+            {formatNumber(Math.round(importance * 100))}%
           </Badge>
         </div>
       </Field>
@@ -324,15 +321,13 @@ function MemoryVitals({ memory }: { memory: MemoryRecord }) {
         { label: 'Status', value: <MemoryStateBadges memory={memory} /> },
         {
           label: 'Accesses',
-          // CountingNumber has no separator support and would drop
-          // formatNumber's en-GB grouping ("1,234") in the resting pose.
-          value: <SlidingNumber number={memory.accessCount} fromNumber={0} thousandSeparator="," />,
+          value: formatNumber(memory.accessCount),
         },
         {
           label: 'Usage',
           value: (
             <>
-              <SlidingNumber number={Math.round(memory.usefulness * 100)} fromNumber={0} />%
+              {formatNumber(Math.round(memory.usefulness * 100))}%
             </>
           ),
         },

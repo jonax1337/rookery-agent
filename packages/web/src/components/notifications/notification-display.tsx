@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
 
-import { ArchiveIcon, BellIcon, ExternalLinkIcon, MailCheckIcon, UndoIcon } from '@/components/icons';
+import { ArchiveIcon, ArrowLeftIcon, BellIcon, ExternalLinkIcon, MailCheckIcon, UndoIcon } from '@/components/icons';
 
 import type { Notification, Task, TaskStatus } from '@/lib/types';
 import { formatDateTime } from '@/lib/format';
@@ -34,6 +34,8 @@ interface NotificationDisplayProps {
   onToggleRead(): void;
   onToggleArchived(): void;
   onAnswered(task: Task): void;
+  /** Where the list and the pane cannot sit side by side, this leads back to the list. */
+  onBack?(): void;
 }
 
 export function NotificationDisplay({
@@ -43,6 +45,7 @@ export function NotificationDisplay({
   onToggleRead,
   onToggleArchived,
   onAnswered,
+  onBack,
 }: NotificationDisplayProps) {
   const read = notification?.readAt != null;
   const archived = notification?.archivedAt != null;
@@ -57,6 +60,11 @@ export function NotificationDisplay({
       {/* `delayDuration={0}`: an icon-only bar has no label but its tooltip. */}
       <TooltipProvider delayDuration={0}>
         <div className="flex h-[52px] shrink-0 items-center gap-1 px-2">
+          {onBack && (
+            <BarButton label="Back to the list" onClick={onBack}>
+              <ArrowLeftIcon />
+            </BarButton>
+          )}
           <div className="ml-auto flex items-center gap-1">
             <BarButton label={read ? 'Mark as unread' : 'Mark as read'} disabled={!notification} onClick={onToggleRead}>
               {read ? <UndoIcon /> : <MailCheckIcon />}
@@ -78,6 +86,7 @@ export function NotificationDisplay({
           icon={BellIcon}
           title="No notification selected"
           description="Pick one from the list to read it here."
+          variant="plain"
           className="m-auto"
         />
       ) : (
@@ -96,7 +105,7 @@ export function NotificationDisplay({
                   <NavLink
                     key={source.to}
                     to={source.to}
-                    className="inline-flex min-w-0 max-w-full items-center gap-1 truncate rounded-full border px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground [&_svg]:size-3"
+                    className="inline-flex min-w-0 max-w-full items-center gap-1 truncate rounded-full border px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-3"
                   >
                     <ExternalLinkIcon aria-hidden="true" />
                     {source.label}
@@ -147,7 +156,7 @@ export function NotificationDisplay({
 
 interface BarButtonProps {
   label: string;
-  disabled: boolean;
+  disabled?: boolean;
   onClick(): void;
   children: ReactNode;
 }

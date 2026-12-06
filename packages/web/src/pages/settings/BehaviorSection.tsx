@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { RadioGroup } from '@/components/ui/radio-group';
@@ -13,7 +12,7 @@ import {
 import type { EffortLevel, PermissionLevel, PublicConfig } from '@/lib/types';
 
 type WebLoginMode = NonNullable<PublicConfig['webLoginMode']>;
-import { DEFAULT_OPTION_VALUE, FADE_STEP_MS, RadioOptionField, SwitchField } from './fields';
+import { DEFAULT_OPTION_VALUE, RadioOptionField, SwitchField } from './fields';
 
 const PERMISSION_LEVELS = Object.keys(PERMISSION_LABEL) as PermissionLevel[];
 
@@ -28,7 +27,7 @@ export function BehaviorSection({
 
   return (
     <>
-      <Fade>
+      <div>
         <FieldSet>
           <FieldLegend variant="label">Effort</FieldLegend>
           <FieldDescription>How much reasoning effort the model uses before responding.</FieldDescription>
@@ -57,9 +56,9 @@ export function BehaviorSection({
             ))}
           </RadioGroup>
         </FieldSet>
-      </Fade>
+      </div>
 
-      <Fade delay={FADE_STEP_MS}>
+      <div>
         <FieldSet>
           <FieldLegend variant="label">Permissions</FieldLegend>
           <FieldDescription>
@@ -80,9 +79,9 @@ export function BehaviorSection({
             ))}
           </RadioGroup>
         </FieldSet>
-      </Fade>
+      </div>
 
-      <Fade delay={2 * FADE_STEP_MS}>
+      <div>
         <FieldSet>
           <FieldLegend variant="label">Conversations</FieldLegend>
           <SwitchField
@@ -93,9 +92,9 @@ export function BehaviorSection({
             onChange={(on) => set({ turns: { ...draft.turns, terminal: on } })}
           />
         </FieldSet>
-      </Fade>
+      </div>
 
-      <Fade delay={3 * FADE_STEP_MS}>
+      <div>
         <FieldSet>
           <FieldLegend variant="label">Web sign-ins</FieldLegend>
           <FieldDescription>
@@ -138,7 +137,7 @@ export function BehaviorSection({
             onChange={(webLoginBlocklist) => set({ webLoginBlocklist })}
           />
         </FieldSet>
-      </Fade>
+      </div>
     </>
   );
 }

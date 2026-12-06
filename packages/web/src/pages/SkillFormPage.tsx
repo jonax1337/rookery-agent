@@ -5,7 +5,6 @@ import { DeleteIcon as Trash2Icon, FileTextIcon, SparklesIcon } from '@/componen
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { AUDIENCE_CHOICES } from '@/lib/tools';
 import type { Skill, ToolServerAudience } from '@/lib/types';
 import { useSkill } from '@/hooks/useSkills';
@@ -166,7 +165,7 @@ export function SkillFormPage() {
   if (editing && !skill && !loading) {
     return (
       <PageBody width="3xl">
-        <Fade>
+        <div>
           <EmptyState
             icon={SparklesIcon}
             title="This skill no longer exists"
@@ -174,7 +173,7 @@ export function SkillFormPage() {
             actionLabel="View skills"
             actionTo="/skills"
           />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -182,9 +181,9 @@ export function SkillFormPage() {
   if (editing && !skill) {
     return (
       <PageBody width="3xl">
-        <Fade>
+        <div>
           <FormFieldsSkeleton fields={3} />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -192,7 +191,7 @@ export function SkillFormPage() {
   return (
     <PageBody width="3xl">
       {dialog}
-      <Fade>
+      <div>
         <FormPage
           formId={formId}
           showActions={false}
@@ -293,7 +292,7 @@ export function SkillFormPage() {
             </Field>
           </FieldSet>
         </FormPage>
-      </Fade>
+      </div>
     </PageBody>
   );
 }

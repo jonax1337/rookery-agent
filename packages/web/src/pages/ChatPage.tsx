@@ -28,8 +28,6 @@ import {
 } from '@/providers/rookery-provider';
 import { usePageMeta } from '@/components/shell/page-meta';
 
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { Thread, type ThreadComponents } from '@/components/assistant-ui/elements/thread.aui';
 import { useConfirm } from '@/components/common/confirm-dialog';
 import { EmptyState, EmptyStateGreeting } from '@/components/assistant-ui/elements/empty-state';
@@ -215,40 +213,28 @@ export function ChatPage() {
   const components = React.useMemo<ThreadComponents>(
     () => ({
       Welcome: () => (
-        <Fade asChild>
-          <EmptyState className="mx-auto mb-8 max-w-none gap-4">
-            {/* The rook peeks in to say hello; the greeting below carries the words. */}
-            <Fade asChild>
-              <img
-                src="/illustrations/mascot-peek.webp"
-                alt=""
-                width={112}
-                height={112}
-                draggable={false}
-                className="-mb-2 size-28 object-contain select-none"
-              />
-            </Fade>
-            <Fade asChild>
-              <div className="flex items-center gap-3 font-mono text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                <span aria-hidden="true" className="h-px w-6 bg-border" />
-                {assistantName}
-                <span aria-hidden="true" className="h-px w-6 bg-border" />
-              </div>
-            </Fade>
-            {/* The greeting keeps its own CSS entrance, so the blur stays on
-                a wrapper - no element animates twice. */}
-            <Blur delay={50}>
-              <EmptyStateGreeting className="font-heading text-4xl leading-[1.1] tracking-[-0.035em] text-balance sm:text-5xl">
-                {greeting(new Date(), { honorific: config?.honorific, userName: config?.userName })}
-              </EmptyStateGreeting>
-            </Blur>
-            <Fade asChild delay={100}>
-              <p className="max-w-sm text-center text-sm leading-relaxed text-muted-foreground">
-                Ask a question or hand over a task. Your crew is in.
-              </p>
-            </Fade>
-          </EmptyState>
-        </Fade>
+        <EmptyState className="mx-auto mb-8 max-w-none gap-4">
+          {/* The rook peeks in to say hello; the greeting below carries the words. */}
+          <img
+            src="/illustrations/mascot-peek.webp"
+            alt=""
+            width={112}
+            height={112}
+            draggable={false}
+            className="-mb-2 size-28 object-contain select-none"
+          />
+          <div className="flex items-center gap-3 font-mono text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
+            <span aria-hidden="true" className="h-px w-6 bg-border" />
+            {assistantName}
+            <span aria-hidden="true" className="h-px w-6 bg-border" />
+          </div>
+          <EmptyStateGreeting className="font-heading text-4xl leading-[1.1] tracking-[-0.035em] text-balance sm:text-5xl">
+            {greeting(new Date(), { honorific: config?.honorific, userName: config?.userName })}
+          </EmptyStateGreeting>
+          <p className="max-w-sm text-center text-sm leading-relaxed text-muted-foreground">
+            Ask a question or hand over a task. Your crew is in.
+          </p>
+        </EmptyState>
       ),
     }),
     [assistantName, config?.honorific, config?.userName],
@@ -280,13 +266,13 @@ export function ChatPage() {
 
       {chat.assignments.length > 0 && (
         <div className="mx-auto w-full max-w-3xl px-4 pt-4">
-          <Fade>
+          <div>
             <LiveRunList
               assignments={chat.assignments}
               onCancel={(id) => void cancelAssignment(id)}
               onWatch={setWatchId}
             />
-          </Fade>
+          </div>
           {watched ? (
             <AssignmentTerminal assignmentId={watched.id} status={watched.status} className="mt-2" />
           ) : null}
@@ -298,7 +284,7 @@ export function ChatPage() {
         // carries the way to try again; this stays until the next turn, so
         // the composer is never idle for a reason nobody can see any more.
         <div className="mx-auto w-full max-w-3xl px-4 pt-4">
-          <Fade>
+          <div>
             <Item variant="outline" size="sm" className="border-destructive/50 items-start">
               <ItemMedia>
                 <TriangleAlertIcon className="text-destructive" />
@@ -308,7 +294,7 @@ export function ChatPage() {
                 <ItemDescription className="text-foreground">{chat.error}</ItemDescription>
               </ItemContent>
             </Item>
-          </Fade>
+          </div>
         </div>
       )}
 

@@ -8,8 +8,6 @@ import type { MemoryRecord } from '@/lib/types';
 import { useMemoryState, type MemoryState } from '@/providers/rookery-provider';
 import { MemoryCortex, useCortexPalette, type CortexHandle } from '@/components/memory-cortex';
 import type { CortexPalette } from '@/components/memory-cortex/scene';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 import { EmptyState } from '@/components/common/empty-state';
 import { EntityCombobox, type EntityOption } from '@/components/forms/entity-combobox';
 import { Badge } from '@/components/ui/badge';
@@ -70,7 +68,7 @@ export function MemoryGraphPage() {
 
   return (
     <div className="memory-network flex min-h-0 flex-1 flex-col gap-3 px-4 lg:px-6">
-      <Fade className="shrink-0">
+      <div className="shrink-0">
         <div className="flex flex-wrap items-center gap-2">
           <NetControls
             graph={graph}
@@ -79,22 +77,21 @@ export function MemoryGraphPage() {
           />
           {data ? <NetCounts data={data} /> : null}
         </div>
-      </Fade>
+      </div>
 
       {/*
         `.graph-stage` is what carries the scene's hex palette; the ref is
         handed to the palette hook and to nothing else, so the colours and the
-        canvas cannot get out of step. The `Fade` around it moves the frame
-        only - the scene itself is never animated by React.
+        canvas cannot get out of step.
       */}
-      <Fade delay={50} className="flex min-h-0 flex-1 flex-col">
+      <div className="flex min-h-0 flex-1 flex-col">
         <div
           ref={stageRef}
           className="graph-stage relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-lg border bg-[var(--graph-background)] text-[var(--graph-text)]"
         >
           <div className="graph-viewport relative min-h-0 flex-1">
             {unavailable ? (
-              <Fade className="absolute inset-0 flex items-center justify-center p-6">
+              <div className="absolute inset-0 flex items-center justify-center p-6">
                 <EmptyState
                   icon={MonitorXIcon}
                   title="The network cannot be rendered here"
@@ -104,7 +101,7 @@ export function MemoryGraphPage() {
                   variant="plain"
                   className="text-[var(--graph-text)]"
                 />
-              </Fade>
+              </div>
             ) : (
               <>
                 <MemoryCortex
@@ -126,22 +123,22 @@ export function MemoryGraphPage() {
                 />
 
                 {graph.loading ? (
-                  <Fade className="graph-overlay pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-2 rounded-md px-2 py-1 text-xs backdrop-blur">
+                  <div className="graph-overlay pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-2 rounded-md px-2 py-1 text-xs backdrop-blur">
                     <Spinner aria-hidden="true" />
                     loading
-                  </Fade>
+                  </div>
                 ) : null}
 
                 {/* The night, named while it runs: the cortex is firing in its colour. */}
                 {dreaming ? (
-                  <Fade className="graph-overlay pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-md px-2 py-1 text-xs backdrop-blur">
+                  <div className="graph-overlay pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-md px-2 py-1 text-xs backdrop-blur">
                     <MoonIcon size={14} aria-hidden="true" style={{ color: palette.dream }} />
                     Dreaming
-                  </Fade>
+                  </div>
                 ) : null}
 
                 {empty ? (
-                  <Fade className="absolute inset-0 flex items-center justify-center p-6">
+                  <div className="absolute inset-0 flex items-center justify-center p-6">
                     <EmptyState
                       icon={MonitorXIcon}
                       title="Nothing in the network yet"
@@ -151,7 +148,7 @@ export function MemoryGraphPage() {
                       variant="plain"
                       className="text-[var(--graph-text)]"
                     />
-                  </Fade>
+                  </div>
                 ) : null}
               </>
             )}
@@ -160,7 +157,7 @@ export function MemoryGraphPage() {
           {!unavailable && !empty && !picked ? <Legend palette={palette} /> : null}
           {picked ? <PickedMemoryStrip memory={picked} onClose={() => setPicked(null)} /> : null}
         </div>
-      </Fade>
+      </div>
     </div>
   );
 }
@@ -229,19 +226,16 @@ function NetControls({
 function NetCounts({ data }: { data: NonNullable<MemoryNetState['graph']> }) {
   return (
     <div className="network-counts ml-auto flex flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums">
-      {/* These three roll in from zero and keep rolling whenever the
-          topic filter or the sleeping toggle refetches the net;
-          `thousandSeparator` keeps `formatNumber`'s en-GB comma. */}
       <span>
-        <SlidingNumber number={data.memories.length} fromNumber={0} thousandSeparator="," /> Memories
+        {formatNumber(data.memories.length)} Memories
       </span>
       <span aria-hidden="true">·</span>
       <span>
-        <SlidingNumber number={data.entities.length} fromNumber={0} thousandSeparator="," /> topics
+        {formatNumber(data.entities.length)} topics
       </span>
       <span aria-hidden="true">·</span>
       <span>
-        <SlidingNumber number={data.edges.length} fromNumber={0} thousandSeparator="," /> Connections
+        {formatNumber(data.edges.length)} Connections
       </span>
       {data.truncated ? <Badge variant="outline">truncated</Badge> : null}
     </div>
@@ -251,12 +245,11 @@ function NetCounts({ data }: { data: NonNullable<MemoryNetState['graph']> }) {
 /**
  * A clicked body names itself here and offers the one way on: the sheet that
  * can pin, wake or forget a memory is on the list page, and a second copy of
- * it here would drift apart from it. The `Fade` turns its appearance into an
- * entrance; dismissing stays immediate, as it always was.
+ * it here would drift apart from it.
  */
 function PickedMemoryStrip({ memory, onClose }: { memory: MemoryRecord; onClose: () => void }) {
   return (
-    <Fade className="graph-overlay flex shrink-0 flex-wrap items-center gap-2 border-t p-2 text-sm">
+    <div className="graph-overlay flex shrink-0 flex-wrap items-center gap-2 border-t p-2 text-sm">
       <Badge variant="outline">{MEMORY_KIND_LABEL[memory.kind]}</Badge>
       <span className="line-clamp-2 min-w-0 flex-1">{memory.content}</span>
       <Button size="sm" asChild>
@@ -268,7 +261,7 @@ function PickedMemoryStrip({ memory, onClose }: { memory: MemoryRecord; onClose:
       <Button variant="ghost" size="sm" onClick={onClose}>
         Close
       </Button>
-    </Fade>
+    </div>
   );
 }
 

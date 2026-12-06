@@ -1,11 +1,10 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
+import { AudioLinesIcon, FileTextIcon, HistoryIcon, MessageSquareIcon } from '@/components/icons';
 import {
   cappedBadge,
   StatCards,
   StatCardsSkeleton,
   type StatCardProps,
 } from '@/components/blocks/stat-cards';
-import { LiveNumber } from '@/components/common/live-number';
 import { newestSession } from '@/lib/conversation-filters';
 import { relativeTime, timeAgo, UNTITLED_SESSION } from '@/lib/format';
 import { formatNumber } from '@/lib/stats';
@@ -29,7 +28,7 @@ export function ConversationStatCards({
 
   const allConversations = totals ? totals.sessions + totals.archivedSessions : null;
   return (
-    <Fade>
+    <div>
       <StatCards
         items={[
           conversationsCard(totals, allConversations),
@@ -38,7 +37,7 @@ export function ConversationStatCards({
           lastActiveCard(newestSession(sessions)),
         ]}
       />
-    </Fade>
+    </div>
   );
 }
 
@@ -48,7 +47,8 @@ function conversationsCard(
 ): StatCardProps {
   return {
     label: 'Conversations',
-    value: allConversations === null ? '–' : <LiveNumber value={allConversations} />,
+    icon: MessageSquareIcon,
+    value: allConversations === null ? '–' : formatNumber(allConversations),
     headline:
       totals === null ? 'Loading totals' : formatNumber(totals.archivedSessions) + ' archived',
     footnote: 'All conversations, including archive',
@@ -58,7 +58,8 @@ function conversationsCard(
 function messagesCard(totals: StatsTotals | null, allConversations: number | null): StatCardProps {
   return {
     label: 'Messages',
-    value: totals === null ? '–' : <LiveNumber value={totals.messages} />,
+    icon: FileTextIcon,
+    value: totals === null ? '–' : formatNumber(totals.messages),
     headline:
       totals === null || allConversations === null || allConversations === 0
         ? 'Nothing written yet'
@@ -74,7 +75,8 @@ function voiceCard(sessions: readonly Session[], capped: boolean): StatCardProps
   const newestVoice = newestSession(voice);
   return {
     label: 'Voice conversations',
-    value: <LiveNumber value={voice.length} />,
+    icon: AudioLinesIcon,
+    value: formatNumber(voice.length),
     // This one has no COUNT(*) behind it: /api/stats knows sessions,
     // not their kind. So it says which list it counted.
     ...cappedBadge(capped),
@@ -86,6 +88,7 @@ function voiceCard(sessions: readonly Session[], capped: boolean): StatCardProps
 function lastActiveCard(newest: Session | null): StatCardProps {
   return {
     label: 'Last active',
+    icon: HistoryIcon,
     value: newest ? relativeTime(newest.updatedAt) : '–',
     headline: newest ? (
       <span className="line-clamp-1">{newest.title || UNTITLED_SESSION}</span>

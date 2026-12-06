@@ -1,5 +1,3 @@
-import { forwardRef } from 'react';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { EmptyState } from '@/components/common/empty-state';
 import { SliderField } from '@/components/forms/form-kit';
 import { VoiceKeys } from '@/components/forms/voice-keys';
@@ -24,20 +22,10 @@ import type { VoiceOutput } from '@/hooks/useVoiceOutput';
 import { VOICE_ENGINES, VOICE_PITCH, VOICE_RATE, missingVoiceEnv } from '@/lib/voice';
 import type { TtsCatalogue, VoiceConfig } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { FADE_STEP_MS, SwitchField } from './fields';
+import { SwitchField } from './fields';
 import { VoiceEnginePanel } from './VoiceEnginePanels';
 
 const PREVIEW_PHRASE = 'Good evening. All systems are running. Ready when you are.';
-
-/*
-  The "voice catalogue unreachable" state shows the speaker as an animate-ui
-  icon: the waves drift off once when the block enters the viewport. Same
-  forwardRef wrapper as the section icons, because EmptyState draws its icon
-  as an IconComponent without props.
-*/
-const AnimatedVolume2Icon = forwardRef<SVGSVGElement>(function AnimatedVolume2Icon() {
-  return <Volume2Icon size={24} />;
-});
 
 export function VoiceSection({
   voice,
@@ -58,13 +46,13 @@ export function VoiceSection({
 }) {
   return (
     <>
-      <Fade>
+      <div>
         <EngineChooser voice={voice} catalogue={catalogue} failed={failed} onRetry={onRetry} setVoice={setVoice} />
-      </Fade>
+      </div>
 
-      <Fade delay={FADE_STEP_MS}>
+      <div>
         <VoiceKeys onSaved={onRetry} />
-      </Fade>
+      </div>
 
       {failed ? null : (
         <VoiceEnginePanel
@@ -75,13 +63,13 @@ export function VoiceSection({
         />
       )}
 
-      <Fade delay={3 * FADE_STEP_MS}>
+      <div>
         <SoundFields voice={voice} setVoice={setVoice} preview={preview} />
-      </Fade>
+      </div>
 
-      <Fade delay={4 * FADE_STEP_MS}>
+      <div>
         <RecognitionFields voice={voice} setVoice={setVoice} />
-      </Fade>
+      </div>
     </>
   );
 }
@@ -108,7 +96,7 @@ function EngineChooser({
 
       {failed ? (
         <EmptyState
-          icon={AnimatedVolume2Icon}
+          icon={Volume2Icon}
           title="Voice catalogue unavailable"
           description="New voices cannot be selected without the catalogue. Your saved voice remains selected."
           actionLabel="Try again"

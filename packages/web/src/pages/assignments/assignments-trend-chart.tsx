@@ -1,4 +1,3 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { cappedBadge } from '@/components/blocks/stat-cards';
 import { TrendChartCard } from '@/components/blocks/trend-chart-card';
 import { EmptyState } from '@/components/common/empty-state';
@@ -23,7 +22,7 @@ export function AssignmentsTrendChart({
       series={CHART_SERIES}
       {...cappedBadge(capped)}
       empty={
-        <Fade>
+        <div>
           <EmptyState
             icon={SendEmptyIcon}
             title="Nothing in this period"
@@ -31,7 +30,7 @@ export function AssignmentsTrendChart({
             variant="plain"
             size="sm"
           />
-        </Fade>
+        </div>
       }
     />
   );

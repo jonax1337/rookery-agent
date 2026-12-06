@@ -10,9 +10,8 @@ import { SectionHeading } from '@/components/blocks/section-heading';
 import { EmptyState, ServerOffline } from '@/components/common/empty-state';
 import { buildSessionColumns } from '@/components/common/session-columns';
 import { buildTaskColumns } from '@/components/common/task-columns';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { Button } from '@/components/ui/button';
-import { ClipboardCheckIcon, MessageSquareIcon } from '@/components/icons';
+import { ClipboardCheckIcon, MessageSquareIcon, SendIcon } from '@/components/icons';
 import { useAllSessions, type AllSessionsState } from '@/hooks/useAllSessions';
 import type { Assignment, StatsTotals } from '@/lib/types';
 import {
@@ -22,7 +21,6 @@ import {
   useOrgState,
   useTasksState,
 } from '@/providers/rookery-provider';
-import { AnimatedSendIcon } from './animated-icons';
 import { buildRecentRunColumns } from './recent-run-columns';
 import { defaultRecentTab, RECENT_ROWS, TAB_TARGET, type RecentTab } from './recent-tabs';
 
@@ -128,7 +126,7 @@ function RecentTasksTable({ chrome }: { chrome: TableChrome }) {
   );
 
   return (
-    <Fade delay={100}>
+    <div>
       <DataTable
         {...chrome}
         data={recentTasks}
@@ -149,7 +147,7 @@ function RecentTasksTable({ chrome }: { chrome: TableChrome }) {
           />
         }
       />
-    </Fade>
+    </div>
   );
 }
 
@@ -171,7 +169,7 @@ function RecentRunsTable({ chrome, runs, failed, onRetry }: RecentRunsTableProps
   );
 
   return (
-    <Fade delay={100}>
+    <div>
       <DataTable
         {...chrome}
         data={runs ?? []}
@@ -181,7 +179,7 @@ function RecentRunsTable({ chrome, runs, failed, onRetry }: RecentRunsTableProps
         {...(failed ? { error: <ServerOffline onRetry={onRetry} size="sm" /> } : {})}
         empty={
           <EmptyState
-            icon={AnimatedSendIcon}
+            icon={SendIcon}
             title="Nothing has run yet"
             description="Runs appear when work is handed to an agent."
             actionLabel="View agents"
@@ -191,7 +189,7 @@ function RecentRunsTable({ chrome, runs, failed, onRetry }: RecentRunsTableProps
           />
         }
       />
-    </Fade>
+    </div>
   );
 }
 
@@ -203,7 +201,7 @@ function RecentSessionsTable({ chrome, sessions }: { chrome: TableChrome; sessio
   const columns = useMemo(() => buildSessionColumns({}), []);
 
   return (
-    <Fade delay={100}>
+    <div>
       <DataTable
         {...chrome}
         data={sessions.sessions}
@@ -225,6 +223,6 @@ function RecentSessionsTable({ chrome, sessions }: { chrome: TableChrome; sessio
           />
         }
       />
-    </Fade>
+    </div>
   );
 }

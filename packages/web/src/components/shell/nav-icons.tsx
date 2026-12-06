@@ -11,13 +11,7 @@ import {
   WrenchIcon as Wrench,
 } from "@/components/icons";
 
-/**
- * The route icons, as their lucide-animated twins.
- *
- * The animated icons find their interactive host themselves (`useHostHover`
- * walks up to the sidebar link, the palette option) and play when the *row*
- * is hovered, not only the icon's own pixels - so no wrapper is needed.
- */
+/** The route icons, by route, so the rail, the palette and the pages agree. */
 export const OverviewIcon = LayoutDashboard;
 export const ConversationsIcon = MessageSquare;
 export const VoiceIcon = AudioLines;

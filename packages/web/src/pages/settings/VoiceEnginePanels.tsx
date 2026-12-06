@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { EntityCombobox, type EntityOption } from '@/components/forms/entity-combobox';
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field';
 import {
@@ -25,7 +24,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { TtsCatalogue, TtsVoice, VoiceConfig } from '@/lib/types';
-import { DEFAULT_OPTION_VALUE, FADE_STEP_MS } from './fields';
+import { DEFAULT_OPTION_VALUE } from './fields';
 
 /*
   The engine list and the two slider ranges live in `lib/voice.ts`: they used
@@ -80,7 +79,7 @@ function EdgePanel({ voice, catalogue, setVoice }: VoicePanelProps) {
   }, [catalogue, langPrefix, voice.edgeVoice]);
 
   return (
-    <Fade delay={2 * FADE_STEP_MS}>
+    <div>
       <FieldSet>
         <FieldLegend variant="label">Edge Neural</FieldLegend>
         <Field>
@@ -99,13 +98,13 @@ function EdgePanel({ voice, catalogue, setVoice }: VoicePanelProps) {
           </FieldDescription>
         </Field>
       </FieldSet>
-    </Fade>
+    </div>
   );
 }
 
 function ElevenLabsPanel({ voice, catalogue, setVoice }: VoicePanelProps) {
   return (
-    <Fade delay={2 * FADE_STEP_MS}>
+    <div>
       <FieldSet>
         <FieldLegend variant="label">ElevenLabs</FieldLegend>
         <Field>
@@ -172,7 +171,7 @@ function ElevenLabsPanel({ voice, catalogue, setVoice }: VoicePanelProps) {
           </FieldDescription>
         </Field>
       </FieldSet>
-    </Fade>
+    </div>
   );
 }
 
@@ -183,7 +182,7 @@ function OpenAiPanel({ voice, catalogue, setVoice }: VoicePanelProps) {
   );
 
   return (
-    <Fade delay={2 * FADE_STEP_MS}>
+    <div>
       <FieldSet>
         <FieldLegend variant="label">OpenAI</FieldLegend>
         <Field>
@@ -202,7 +201,7 @@ function OpenAiPanel({ voice, catalogue, setVoice }: VoicePanelProps) {
           </FieldDescription>
         </Field>
       </FieldSet>
-    </Fade>
+    </div>
   );
 }
 
@@ -217,7 +216,7 @@ function BrowserPanel({
   );
 
   return (
-    <Fade delay={2 * FADE_STEP_MS}>
+    <div>
       <FieldSet>
         <FieldLegend variant="label">Browser</FieldLegend>
         <Field>
@@ -235,7 +234,7 @@ function BrowserPanel({
           </FieldDescription>
         </Field>
       </FieldSet>
-    </Fade>
+    </div>
   );
 }
 

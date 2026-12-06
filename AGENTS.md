@@ -15,8 +15,8 @@ packages/core     Das Gehirn: Provider-Adapter, Gedaechtnis, Persona, Runtime, d
 packages/server   Fastify: REST + WebSocket + SSE, liefert die gebaute Web-UI aus,
                   dazu die Gateways (gateways/, z. B. Telegram) als weiterer Transport.
 packages/cli      Terminal-Interface (Ink-TUI, REPL, OS-Sprachausgabe).
-packages/web      React + Vite. Steht auf den shadcn-Blocks dashboard-01 und
-                  sidebar-16: src/components/shell/ (Navigation, Kopf, Provider),
+packages/web      React + Vite, eigenes statisches Design-System auf shadcn/radix:
+                  src/components/shell/ (Icon-Rail, Kopf, Provider),
                   src/components/blocks/ (Seiten-Templates: StatCards, Kurve,
                   DataTable, Drawer, Formularrahmen), src/components/common/
                   (Leerzustand, Bestaetigung, Status-Badge, Zeilenmenue) und
@@ -75,9 +75,21 @@ Nutzer- und Maintainer-Doku: `docs/updates.md`.
 
 - Identifier, Kommentare und Commit-Messages auf Englisch; UI-Strings und Nutzertexte
   auf Englisch.
-- UI: Stock assistant-ui + shadcn (radix-vega), echte Seiten statt Modals, moeglichst
-  kein Customizing. Einzige Ausnahme sind die Einstellungen: ein grosser Dialog
-  (shadcn `sidebar-13`, `pages/SettingsDialog.tsx`), den `App.tsx` unter
+- UI: eigenes, statisches Design-System auf radix + shadcn-Struktur
+  (`src/components/ui/`): warmer Canvas, weisse `rounded-3xl`-Karten mit
+  `shadow-card`, Pills fuer Knoepfe und Felder. Primaerfarbe ist Ink, im Dark Mode
+  Sunflower; im Light Mode traegt Sunflower nur "Neues starten". Aktive Navigation
+  (Rail, Einstellungen, Inbox-Filter) und Kopf-Umschalter (`FILLED_TOGGLE_ITEM_CLASS`)
+  sind `bg-foreground`; Tabs und Filter-Segmente markieren mit `bg-muted`. Tokens in
+  `src/styles/index.css`. Keine animierten Icons, keine Hover-/Einblend-Uebergaenge,
+  keine Motion-Bibliothek; `vaul` (Drawer) und `sonner` (Toasts) bringen eigene
+  Animationen mit und sind in `ui/drawer.tsx` bzw. `ui/sonner.tsx` per
+  `animate-none! transition-none!` abgeschaltet —
+  `test/no-motion.test.mjs` haelt das fest; erlaubt bleiben Ladeanzeigen
+  (`animate-spin`, `animate-pulse`, `shimmer`) und die Canvas-Szenen (Voice-Orb,
+  Memory-Cortex). Auf Touch (`pointer-coarse`) sind Ziele 44 px gross. Echte Seiten
+  statt Modals. Einzige Ausnahme sind die Einstellungen: ein grosser Dialog
+  (`pages/SettingsDialog.tsx`), den `App.tsx` unter
   `/settings/:section` ueber der zuletzt offenen Seite rendert. Eine Seite baut kein Template nach — fehlt etwas, bekommt das
   Template unter `src/components/blocks/` bzw. `/common/` eine rueckwaertskompatible
   Prop. `ButtonGroup` nur fuer Knoepfe **derselben** Variante; gefuellt neben Outline

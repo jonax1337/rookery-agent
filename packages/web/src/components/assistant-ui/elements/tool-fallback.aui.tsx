@@ -28,9 +28,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
-import { DISCLOSURE_ANIMATION_MS } from "./surfaces";
-
-const pressScale = "active:scale-[0.98]";
+import { DISCLOSURE_SCROLL_LOCK_MS } from "./surfaces";
 
 export type ToolFallbackRootProps = Omit<
   React.ComponentProps<typeof Collapsible>,
@@ -51,7 +49,7 @@ function ToolFallbackRoot({
 }: ToolFallbackRootProps) {
   const collapsibleRef = useRef<HTMLDivElement>(null);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-  const lockScroll = useScrollLock(collapsibleRef, DISCLOSURE_ANIMATION_MS);
+  const lockScroll = useScrollLock(collapsibleRef, DISCLOSURE_SCROLL_LOCK_MS);
 
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
@@ -77,11 +75,6 @@ function ToolFallbackRoot({
         "aui-tool-fallback-root group/tool-fallback-root w-full",
         className,
       )}
-      style={
-        {
-          "--animation-duration": `${DISCLOSURE_ANIMATION_MS}ms`,
-        } as React.CSSProperties
-      }
       {...props}
     >
       {children}
@@ -166,7 +159,7 @@ function ToolFallbackTrigger({
     <CollapsibleTrigger
       data-slot="tool-fallback-trigger"
       className={cn(
-        "aui-tool-fallback-trigger group/trigger text-muted-foreground hover:text-foreground flex w-fit max-w-full min-w-0 origin-left items-center gap-2 rounded-md py-1.5 text-[13px] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4 transition-colors",
+        "aui-tool-fallback-trigger group/trigger text-muted-foreground hover:text-foreground flex w-fit max-w-full min-w-0 origin-left items-center gap-2 rounded-md py-1.5 text-[13px] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4",
         className,
       )}
       {...props}
@@ -176,7 +169,7 @@ function ToolFallbackTrigger({
         className={cn(
           "aui-tool-fallback-trigger-icon size-3.5 shrink-0",
           isCancelled && "text-muted-foreground",
-          isRunning && "motion-safe:animate-spin [animation-duration:0.6s]",
+          isRunning && "motion-safe:animate-spin",
         )}
       />
       <span
@@ -184,7 +177,7 @@ function ToolFallbackTrigger({
         className={cn(
           "aui-tool-fallback-trigger-label-wrapper min-w-0 truncate text-start leading-normal first-letter:uppercase",
           isCancelled && "text-muted-foreground line-through",
-          isRunning && "shimmer motion-reduce:animate-none",
+          isRunning && "shimmer",
         )}
       >
         {humanizeToolName(toolName)}
@@ -195,7 +188,6 @@ function ToolFallbackTrigger({
         data-slot="tool-fallback-trigger-chevron"
         className={cn(
           "aui-tool-fallback-trigger-chevron size-3 shrink-0 opacity-40 group-hover/trigger:opacity-100",
-          "transition-transform duration-(--animation-duration) ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
           "-rotate-90",
           "group-data-open/trigger:rotate-0",
           "group-data-panel-open/trigger:rotate-0",
@@ -215,22 +207,15 @@ function ToolFallbackContent({
       data-slot="tool-fallback-content"
       className={cn(
         "aui-tool-fallback-content relative overflow-hidden text-sm outline-none",
-        "group/collapsible-content ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
-        "data-closed:animate-collapsible-up",
-        "data-open:animate-collapsible-down",
-        "data-closed:fill-mode-forwards",
+        "group/collapsible-content",
         "data-closed:pointer-events-none",
-        "[--tw-duration:var(--animation-duration)]",
         className,
       )}
       {...props}
     >
       <div
         className={cn(
-          "flex flex-col gap-2 ps-6 pt-1 pb-2 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
-          "group-data-open/collapsible-content:animate-in group-data-open/collapsible-content:fade-in-0 group-data-open/collapsible-content:blur-in-[2px] group-data-open/collapsible-content:slide-in-from-top-1",
-          "group-data-closed/collapsible-content:animate-out group-data-closed/collapsible-content:fade-out-0 group-data-closed/collapsible-content:blur-out-[2px] group-data-closed/collapsible-content:slide-out-to-top-1",
-          "group-data-closed/collapsible-content:animation-duration-(--animation-duration) group-data-open/collapsible-content:animation-duration-(--animation-duration)",
+          "flex flex-col gap-2 ps-6 pt-1 pb-2",
         )}
       >
         {children}
@@ -440,7 +425,6 @@ function ApprovalConfirmation({
       <div className="flex items-center gap-2">
         <Button
           size="sm"
-          className={pressScale}
           onClick={onConfirm}
           disabled={submitted}
         >
@@ -449,7 +433,6 @@ function ApprovalConfirmation({
         <Button
           size="sm"
           variant="outline"
-          className={pressScale}
           onClick={onBack}
           disabled={submitted}
         >
@@ -487,7 +470,6 @@ function ApprovalOptionButtons({
           key={option.id}
           size="sm"
           variant={option === allowOptions[0] ? "default" : "outline"}
-          className={pressScale}
           onClick={() => onOption(option)}
           disabled={submitted}
         >
@@ -498,7 +480,6 @@ function ApprovalOptionButtons({
         <Button
           size="sm"
           variant="outline"
-          className={pressScale}
           onClick={onDeny}
           disabled={submitted}
         >
@@ -520,7 +501,6 @@ function ApprovalDecisionButtons({
     <div className="flex items-center gap-2">
       <Button
         size="sm"
-        className={pressScale}
         onClick={() => onDecide(true)}
         disabled={submitted}
       >
@@ -529,7 +509,6 @@ function ApprovalDecisionButtons({
       <Button
         size="sm"
         variant="outline"
-        className={pressScale}
         onClick={() => onDecide(false)}
         disabled={submitted}
       >
@@ -683,7 +662,6 @@ function ToolFallbackApproval({
       {question && (
         <Button
           size="sm"
-          className={pressScale}
           onClick={submitAnswer}
           disabled={submitted || !answer.trim()}
         >

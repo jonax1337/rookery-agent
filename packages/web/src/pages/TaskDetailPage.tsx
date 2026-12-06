@@ -4,7 +4,6 @@ import { useParams } from 'react-router';
 import { BanIcon } from '@/components/icons';
 import { useConnection, useOrgState, useTasksState } from '@/providers/rookery-provider';
 import { usePageMeta } from '@/components/shell/page-meta';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { useCancelAssignment } from '@/components/common/entity-actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -144,14 +143,14 @@ export function TaskDetailPage() {
       {cancelTaskDialog}
       {cancelRunDialog}
 
-      <Fade>
+      <div>
         <div className="px-4 lg:px-6">
           <TaskFacts task={task} assignee={assignee} project={project} titleOf={titleOf} />
         </div>
-      </Fade>
+      </div>
 
       {failure ? (
-        <Fade delay={50}>
+        <div>
           <div className="px-4 lg:px-6">
             <Alert variant="destructive">
               <BanIcon />
@@ -159,11 +158,11 @@ export function TaskDetailPage() {
               <AlertDescription className="whitespace-pre-wrap">{failure}</AlertDescription>
             </Alert>
           </div>
-        </Fade>
+        </div>
       ) : null}
 
       {question ? (
-        <Fade delay={50}>
+        <div>
           <div className="px-4 lg:px-6">
             <TaskQuestionCard
               taskId={task.id}
@@ -172,10 +171,10 @@ export function TaskDetailPage() {
               onAnswered={() => void reload()}
             />
           </div>
-        </Fade>
+        </div>
       ) : null}
 
-      <Fade delay={100}>
+      <div>
         <TaskStats
           task={task}
           assignee={assignee}
@@ -183,9 +182,9 @@ export function TaskDetailPage() {
           runCount={runs.runIds.length}
           openRunCount={runs.openCount}
         />
-      </Fade>
+      </div>
 
-      <Fade delay={150}>
+      <div>
         <div className="px-4 lg:px-6">
           <Tabs value={tab} onValueChange={(value) => setTab(value as TaskTab)}>
             <TaskTabList
@@ -225,7 +224,7 @@ export function TaskDetailPage() {
             </TabsContent>
           </Tabs>
         </div>
-      </Fade>
+      </div>
     </PageBody>
   );
 }

@@ -1,112 +1,223 @@
-// Barrel für die animierten Icons: kurzer Alias + voller Name je Export.
+// Static icons: lucide-react glyphs under the names the app imports. Short alias + full name per export.
 export type { IconComponent } from "./types";
-export { ActivityIcon as Activity, ActivityIcon as ActivityIcon } from "./activity";
-export { AlarmClockIcon as AlarmClock, AlarmClockIcon as AlarmClockIcon } from "./alarm-clock";
-export { ArchiveIcon as Archive, ArchiveIcon as ArchiveIcon } from "./archive";
-export { ArrowDownIcon as ArrowDown, ArrowDownIcon as ArrowDownIcon } from "./arrow-down";
-export { ArrowLeftIcon as ArrowLeft, ArrowLeftIcon as ArrowLeftIcon } from "./arrow-left";
-export { ArrowRightIcon as ArrowRight, ArrowRightIcon as ArrowRightIcon } from "./arrow-right";
-export { ArrowUpIcon as ArrowUp, ArrowUpIcon as ArrowUpIcon } from "./arrow-up";
-export { AudioLinesIcon as AudioLines, AudioLinesIcon as AudioLinesIcon } from "./audio-lines";
-export { BadgeAlertIcon as BadgeAlert, BadgeAlertIcon as BadgeAlertIcon } from "./badge-alert";
-export { BanIcon as Ban, BanIcon as BanIcon } from "./ban";
-export { BellIcon as Bell, BellIcon as BellIcon } from "./bell";
-export { BinaryIcon as Binary, BinaryIcon as BinaryIcon } from "./binary";
-export { BookTextIcon as BookText, BookTextIcon as BookTextIcon } from "./book-text";
-export { BookmarkIcon as Bookmark, BookmarkIcon as BookmarkIcon } from "./bookmark";
-export { BookmarkXIcon as BookmarkX, BookmarkXIcon as BookmarkXIcon } from "./bookmark-x";
-export { BotIcon as Bot, BotIcon as BotIcon } from "./bot";
-export { BoxIcon as Box, BoxIcon as BoxIcon } from "./box";
-export { BrainIcon as Brain, BrainIcon as BrainIcon } from "./brain";
-export { BriefcaseBusinessIcon as BriefcaseBusiness, BriefcaseBusinessIcon as BriefcaseBusinessIcon } from "./briefcase-business";
-export { CalendarCheckIcon as CalendarCheck, CalendarCheckIcon as CalendarCheckIcon } from "./calendar-check";
-export { ChartBarIncreasingIcon as ChartBarIncreasing, ChartBarIncreasingIcon as ChartBarIncreasingIcon } from "./chart-bar-increasing";
-export { ChartPieIcon as ChartPie, ChartPieIcon as ChartPieIcon } from "./chart-pie";
-export { CheckIcon as Check, CheckIcon as CheckIcon } from "./check";
-export { ChevronDownIcon as ChevronDown, ChevronDownIcon as ChevronDownIcon } from "./chevron-down";
-export { ChevronLeftIcon as ChevronLeft, ChevronLeftIcon as ChevronLeftIcon } from "./chevron-left";
-export { ChevronRightIcon as ChevronRight, ChevronRightIcon as ChevronRightIcon } from "./chevron-right";
-export { ChevronUpIcon as ChevronUp, ChevronUpIcon as ChevronUpIcon } from "./chevron-up";
-export { ChevronsUpDownIcon as ChevronsUpDown, ChevronsUpDownIcon as ChevronsUpDownIcon } from "./chevrons-up-down";
-export { CircleCheckIcon as CircleCheck, CircleCheckIcon as CircleCheckIcon } from "./circle-check";
-export { CircleDashedIcon as CircleDashed, CircleDashedIcon as CircleDashedIcon } from "./circle-dashed";
-export { CircleHelpIcon as CircleHelp, CircleHelpIcon as CircleHelpIcon } from "./circle-help";
-export { ClipboardCheckIcon as ClipboardCheck, ClipboardCheckIcon as ClipboardCheckIcon } from "./clipboard-check";
-export { ClockIcon as Clock, ClockIcon as ClockIcon } from "./clock";
-export { CloudCogIcon as CloudCog, CloudCogIcon as CloudCogIcon } from "./cloud-cog";
-export { CompassIcon as Compass, CompassIcon as CompassIcon } from "./compass";
-export { ConnectIcon as Connect, ConnectIcon as ConnectIcon } from "./connect";
-export { CopyIcon as Copy, CopyIcon as CopyIcon } from "./copy";
-export { CornerUpLeftIcon as CornerUpLeft, CornerUpLeftIcon as CornerUpLeftIcon } from "./corner-up-left";
-export { CornerUpRightIcon as CornerUpRight, CornerUpRightIcon as CornerUpRightIcon } from "./corner-up-right";
-export { CpuIcon as Cpu, CpuIcon as CpuIcon } from "./cpu";
-export { CreditCardIcon as CreditCard, CreditCardIcon as CreditCardIcon } from "./credit-card";
-export { DatabaseBackupIcon as DatabaseBackup, DatabaseBackupIcon as DatabaseBackupIcon } from "./database-backup";
-export { DeleteIcon as Delete, DeleteIcon as DeleteIcon } from "./delete";
-export { Disc3Icon as Disc3, Disc3Icon as Disc3Icon } from "./disc-3";
-export { DownloadIcon as Download, DownloadIcon as DownloadIcon } from "./download";
-export { ExternalLinkIcon as ExternalLink, ExternalLinkIcon as ExternalLinkIcon } from "./external-link";
-export { EyeOffIcon as EyeOff, EyeOffIcon as EyeOffIcon } from "./eye-off";
-export { FeatherIcon as Feather, FeatherIcon as FeatherIcon } from "./feather";
-export { FileChartLineIcon as FileChartLine, FileChartLineIcon as FileChartLineIcon } from "./file-chart-line";
-export { FileStackIcon as FileStack, FileStackIcon as FileStackIcon } from "./file-stack";
-export { FileTextIcon as FileText, FileTextIcon as FileTextIcon } from "./file-text";
-export { FolderCogIcon as FolderCog, FolderCogIcon as FolderCogIcon } from "./folder-cog";
-export { FolderOpenIcon as FolderOpen, FolderOpenIcon as FolderOpenIcon } from "./folder-open";
-export { FrameIcon as Frame, FrameIcon as FrameIcon } from "./frame";
-export { GalleryThumbnailsIcon as GalleryThumbnails, GalleryThumbnailsIcon as GalleryThumbnailsIcon } from "./gallery-thumbnails";
-export { GitBranchIcon as GitBranch, GitBranchIcon as GitBranchIcon } from "./git-branch";
-export { GitGraphIcon as GitGraph, GitGraphIcon as GitGraphIcon } from "./git-graph";
-export { GripHorizontalIcon as GripHorizontal, GripHorizontalIcon as GripHorizontalIcon } from "./grip-horizontal";
-export { GripVerticalIcon as GripVertical, GripVerticalIcon as GripVerticalIcon } from "./grip-vertical";
-export { HistoryIcon as History, HistoryIcon as HistoryIcon } from "./history";
-export { KeyIcon as Key, KeyIcon as KeyIcon } from "./key";
-export { KeyboardIcon as Keyboard, KeyboardIcon as KeyboardIcon } from "./keyboard";
-export { LayoutGridIcon as LayoutGrid, LayoutGridIcon as LayoutGridIcon } from "./layout-grid";
-export { LinkIcon as Link, LinkIcon as LinkIcon } from "./link";
-export { LoaderIcon as Loader, LoaderIcon as LoaderIcon } from "./loader";
-export { LoaderCircleIcon as LoaderCircle, LoaderCircleIcon as LoaderCircleIcon } from "./loader-circle";
-export { LogoutIcon as Logout, LogoutIcon as LogoutIcon } from "./logout";
-export { MailCheckIcon as MailCheck, MailCheckIcon as MailCheckIcon } from "./mail-check";
-export { MailboxIcon as Mailbox, MailboxIcon as MailboxIcon } from "./mailbox";
-export { MapPinIcon as MapPin, MapPinIcon as MapPinIcon } from "./map-pin";
-export { MaximizeIcon as Maximize, MaximizeIcon as MaximizeIcon } from "./maximize";
-export { MenuIcon as Menu, MenuIcon as MenuIcon } from "./menu";
-export { MessageSquareIcon as MessageSquare, MessageSquareIcon as MessageSquareIcon } from "./message-square";
-export { MessageSquarePlusIcon as MessageSquarePlus, MessageSquarePlusIcon as MessageSquarePlusIcon } from "./message-square-plus";
-export { MicIcon as Mic, MicIcon as MicIcon } from "./mic";
-export { MicOffIcon as MicOff, MicOffIcon as MicOffIcon } from "./mic-off";
-export { MonitorCogIcon as MonitorCog, MonitorCogIcon as MonitorCogIcon } from "./monitor-cog";
-export { MoonIcon as Moon, MoonIcon as MoonIcon } from "./moon";
-export { PaletteIcon as Palette, PaletteIcon as PaletteIcon } from "./palette";
-export { PanelLeftCloseIcon as PanelLeftClose, PanelLeftCloseIcon as PanelLeftCloseIcon } from "./panel-left-close";
-export { PanelLeftOpenIcon as PanelLeftOpen, PanelLeftOpenIcon as PanelLeftOpenIcon } from "./panel-left-open";
-export { PenToolIcon as PenTool, PenToolIcon as PenToolIcon } from "./pen-tool";
-export { PlayIcon as Play, PlayIcon as PlayIcon } from "./play";
-export { PlugZapIcon as PlugZap, PlugZapIcon as PlugZapIcon } from "./plug-zap";
-export { PlusIcon as Plus, PlusIcon as PlusIcon } from "./plus";
-export { RadioTowerIcon as RadioTower, RadioTowerIcon as RadioTowerIcon } from "./radio-tower";
-export { RefreshCWIcon as RefreshCw, RefreshCWIcon as RefreshCwIcon } from "./refresh-cw";
-export { RotateCCWIcon as RotateCcw, RotateCCWIcon as RotateCcwIcon } from "./rotate-ccw";
-export { SearchIcon as Search, SearchIcon as SearchIcon } from "./search";
-export { SendIcon as Send, SendIcon as SendIcon } from "./send";
-export { ServerCrashIcon as ServerCrash, ServerCrashIcon as ServerCrashIcon } from "./server-crash";
-export { SettingsIcon as Settings, SettingsIcon as SettingsIcon } from "./settings";
-export { ShieldCheckIcon as ShieldCheck, ShieldCheckIcon as ShieldCheckIcon } from "./shield-check";
-export { SlidersHorizontalIcon as SlidersHorizontal, SlidersHorizontalIcon as SlidersHorizontalIcon } from "./sliders-horizontal";
-export { SparklesIcon as Sparkles, SparklesIcon as SparklesIcon } from "./sparkles";
-export { SquarePenIcon as SquarePen, SquarePenIcon as SquarePenIcon } from "./square-pen";
-export { SunIcon as Sun, SunIcon as SunIcon } from "./sun";
-export { SwitchCameraIcon as SwitchCamera, SwitchCameraIcon as SwitchCameraIcon } from "./switch-camera";
-export { TerminalIcon as Terminal, TerminalIcon as TerminalIcon } from "./terminal";
-export { TrendingDownIcon as TrendingDown, TrendingDownIcon as TrendingDownIcon } from "./trending-down";
-export { TrendingUpIcon as TrendingUp, TrendingUpIcon as TrendingUpIcon } from "./trending-up";
-export { UndoIcon as Undo, UndoIcon as UndoIcon } from "./undo";
-export { UserIcon as User, UserIcon as UserIcon } from "./user";
-export { UserRoundCogIcon as UserRoundCog, UserRoundCogIcon as UserRoundCogIcon } from "./user-round-cog";
-export { UsersIcon as Users, UsersIcon as UsersIcon } from "./users";
-export { UsersRoundIcon as UsersRound, UsersRoundIcon as UsersRoundIcon } from "./users-round";
-export { VolumeIcon as Volume, VolumeIcon as VolumeIcon } from "./volume";
-export { WaypointsIcon as Waypoints, WaypointsIcon as WaypointsIcon } from "./waypoints";
-export { WrenchIcon as Wrench, WrenchIcon as WrenchIcon } from "./wrench";
-export { XIcon as X, XIcon as XIcon } from "./x";
+export { ConnectIcon as Connect, ConnectIcon } from "./connect";
+export {
+  ActivityIcon as Activity,
+  ActivityIcon,
+  AlarmClockIcon as AlarmClock,
+  AlarmClockIcon,
+  ArchiveIcon as Archive,
+  ArchiveIcon,
+  ArrowDownIcon as ArrowDown,
+  ArrowDownIcon,
+  ArrowLeftIcon as ArrowLeft,
+  ArrowLeftIcon,
+  ArrowRightIcon as ArrowRight,
+  ArrowRightIcon,
+  ArrowUpIcon as ArrowUp,
+  ArrowUpIcon,
+  AudioLinesIcon as AudioLines,
+  AudioLinesIcon,
+  BadgeAlertIcon as BadgeAlert,
+  BadgeAlertIcon,
+  BanIcon as Ban,
+  BanIcon,
+  BellIcon as Bell,
+  BellIcon,
+  BinaryIcon as Binary,
+  BinaryIcon,
+  BookTextIcon as BookText,
+  BookTextIcon,
+  BookmarkIcon as Bookmark,
+  BookmarkIcon,
+  BookmarkXIcon as BookmarkX,
+  BookmarkXIcon,
+  BotIcon as Bot,
+  BotIcon,
+  BoxIcon as Box,
+  BoxIcon,
+  BrainIcon as Brain,
+  BrainIcon,
+  BriefcaseBusinessIcon as BriefcaseBusiness,
+  BriefcaseBusinessIcon,
+  CalendarCheckIcon as CalendarCheck,
+  CalendarCheckIcon,
+  ChartBarIncreasingIcon as ChartBarIncreasing,
+  ChartBarIncreasingIcon,
+  ChartPieIcon as ChartPie,
+  ChartPieIcon,
+  CheckIcon as Check,
+  CheckIcon,
+  ChevronDownIcon as ChevronDown,
+  ChevronDownIcon,
+  ChevronLeftIcon as ChevronLeft,
+  ChevronLeftIcon,
+  ChevronRightIcon as ChevronRight,
+  ChevronRightIcon,
+  ChevronUpIcon as ChevronUp,
+  ChevronUpIcon,
+  ChevronsUpDownIcon as ChevronsUpDown,
+  ChevronsUpDownIcon,
+  CircleCheckIcon as CircleCheck,
+  CircleCheckIcon,
+  CircleDashedIcon as CircleDashed,
+  CircleDashedIcon,
+  CircleHelpIcon as CircleHelp,
+  CircleHelpIcon,
+  ClipboardCheckIcon as ClipboardCheck,
+  ClipboardCheckIcon,
+  ClockIcon as Clock,
+  ClockIcon,
+  CloudCogIcon as CloudCog,
+  CloudCogIcon,
+  CompassIcon as Compass,
+  CompassIcon,
+  CopyIcon as Copy,
+  CopyIcon,
+  CornerUpLeftIcon as CornerUpLeft,
+  CornerUpLeftIcon,
+  CornerUpRightIcon as CornerUpRight,
+  CornerUpRightIcon,
+  CpuIcon as Cpu,
+  CpuIcon,
+  CreditCardIcon as CreditCard,
+  CreditCardIcon,
+  DatabaseBackupIcon as DatabaseBackup,
+  DatabaseBackupIcon,
+  Trash2Icon as Delete,
+  Trash2Icon as DeleteIcon,
+  Disc3Icon as Disc3,
+  Disc3Icon,
+  DownloadIcon as Download,
+  DownloadIcon,
+  ExternalLinkIcon as ExternalLink,
+  ExternalLinkIcon,
+  EyeOffIcon as EyeOff,
+  EyeOffIcon,
+  FeatherIcon as Feather,
+  FeatherIcon,
+  FileChartLineIcon as FileChartLine,
+  FileChartLineIcon,
+  FileStackIcon as FileStack,
+  FileStackIcon,
+  FileTextIcon as FileText,
+  FileTextIcon,
+  FolderCogIcon as FolderCog,
+  FolderCogIcon,
+  FolderOpenIcon as FolderOpen,
+  FolderOpenIcon,
+  FrameIcon as Frame,
+  FrameIcon,
+  GalleryThumbnailsIcon as GalleryThumbnails,
+  GalleryThumbnailsIcon,
+  GitBranchIcon as GitBranch,
+  GitBranchIcon,
+  GitGraphIcon as GitGraph,
+  GitGraphIcon,
+  GripHorizontalIcon as GripHorizontal,
+  GripHorizontalIcon,
+  GripVerticalIcon as GripVertical,
+  GripVerticalIcon,
+  HistoryIcon as History,
+  HistoryIcon,
+  KeyIcon as Key,
+  KeyIcon,
+  KeyboardIcon as Keyboard,
+  KeyboardIcon,
+  LayoutGridIcon as LayoutGrid,
+  LayoutGridIcon,
+  LinkIcon as Link,
+  LinkIcon,
+  LoaderIcon as Loader,
+  LoaderIcon,
+  LoaderCircleIcon as LoaderCircle,
+  LoaderCircleIcon,
+  LogOutIcon as Logout,
+  LogOutIcon as LogoutIcon,
+  MailCheckIcon as MailCheck,
+  MailCheckIcon,
+  MailboxIcon as Mailbox,
+  MailboxIcon,
+  MapPinIcon as MapPin,
+  MapPinIcon,
+  MaximizeIcon as Maximize,
+  MaximizeIcon,
+  MenuIcon as Menu,
+  MenuIcon,
+  MessageSquareIcon as MessageSquare,
+  MessageSquareIcon,
+  MessageSquarePlusIcon as MessageSquarePlus,
+  MessageSquarePlusIcon,
+  MicIcon as Mic,
+  MicIcon,
+  MicOffIcon as MicOff,
+  MicOffIcon,
+  MonitorCogIcon as MonitorCog,
+  MonitorCogIcon,
+  MoonIcon as Moon,
+  MoonIcon,
+  PaletteIcon as Palette,
+  PaletteIcon,
+  PanelLeftCloseIcon as PanelLeftClose,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon as PanelLeftOpen,
+  PanelLeftOpenIcon,
+  PenToolIcon as PenTool,
+  PenToolIcon,
+  PlayIcon as Play,
+  PlayIcon,
+  PlugZapIcon as PlugZap,
+  PlugZapIcon,
+  PlusIcon as Plus,
+  PlusIcon,
+  RadioTowerIcon as RadioTower,
+  RadioTowerIcon,
+  RefreshCwIcon as RefreshCw,
+  RefreshCwIcon,
+  RotateCcwIcon as RotateCcw,
+  RotateCcwIcon,
+  SearchIcon as Search,
+  SearchIcon,
+  SendIcon as Send,
+  SendIcon,
+  ServerCrashIcon as ServerCrash,
+  ServerCrashIcon,
+  SettingsIcon as Settings,
+  SettingsIcon,
+  ShieldCheckIcon as ShieldCheck,
+  ShieldCheckIcon,
+  SlidersHorizontalIcon as SlidersHorizontal,
+  SlidersHorizontalIcon,
+  SparklesIcon as Sparkles,
+  SparklesIcon,
+  SquarePenIcon as SquarePen,
+  SquarePenIcon,
+  SunIcon as Sun,
+  SunIcon,
+  SwitchCameraIcon as SwitchCamera,
+  SwitchCameraIcon,
+  TerminalIcon as Terminal,
+  TerminalIcon,
+  TrendingDownIcon as TrendingDown,
+  TrendingDownIcon,
+  TrendingUpIcon as TrendingUp,
+  TrendingUpIcon,
+  UndoIcon as Undo,
+  UndoIcon,
+  UserRoundIcon as User,
+  UserRoundIcon as UserIcon,
+  UserRoundCogIcon as UserRoundCog,
+  UserRoundCogIcon,
+  UsersIcon as Users,
+  UsersIcon,
+  UsersRoundIcon as UsersRound,
+  UsersRoundIcon,
+  Volume2Icon as Volume,
+  Volume2Icon as VolumeIcon,
+  WaypointsIcon as Waypoints,
+  WaypointsIcon,
+  WrenchIcon as Wrench,
+  WrenchIcon,
+  XIcon as X,
+  XIcon,
+} from "lucide-react";

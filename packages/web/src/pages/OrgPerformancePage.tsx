@@ -1,3 +1,4 @@
+import { formatNumber } from '@/lib/stats';
 import { useMemo, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 
@@ -11,8 +12,6 @@ import {
 import type { OrgPerformanceEntry } from '@/lib/types';
 import { useOrgPerformance } from '@/hooks/useOrgPerformance';
 import { usePageMeta } from '@/components/shell/page-meta';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { DataTableColumnHeader } from '@/components/blocks/data-table/column-header';
 import { actionsColumn, emptyCell } from '@/components/blocks/data-table/table-columns';
@@ -70,14 +69,14 @@ export function OrgPerformancePage() {
   return (
     <div className="flex flex-col gap-4">
       {proposals.length > 0 ? (
-        <Fade>
+        <div>
           <div className="px-4 lg:px-6">
             <ProposalsAlert proposals={proposals} />
           </div>
-        </Fade>
+        </div>
       ) : null}
 
-      <Fade delay={50}>
+      <div>
         <DataTable
           data={rows}
           columns={columns}
@@ -112,7 +111,7 @@ export function OrgPerformancePage() {
             <NoResults query={search.trim() || undefined} onReset={() => setSearch('')} />
           }
         />
-      </Fade>
+      </div>
     </div>
   );
 }
@@ -210,7 +209,7 @@ function ProposalsAlert({ proposals }: { proposals: OrgPerformanceEntry[] }) {
           'One replacement proposed'
         ) : (
           <span>
-            <CountingNumber number={proposals.length} /> replacements proposed
+            {formatNumber(proposals.length)} replacements proposed
           </span>
         )}
       </AlertTitle>

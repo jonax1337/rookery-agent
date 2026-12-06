@@ -13,12 +13,6 @@ import {
 import { useNavigate, useSearchParams } from 'react-router';
 
 import { VoiceOrb, type OrbState } from '@/components/VoiceOrb';
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import {
-  RotatingText,
-  RotatingTextContainer,
-} from '@/components/animate-ui/primitives/texts/rotating';
 import { DetailDrawer } from '@/components/blocks/detail-drawer';
 import { EntityCombobox, type EntityOption } from '@/components/forms/entity-combobox';
 import { SliderField } from '@/components/forms/form-kit';
@@ -110,14 +104,14 @@ export function VoicePage() {
   const [bargeIn, setBargeIn] = useStoredToggle(BARGE_IN_PREFERENCE);
   const [heard, setHeard] = useState('');
   const [micDenied, setMicDenied] = useState(false);
-  // The control bar fades out after a few seconds without activity and comes
-  // back on any. Whether the fade happens at all is decided in CSS by
+  // The control bar hides after a few seconds without activity and comes
+  // back on any. Whether it hides at all is decided in CSS by
   // `@media (hover: hover)`: on a touch screen nothing moves a pointer, so a
-  // faded bar would be unrecoverable.
+  // hidden bar would be unrecoverable.
   const pointerActive = useRecentActivity(phase === 'live');
   // The keyboard's own reason to keep the bar: as long as the focus sits in
-  // it, it must not fade. A faded bar is `opacity: 0`, not `display: none` -
-  // its six buttons stay in the tab order, so fading one out from under a
+  // it, it must not hide. A hidden bar is `opacity: 0`, not `display: none` -
+  // its six buttons stay in the tab order, so hiding one from under a
   // keyboard is a focus ring nobody can see.
   const [barFocus, setBarFocus] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -252,7 +246,7 @@ export function VoicePage() {
         {/* Every white on `--voice-ground` here is held at /55 or above: below
             that the 4,5:1 minimum breaks, and the orb behind the text is not a
             constant ground to borrow contrast from. */}
-        <Blur>
+        <div>
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-white/55">
             {/* The equaliser dances only under the pointer, not forever: the
                 orb is this screen's one steady motion. */}
@@ -263,8 +257,8 @@ export function VoicePage() {
             </span>
             <span>Voice</span>
           </div>
-        </Blur>
-        <Fade delay={50}>
+        </div>
+        <div>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -282,7 +276,7 @@ export function VoicePage() {
               Exit <Kbd>Esc</Kbd>
             </TooltipContent>
           </Tooltip>
-        </Fade>
+        </div>
       </div>
 
       {/* The gate: one sentence and one button, on the dimmed orb. */}
@@ -290,14 +284,13 @@ export function VoicePage() {
         <Empty className="absolute inset-0 justify-center border-0 bg-transparent">
           <EmptyHeader>
             {/* No EmptyMedia: the orb behind this block *is* the medium, and a
-                24-pixel icon in front of it would only compete with it. The
-                entrance therefore staggers text and button, not an icon. */}
-            <Blur delay={100}>
+                24-pixel icon in front of it would only compete with it. */}
+            <div>
               <EmptyTitle className="text-2xl font-light tracking-tight text-white sm:text-3xl">
                 {status}
               </EmptyTitle>
-            </Blur>
-            <Fade delay={150}>
+            </div>
+            <div>
               <EmptyDescription className="max-w-md text-white/50">
                 {stt.supported
                   ? 'Click to enable full screen, the microphone and speech. Voice: ' +
@@ -305,16 +298,16 @@ export function VoicePage() {
                     '.'
                   : 'Speech recognition is unavailable in this browser. Try Chrome or Edge.'}
               </EmptyDescription>
-            </Fade>
+            </div>
           </EmptyHeader>
-          <Fade delay={200}>
+          <div>
             <EmptyContent>
               <Button type="button" size="lg" disabled={!stt.supported} onClick={() => void start()}>
                 <MicIcon />
                 Start listening
               </Button>
             </EmptyContent>
-          </Fade>
+          </div>
         </Empty>
       ) : null}
 
@@ -340,13 +333,10 @@ export function VoicePage() {
         // line: when the voice stays silent (no microphone, server voice
         // unreachable), the answer below is the only place the reply appears,
         // and a screen reader has to hear it change.
-        <Fade
-          className="pointer-events-none absolute inset-x-0 top-[calc(50%+21vmin)] bottom-28 flex flex-col items-center gap-3 overflow-hidden px-6 text-center"
-          aria-live="polite"
-        >
+        <div className="pointer-events-none absolute inset-x-0 top-[calc(50%+21vmin)] bottom-28 flex flex-col items-center gap-3 overflow-hidden px-6 text-center" aria-live="polite">
           <p
             className={cn(
-              'max-w-3xl text-balance text-lg font-light tracking-tight text-white/70 transition-all duration-300 sm:text-xl',
+              'max-w-3xl text-balance text-lg font-light tracking-tight text-white/70 sm:text-xl',
               stt.interim && !voice.speaking && !chat.busy && 'italic text-white/60',
             )}
           >
@@ -362,14 +352,11 @@ export function VoicePage() {
               ) : null}
             </div>
           ) : null}
-        </Fade>
+        </div>
       ) : null}
 
       {phase === 'live' ? (
-        <Fade
-          delay={50}
-          className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-5 pt-16 sm:p-7 sm:pt-16"
-        >
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-5 pt-16 sm:p-7 sm:pt-16">
           {warning ? (
             // Amber by hand: the stage is a deliberate dark surface outside the theme tokens.
             <Badge variant="outline" className="gap-1.5 border-amber-400/40 bg-amber-500/15 text-amber-200">
@@ -456,7 +443,7 @@ export function VoicePage() {
             <span>exits</span>
             <span className="text-white/55">· Voice: {voiceLabel}</span>
           </KbdGroup>
-        </Fade>
+        </div>
       ) : null}
 
       <VoiceSettingsDrawer
@@ -607,11 +594,7 @@ function VoiceToggle({
               on && 'border-transparent bg-white/20 text-white',
             )}
           >
-            {/* The label flips between on and off; let it roll instead of
-                snapping. */}
-            <RotatingTextContainer text={on ? 'on' : 'off'}>
-              <RotatingText />
-            </RotatingTextContainer>
+            {on ? 'on' : 'off'}
           </Badge>
         </Button>
       </TooltipTrigger>

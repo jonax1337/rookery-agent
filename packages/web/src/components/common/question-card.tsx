@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import { CircleHelpIcon, SendIcon } from '@/components/icons';
-import { inkButton, paper, pressable } from '@/components/assistant-ui/elements/surfaces';
+import { inkButton, paper } from '@/components/assistant-ui/elements/surfaces';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -154,7 +154,7 @@ export function QuestionCard({ question, onAnswer, onExpire, className }: Questi
       aria-busy={sending}
       className={cn(
         paper,
-        'fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex w-full flex-col gap-4 rounded-xl p-4 duration-300 motion-reduce:animate-none',
+        'flex w-full flex-col gap-4 rounded-xl p-4',
         className,
       )}
     >
@@ -235,7 +235,7 @@ export function QuestionCard({ question, onAnswer, onExpire, className }: Questi
         <Button
           type="submit"
           disabled={!canSend || sending}
-          className={cn(inkButton, pressable, 'ms-auto rounded-md px-4')}
+          className={cn(inkButton, 'ms-auto rounded-md px-4')}
         >
           {sending ? <Spinner /> : <SendIcon className="size-4" />}
           Send answer

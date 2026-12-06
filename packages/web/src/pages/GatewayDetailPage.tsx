@@ -1,7 +1,5 @@
-import { forwardRef } from 'react';
 import { NavLink, useParams } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { EmptyState, ServerOffline } from '@/components/common/empty-state';
 import { FormFieldsSkeleton } from '@/components/forms/form-kit';
@@ -19,7 +17,6 @@ import { useConfig } from '@/providers/rookery-provider';
 import { GatewayHeaderActions } from './gateway/GatewayHeaderActions';
 import { GatewaySettingsForm } from './gateway/GatewaySettingsForm';
 import { GatewayStatusCard } from './gateway/GatewayStatusCard';
-import { FADE_STEP_MS } from './settings/fields';
 
 /**
  * The Telegram gateway's own settings.
@@ -35,15 +32,6 @@ import { FADE_STEP_MS } from './settings/fields';
  */
 
 const TELEGRAM_ID = 'telegram';
-
-/**
- * The empty-state icon as an animate-ui version. `EmptyState` takes a
- * `IconComponent` and renders it without props, so the animated icon sits in a
- * forwardRef shell that carries its `animateOnView` trigger along.
- */
-const EmptyRadioTowerIcon = forwardRef<SVGSVGElement>(function EmptyRadioTowerIcon() {
-  return <RadioTowerIcon />;
-});
 
 export function GatewayDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -78,22 +66,22 @@ function GatewayDetail({ gateway, form }: { gateway: GatewayStatus; form: Gatewa
   return (
     <PageBody width="3xl">
       <div className="flex flex-col gap-3">
-        <Fade>
+        <div>
           <div className="flex flex-wrap items-center gap-2">
             <GatewayStateBadge gateway={gateway} />
           </div>
-        </Fade>
+        </div>
       </div>
 
-      <Fade delay={FADE_STEP_MS}>
+      <div>
         <GatewayStatusCard gateway={gateway} />
-      </Fade>
+      </div>
 
-      <Fade delay={FADE_STEP_MS * 2}>
+      <div>
         <GatewaySettingsForm gateway={gateway} form={form} />
-      </Fade>
+      </div>
 
-      <Fade delay={FADE_STEP_MS * 3}>
+      <div>
         <p className="text-xs text-muted-foreground">
           View all gateways under{' '}
           <Button
@@ -105,7 +93,7 @@ function GatewayDetail({ gateway, form }: { gateway: GatewayStatus; form: Gatewa
           </Button>
           .
         </p>
-      </Fade>
+      </div>
     </PageBody>
   );
 }
@@ -123,7 +111,7 @@ function GatewayStateBadge({ gateway }: { gateway: GatewayStatus }) {
 function GatewayLoading() {
   return (
     <PageBody width="3xl">
-      <Fade>
+      <div>
         <Card>
           <CardHeader>
             <CardTitle>Status</CardTitle>
@@ -132,7 +120,7 @@ function GatewayLoading() {
             <FormFieldsSkeleton fields={4} />
           </CardContent>
         </Card>
-      </Fade>
+      </div>
     </PageBody>
   );
 }
@@ -141,19 +129,19 @@ function GatewayLoading() {
 function GatewayUnavailable({ onRetry }: { onRetry?: () => void }) {
   return (
     <PageBody width="3xl">
-      <Fade>
+      <div>
         {onRetry ? (
           <ServerOffline onRetry={onRetry} />
         ) : (
           <EmptyState
-            icon={EmptyRadioTowerIcon}
+            icon={RadioTowerIcon}
             title="Gateway not found"
             description="The entry was removed or the address is incorrect."
             actionLabel="Back to gateways"
             actionTo="/gateways"
           />
         )}
-      </Fade>
+      </div>
     </PageBody>
   );
 }

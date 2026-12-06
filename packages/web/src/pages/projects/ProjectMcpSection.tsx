@@ -1,5 +1,5 @@
+import { formatNumber } from '@/lib/stats';
 import { PlugZapIcon as PlugZap } from '@/components/icons';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -73,7 +73,7 @@ function McpServersCard({ info, busy, onTrust, onRevoke }: McpServersCardProps) 
             <Badge variant={MCP_STATUS_VARIANT[info.status]}>{MCP_STATUS_LABEL[info.status]}</Badge>
           </CardTitle>
           <CardDescription>
-            <CountingNumber number={info.servers.length} /> server
+            {formatNumber(info.servers.length)} server
             {info.servers.length === 1 ? '' : 's'} declared.
           </CardDescription>
         </div>

@@ -2,18 +2,16 @@ import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
 import {
+  ActivityIcon,
+  BotIcon,
   BriefcaseBusinessIcon as Building2Icon,
+  FolderOpenIcon,
   PenToolIcon as PencilIcon,
   PlusIcon,
+  UsersRoundIcon,
 } from '@/components/icons';
 import { toast } from 'sonner';
 import { z } from 'zod';
-
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
-import { RotatingText, RotatingTextContainer } from '@/components/animate-ui/primitives/texts/rotating';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 
 import { api } from '@/lib/api';
 import { reportFailure } from '@/lib/errors';
@@ -132,7 +130,7 @@ export function OrgLayout() {
   if (!organization) {
     return (
       <PageBody width="3xl">
-        <Fade>
+        <div>
           {org.error ? (
             <ServerOffline onRetry={() => void org.refresh()} />
           ) : (
@@ -144,7 +142,7 @@ export function OrgLayout() {
               onAction={() => void org.refresh()}
             />
           )}
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -152,11 +150,11 @@ export function OrgLayout() {
   return (
     <PageBody>
       <div className="px-4 lg:px-6">
-        <Blur>
+        <div>
           <p className="text-sm text-muted-foreground">
             {organization.mission || 'No mission provided yet.'}
           </p>
-        </Blur>
+        </div>
       </div>
 
       {/*
@@ -165,17 +163,17 @@ export function OrgLayout() {
         announce - a bare row of links would drop it.
       */}
       <Tabs value={active} className="gap-4">
-        <Fade delay={50}>
+        <div>
           <div className="overflow-x-auto px-4 lg:px-6">
             <OrgTabList org={org} />
           </div>
-        </Fade>
+        </div>
 
         <TabsContent value={active} forceMount className="flex flex-col gap-4">
           {active === OVERVIEW_VALUE ? (
-            <Fade delay={100}>
+            <div>
               <StatCards items={buildOverviewCards(org)} />
-            </Fade>
+            </div>
           ) : (
             <Outlet />
           )}
@@ -213,9 +211,7 @@ function HeaderActions({
       <Button size="sm" asChild>
         <NavLink to={create.to}>
           <PlusIcon data-icon="inline-start" />
-          <RotatingTextContainer text={create.label} className="py-1">
-            <RotatingText />
-          </RotatingTextContainer>
+          {create.label}
         </NavLink>
       </Button>
       <DropdownMenu>
@@ -264,7 +260,7 @@ function OrgTabList({ org }: { org: OrgState }) {
               {tab.label}
               {count !== undefined ? (
                 <Badge variant="secondary">
-                  <SlidingNumber number={count} thousandSeparator="," />
+                  {formatNumber(count)}
                 </Badge>
               ) : null}
             </NavLink>
@@ -291,7 +287,8 @@ function buildOverviewCards(org: OrgState): StatCardProps[] {
   return [
     {
       label: 'Agents',
-      value: <CountingNumber number={org.agents.length} />,
+      icon: BotIcon,
+      value: formatNumber(org.agents.length),
       headline:
         withoutTeam === 0 ? 'All assigned to a team' : formatNumber(withoutTeam) + ' without a team',
       footnote: 'Active agents, excluding archive',
@@ -299,7 +296,8 @@ function buildOverviewCards(org: OrgState): StatCardProps[] {
     },
     {
       label: 'Teams',
-      value: <CountingNumber number={org.teams.length} />,
+      icon: UsersRoundIcon,
+      value: formatNumber(org.teams.length),
       headline:
         withoutLead === 0 ? 'Every team has a lead' : formatNumber(withoutLead) + ' without a lead',
       footnote: 'Teams in the active organization',
@@ -307,7 +305,8 @@ function buildOverviewCards(org: OrgState): StatCardProps[] {
     },
     {
       label: 'Projects',
-      value: <CountingNumber number={org.projects.length} />,
+      icon: FolderOpenIcon,
+      value: formatNumber(org.projects.length),
       headline:
         withPath === 0
           ? 'All use the shared workspace'
@@ -317,7 +316,8 @@ function buildOverviewCards(org: OrgState): StatCardProps[] {
     },
     {
       label: 'Running now',
-      value: <CountingNumber number={running} />,
+      icon: ActivityIcon,
+      value: formatNumber(running),
       ...(running > 0 ? { badge: <RunningBadge count={running} /> } : {}),
       headline: running === 0 ? 'No one is working right now' : shorten(busy.join(', '), 40),
       footnote: 'Updated live',

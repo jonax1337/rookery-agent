@@ -144,7 +144,7 @@ Without `--apply`, no source files are imported. From a built checkout use `node
 | Tools and Skills | Configure MCP servers and create, edit, or import instructions |
 | Settings | Import a Hermes/OpenClaw profile, edit identity Markdown, and configure providers, memory, voice, and runtime options |
 
-The sidebar provides navigation, new conversation and voice actions, connection status, and search (`Ctrl+K`). Summary totals come from database counts, not capped list responses. Cards based on a limited list describe that basis.
+The icon rail on the left provides navigation, new conversation and voice actions, and connection status; the header holds search (`Ctrl+K`) and notifications. Summary totals come from database counts, not capped list responses. Cards based on a limited list describe that basis.
 
 ## Telegram gateway
 
@@ -206,7 +206,7 @@ What changes per provider is only where that process is pointed, through `ANTHRO
 
 Adding a provider is configuration rather than code: a catalogue entry carries the endpoint and the model list, and the only thing stored per provider is the key. Session continuity uses Claude Code's native `--resume`.
 
-Each provider also reports what is left of its plan - in the sidebar, on the overview page, and behind `/usage` in the terminal. Claude's and ChatGPT's rolling windows are read with the login the CLI keeps on disk; a GLM Coding Plan's five-hour and weekly windows are read from z.ai with the same key the profile runs its turns with. None of these endpoints is a documented interface, so a window Rookery cannot read is left out rather than guessed at.
+Each provider also reports what is left of its plan - in the assistant menu at the foot of the navigation rail, on the overview page, and behind `/usage` in the terminal. Claude's and ChatGPT's rolling windows are read with the login the CLI keeps on disk; a GLM Coding Plan's five-hour and weekly windows are read from z.ai with the same key the profile runs its turns with. None of these endpoints is a documented interface, so a window Rookery cannot read is left out rather than guessed at.
 
 **The `codex` bridge.** ChatGPT-plan logins issue no portable API key — `~/.codex/auth.json` holds OAuth tokens instead. Rookery runs a loopback HTTP server that speaks Anthropic's Messages API on the front and `chatgpt.com/backend-api/codex/responses` on the back, translating both directions including tool calls, and refreshes those tokens itself. The Codex CLI is therefore only needed for the initial `codex login`. This talks to a backend intended for OpenAI's own client: it works today, it is not a supported interface, and it can stop working without warning.
 

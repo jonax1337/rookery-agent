@@ -1,4 +1,4 @@
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
+import { formatNumber } from '@/lib/stats';
 import { Field, FieldDescription, FieldError, FieldLabel, FieldSet } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -19,7 +19,7 @@ export function AgentBriefFields({ draft, set, errors }: ValidatedAgentFieldsPro
           onChange={(event) => set({ instructions: event.target.value })}
         />
         <FieldDescription>
-          <SlidingNumber number={draft.instructions.length} thousandSeparator="," />{' '}
+          {formatNumber(draft.instructions.length)}{' '}
           characters. Included verbatim in every assignment system prompt.
         </FieldDescription>
         <FieldError>{errors.instructions}</FieldError>

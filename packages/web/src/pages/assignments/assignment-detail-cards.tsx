@@ -1,10 +1,8 @@
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
-import { RotatingText, RotatingTextContainer } from '@/components/animate-ui/primitives/texts/rotating';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
+import { ActivityIcon, ClockIcon, FileTextIcon, GitBranchIcon } from '@/components/icons';
 import type { StatCardProps } from '@/components/blocks/stat-cards';
 import { RunningBadge } from '@/components/common/status-badge';
 import { ASSIGNMENT_STATUS_LABEL, formatDuration, relativeTime, timeAgo } from '@/lib/format';
-import { formatDateTime } from '@/lib/stats';
+import { formatDateTime, formatNumber } from '@/lib/stats';
 import type { Agent, Assignment, AssignmentStatus } from '@/lib/types';
 
 import { isOpenStatus } from './assignment-row';
@@ -33,13 +31,8 @@ export function buildDetailCards(input: DetailCardsInput): StatCardProps[] {
 function statusCard({ assignment, status, agent }: DetailCardsInput): StatCardProps {
   return {
     label: 'Status',
-    // The one label on the page that changes on its own (pending → running →
-    // done), so it gets the rotating treatment.
-    value: (
-      <RotatingTextContainer text={ASSIGNMENT_STATUS_LABEL[status]}>
-        <RotatingText />
-      </RotatingTextContainer>
-    ),
+    icon: ActivityIcon,
+    value: ASSIGNMENT_STATUS_LABEL[status],
     ...(isOpenStatus(status) ? { badge: <RunningBadge count={1} /> } : {}),
     headline: agent ? agent.name + ' is handling it' : 'Agent unknown',
     footnote: 'Created ' + timeAgo(assignment.createdAt),
@@ -49,6 +42,7 @@ function statusCard({ assignment, status, agent }: DetailCardsInput): StatCardPr
 function durationCard({ assignment, status, durationMs }: DetailCardsInput): StatCardProps {
   return {
     label: 'Duration',
+    icon: ClockIcon,
     value: formatDuration(durationMs) || '–',
     headline:
       isOpenStatus(status) && assignment.startedAt
@@ -65,10 +59,11 @@ function durationCard({ assignment, status, durationMs }: DetailCardsInput): Sta
 function charactersCard(chars: number): StatCardProps {
   return {
     label: 'Characters',
+    icon: FileTextIcon,
     // Sliding, not counting: `live.chars` keeps moving while the run streams,
     // and the rollers follow. `formatNumber` groups with commas (en-GB), so
     // the separator is passed through to keep the resting digits identical.
-    value: chars > 0 ? <SlidingNumber number={chars} thousandSeparator="," /> : '–',
+    value: chars > 0 ? formatNumber(chars) : '–',
     headline: chars > 0 ? 'Response length' : 'Nothing written yet',
     // Not a hedge but the plain truth: the run's row carries `chars`
     // and nothing else - no tokens, no cost (see serverGaps).
@@ -79,7 +74,8 @@ function charactersCard(chars: number): StatCardProps {
 function delegatedCard(delegatedCount: number): StatCardProps {
   return {
     label: 'Delegated',
-    value: <CountingNumber number={delegatedCount} />,
+    icon: GitBranchIcon,
+    value: formatNumber(delegatedCount),
     headline: delegatedCount === 0 ? 'Completed without delegation' : 'Handed on to other agents',
     footnote: 'Directly from this run',
   };

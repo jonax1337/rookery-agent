@@ -3,15 +3,10 @@ import { NavLink } from 'react-router';
 import { useTheme } from 'next-themes';
 import { api } from '@/lib/api';
 import { PROVIDER_LABEL } from '@/lib/format';
-import { formatDateTime } from '@/lib/stats';
+import { formatDateTime, formatNumber } from '@/lib/stats';
 import type { ProviderQuota, ProviderStatus } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useChatSession, useConfig, useConnection } from '@/providers/rookery-provider';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
-import {
-  RotatingText,
-  RotatingTextContainer,
-} from '@/components/animate-ui/primitives/texts/rotating';
 import { ProviderIcon } from '@/components/provider-icon';
 import { AssistantAvatar } from '@/components/shell/assistant-avatar';
 import { CONNECTION_LABEL, connectionStatus, type ConnectionStatus } from '@/components/shell/connection-status';
@@ -31,16 +26,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Progress } from '@/components/ui/progress';
 import {
-  GripVerticalIcon as EllipsisVerticalIcon,
   RefreshCwIcon,
   SlidersHorizontalIcon,
 } from "@/components/icons";
-import {
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from '@/components/ui/sidebar';
 
 const STATUS_DETAIL: Record<ConnectionStatus, string> = {
   online: 'Connected to the Rookery server',
@@ -49,19 +37,17 @@ const STATUS_DETAIL: Record<ConnectionStatus, string> = {
 };
 
 /**
- * The sidebar's footer: who the app is and whether it is reachable.
+ * The rail's foot: who the app is and whether it is reachable.
  *
- * The markup is dashboard-01's `nav-user` - the same `size="lg"` trigger with
- * an avatar, two lines and an ellipsis - but the content is the only account
- * Rookery has: itself. The assistant wears the rook app icon, which pulses while
- * a turn is running.
+ * A round avatar - the rook app icon, the only account Rookery has - with a dot
+ * for the connection: green online, amber connecting, red offline. The
+ * assistant's icon pulses while a turn is running.
  *
  * The old sidebar showed a green dot and one sentence and nothing else; the
  * menu behind it now holds what used to be scattered - provider quotas, the
  * appearance switch that sat in the header, and the way back online.
  */
-export function NavStatus() {
-  const { isMobile } = useSidebar();
+export function NavStatus({ side = 'right' }: { side?: 'right' | 'top' }) {
   const { assistantName, config, providers } = useConfig();
   const { connected, offline, socket, reload } = useConnection();
   const { chat } = useChatSession();
@@ -83,101 +69,79 @@ export function NavStatus() {
   }, [reload, socket]);
 
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <SidebarMenuButton
-              size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-            >
-              <AssistantAvatar busy={chat.busy} label={assistantName} />
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{assistantName}</span>
-                <span className="mt-1 flex items-center gap-1.5 text-xs text-sidebar-foreground">
-                  <StatusDot status={status} />
-                  {/* The one label here that changes on its own; RotatingText
-                      slides it over whenever the connection state flips. */}
-                  <RotatingTextContainer text={CONNECTION_LABEL[status]}>
-                    <RotatingText />
-                  </RotatingTextContainer>
-                </span>
-              </div>
-              <EllipsisVerticalIcon className="ml-auto size-4" />
-            </SidebarMenuButton>
-          </DropdownMenuTrigger>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={assistantName + ', ' + CONNECTION_LABEL[status]}
+        className="relative grid size-11 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/40 data-[state=open]:ring-3 data-[state=open]:ring-ring/30"
+      >
+        <AssistantAvatar busy={chat.busy} label={assistantName} className="size-11 rounded-full" />
+        <StatusDot status={status} className="absolute right-0 bottom-0 size-3 ring-2 ring-background" />
+      </DropdownMenuTrigger>
 
-          <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-            side={isMobile ? 'bottom' : 'right'}
-            align="end"
-            sideOffset={4}
-          >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <AssistantAvatar busy={chat.busy} label={assistantName} />
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{assistantName}</span>
-                  <span className="truncate text-xs text-muted-foreground">{statusDetail}</span>
-                </div>
-              </div>
-            </DropdownMenuLabel>
+      <DropdownMenuContent
+        className="w-64"
+        side={side}
+        align="end"
+        sideOffset={8}
+      >
+        <DropdownMenuLabel className="p-0 font-normal">
+          <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+            <AssistantAvatar busy={chat.busy} label={assistantName} />
+            <div className="grid flex-1 text-left text-sm leading-tight">
+              <span className="truncate font-medium">{assistantName}</span>
+              <span className="truncate text-xs text-muted-foreground">{statusDetail}</span>
+            </div>
+          </div>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+
+        {providers.length > 0 && (
+          <>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                Providers
+              </DropdownMenuLabel>
+              {providers.map((provider) => (
+                <ProviderQuotaSub key={provider.id} provider={provider} />
+              ))}
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
+          </>
+        )}
 
-            {providers.length > 0 && (
-              <>
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel className="text-xs text-muted-foreground">
-                    Providers
-                  </DropdownMenuLabel>
-                  {providers.map((provider) => (
-                    <ProviderQuotaSub key={provider.id} provider={provider} />
-                  ))}
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-              </>
-            )}
+        <DropdownMenuLabel className="text-xs text-muted-foreground">
+          Appearance
+        </DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={theme ?? 'system'} onValueChange={setTheme}>
+          <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
 
-            <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Appearance
-            </DropdownMenuLabel>
-            <DropdownMenuRadioGroup value={theme ?? 'system'} onValueChange={setTheme}>
-              <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-            <DropdownMenuSeparator />
-
-            <DropdownMenuItem asChild>
-              <NavLink to="/settings">
-                {/* Animates on hover of its wrapper span, like Reconnect below -
-                    `[&_svg]:pointer-events-none` mutes only the svg, not the span. */}
-                <SlidersHorizontalIcon />
-                Settings
-              </NavLink>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={reconnect}>
-              {/* Animates on hover of its wrapper span - the button base `[&_svg]:pointer-events-none` mutes only the svg, not the span. */}
-              <RefreshCwIcon />
-              Reconnect
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
+        <DropdownMenuItem asChild>
+          <NavLink to="/settings">
+            <SlidersHorizontalIcon />
+            Settings
+          </NavLink>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={reconnect}>
+          <RefreshCwIcon />
+          Reconnect
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
-function StatusDot({ status }: { status: ConnectionStatus }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'size-1.5 shrink-0 rounded-full bg-current',
-        status === 'connecting' && 'motion-safe:animate-pulse',
-      )}
-    />
-  );
+const STATUS_DOT: Record<ConnectionStatus, string> = {
+  online: 'bg-status-ok',
+  offline: 'bg-status-error',
+  connecting: 'bg-status-warn',
+};
+
+function StatusDot({ status, className }: { status: ConnectionStatus; className?: string }) {
+  return <span aria-hidden="true" className={cn('rounded-full', STATUS_DOT[status], className)} />;
 }
 
 /**
@@ -235,7 +199,7 @@ function ProviderQuotaSub({ provider }: { provider: ProviderStatus }) {
                   {/* Counts up when the submenu opens; at rest this is
                       `formatPercent`'s "42%" again - en-GB percent puts no
                       space before the sign. */}
-                  <CountingNumber number={window.percent} decimalPlaces={0} />%
+                  {formatNumber(window.percent)}%
                 </span>
               </div>
               <Progress value={window.percent} />

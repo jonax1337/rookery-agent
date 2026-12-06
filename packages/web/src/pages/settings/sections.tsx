@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import {
   AudioLinesIcon,
   BrainIcon,
@@ -29,26 +28,6 @@ export interface SectionGroup {
   sections: readonly SectionMeta[];
 }
 
-/*
-  Three of the section icons exist as animate-ui variants; they play their
-  small gesture when the navigation is hovered. The forwardRef wrapper is
-  needed because `SectionMeta.icon` is typed as IconComponent and rendered
-  without props - the same trick as the animated icons in pages/dashboard/animated-icons.tsx.
-*/
-const AnimatedUserRoundIcon = forwardRef<SVGSVGElement>(function AnimatedUserRoundIcon() {
-  return <UserRoundIcon />;
-});
-
-const AnimatedSlidersHorizontalIcon = forwardRef<SVGSVGElement>(
-  function AnimatedSlidersHorizontalIcon() {
-    return <SlidersHorizontalIcon />;
-  },
-);
-
-const AnimatedAudioLinesIcon = forwardRef<SVGSVGElement>(function AnimatedAudioLinesIcon() {
-  return <AudioLinesIcon />;
-});
-
 export const GROUPS: readonly SectionGroup[] = [
   {
     label: 'Assistant',
@@ -57,19 +36,19 @@ export const GROUPS: readonly SectionGroup[] = [
         slug: 'profile',
         label: 'Profile',
         description: 'The assistant name, how it addresses you, and its profile files.',
-        icon: AnimatedUserRoundIcon,
+        icon: UserRoundIcon,
       },
       {
         slug: 'behavior',
         label: 'Behavior',
         description: 'How much effort a new conversation spends, and what it may do.',
-        icon: AnimatedSlidersHorizontalIcon,
+        icon: SlidersHorizontalIcon,
       },
       {
         slug: 'voice',
         label: 'Voice',
         description: 'How spoken replies are generated and how they sound.',
-        icon: AnimatedAudioLinesIcon,
+        icon: AudioLinesIcon,
       },
       {
         slug: 'memory',

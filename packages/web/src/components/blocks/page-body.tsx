@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
  * The page frame from `dashboard-01/page.tsx`.
  *
  * Three nested divs, kept in that order because each one does a job: the
- * outer one is the scroll container (the shell's `SidebarInset` is
+ * outer one is the scroll container (the shell's `main` is
  * `overflow-hidden` so the assistant-ui thread keeps its own scroller, which
  * means the page has to bring its own), the middle one opens the
  * `@container/main` query that every block below reads for its column counts,

@@ -8,8 +8,6 @@ import { api, type TeamInput, type TeamPatch } from '@/lib/api';
 import { reportFailure } from '@/lib/errors';
 import type { Team } from '@/lib/types';
 import { useOrgState } from '@/providers/rookery-provider';
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { FormPage } from '@/components/blocks/form-page';
 import { usePageMeta } from '@/components/shell/page-meta';
@@ -33,7 +31,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-import { EmptyUsersRoundIcon, MenuTrash2Icon } from './teams/teamIcons';
+import { DeleteIcon as Trash2Icon, UsersRoundIcon } from '@/components/icons';
 import { TeamMembersField, activeMembersOf, agentOption } from './teams/TeamMembersField';
 
 /**
@@ -159,7 +157,7 @@ export function TeamFormPage() {
               ? [
                   {
                     label: 'Team disband',
-                    icon: MenuTrash2Icon,
+                    icon: Trash2Icon,
                     destructive: true,
                     onSelect: () => void dissolve(),
                   },
@@ -175,15 +173,15 @@ export function TeamFormPage() {
   if (editing && !team && !org.loading) {
     return (
       <PageBody width="2xl">
-        <Fade>
+        <div>
           <EmptyState
-            icon={EmptyUsersRoundIcon}
+            icon={UsersRoundIcon}
             title="This team no longer exists"
             description="It was disbanded or never existed."
             actionLabel="View teams"
             actionTo={TEAMS_PATH}
           />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -204,9 +202,9 @@ export function TeamFormPage() {
         showActions={false}
         onSubmit={submit}
         error={failure}
-        description={<Blur>Teams group agents around a shared purpose.</Blur>}
+        description={<div>Teams group agents around a shared purpose.</div>}
       >
-        <Fade delay={50}>
+        <div>
           <FieldSet>
             <Field>
               <FieldLabel htmlFor="team-name">Name</FieldLabel>
@@ -245,16 +243,16 @@ export function TeamFormPage() {
               </FieldDescription>
             </Field>
           </FieldSet>
-        </Fade>
+        </div>
 
         {team ? (
           <>
             <FieldSeparator />
-            <Fade delay={100}>
+            <div>
               <FieldSet>
                 <TeamMembersField teamId={team.id} teamName={team.name} />
               </FieldSet>
-            </Fade>
+            </div>
           </>
         ) : null}
       </FormPage>

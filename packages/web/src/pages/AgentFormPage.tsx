@@ -3,8 +3,6 @@ import { useNavigate, useParams } from 'react-router';
 import { ArchiveIcon, ArchiveIcon as ArchiveRestoreIcon, UsersRoundIcon } from '@/components/icons';
 import { toast } from 'sonner';
 
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { FormPage } from '@/components/blocks/form-page';
 import { PageBody } from '@/components/blocks/page-body';
 import { EmptyState } from '@/components/common/empty-state';
@@ -110,7 +108,7 @@ export function AgentFormPage() {
       <PageBody width="3xl">
         {/* The flex classes keep the empty state stretching the page the way
             it did as a direct child of the rhythm container. */}
-        <Fade className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col">
           <EmptyState
             icon={UsersRoundIcon}
             title="This agent no longer exists"
@@ -118,7 +116,7 @@ export function AgentFormPage() {
             actionLabel="View agents"
             actionTo="/org/agents"
           />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -140,34 +138,34 @@ export function AgentFormPage() {
         onSubmit={submit}
         error={failure}
         description={
-          <Blur>
+          <div>
             {editing
               ? 'Role, instructions, and Memory persist; every run still starts a fresh process.'
               : 'An agent is a permanent team member: role, instructions, and personal Memory persist.'}
-          </Blur>
+          </div>
         }
       >
-        <Fade>
+        <div>
           <AgentIdentityFields draft={draft} set={set} errors={errors} />
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={50}>
+        <div>
           <AgentOrganizationFields draft={draft} set={set} agentId={id} />
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={100}>
+        <div>
           <AgentModelFields draft={draft} set={set} />
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={150}>
+        <div>
           <AgentBriefFields draft={draft} set={set} errors={errors} />
-        </Fade>
+        </div>
       </FormPage>
     </PageBody>
   );

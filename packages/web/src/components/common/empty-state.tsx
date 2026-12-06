@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { NavLink } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { Button } from '@/components/ui/button';
 import {
   Empty,
@@ -25,9 +24,6 @@ export type Illustration = 'idle' | 'schedule' | 'memory' | 'tangled' | 'offline
  * about it, and each one sat at a different size in a different place. A
  * symbol, a sentence and a way forward - that is the whole contract, and the
  * call to action is the part that earns the component.
- *
- * Motion: the block fades in where it mounts and the way forward joins a tenth
- * of a second later, so the eye lands on the symbol before the remedy.
  *
  * The places a person meets first - an empty board, no schedules, no memories,
  * the server gone quiet - show the rook instead of an icon. Everywhere else
@@ -77,54 +73,50 @@ export function EmptyState({
   const hasButton = Boolean(actionLabel && (actionTo || onAction));
 
   return (
-    <Fade asChild>
-      <Empty
-        className={cn(
-          variant === 'outline' && 'border',
-          size === 'sm' && 'gap-3 p-6',
-          className,
-        )}
-      >
-        <EmptyHeader>
-          {illustration ? (
-            <EmptyMedia className="mb-1">
-              <img
-                src={'/illustrations/' + illustration + '.webp'}
-                alt=""
-                className={cn('w-auto select-none', size === 'sm' ? 'h-20' : 'h-32')}
-                draggable={false}
-              />
+    <Empty
+      className={cn(
+        variant === 'outline' && 'border',
+        size === 'sm' && 'gap-3 p-6',
+        className,
+      )}
+    >
+      <EmptyHeader>
+        {illustration ? (
+          <EmptyMedia className="mb-1">
+            <img
+              src={'/illustrations/' + illustration + '.webp'}
+              alt=""
+              className={cn('w-auto select-none', size === 'sm' ? 'h-20' : 'h-32')}
+              draggable={false}
+            />
+          </EmptyMedia>
+        ) : (
+          Icon && (
+            <EmptyMedia variant="icon" className={cn(size === 'sm' && 'mb-1 size-8')}>
+              <Icon />
             </EmptyMedia>
-          ) : (
-            Icon && (
-              <EmptyMedia variant="icon" className={cn(size === 'sm' && 'mb-1 size-8')}>
-                <Icon />
-              </EmptyMedia>
-            )
-          )}
-          <EmptyTitle className={cn(size === 'sm' && 'text-base')}>{title}</EmptyTitle>
-          {description && <EmptyDescription>{description}</EmptyDescription>}
-        </EmptyHeader>
-
-        {(hasButton || action) && (
-          <Fade asChild delay={100}>
-            <EmptyContent>
-              {hasButton &&
-                (actionTo ? (
-                  <Button asChild size={size === 'sm' ? 'sm' : 'default'}>
-                    <NavLink to={actionTo}>{actionLabel}</NavLink>
-                  </Button>
-                ) : (
-                  <Button type="button" size={size === 'sm' ? 'sm' : 'default'} onClick={onAction}>
-                    {actionLabel}
-                  </Button>
-                ))}
-              {action}
-            </EmptyContent>
-          </Fade>
+          )
         )}
-      </Empty>
-    </Fade>
+        <EmptyTitle className={cn(size === 'sm' && 'text-base')}>{title}</EmptyTitle>
+        {description && <EmptyDescription>{description}</EmptyDescription>}
+      </EmptyHeader>
+
+      {(hasButton || action) && (
+          <EmptyContent>
+            {hasButton &&
+              (actionTo ? (
+                <Button asChild size={size === 'sm' ? 'sm' : 'default'}>
+                  <NavLink to={actionTo}>{actionLabel}</NavLink>
+                </Button>
+              ) : (
+                <Button type="button" size={size === 'sm' ? 'sm' : 'default'} onClick={onAction}>
+                  {actionLabel}
+                </Button>
+              ))}
+            {action}
+          </EmptyContent>
+      )}
+    </Empty>
   );
 }
 

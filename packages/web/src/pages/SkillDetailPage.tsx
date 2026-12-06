@@ -15,8 +15,6 @@ import {
   UsersIcon,
 } from '@/components/icons';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
 
 import { PageBody } from '@/components/blocks/page-body';
 import { EmptyState, ServerOffline } from '@/components/common/empty-state';
@@ -47,7 +45,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
 import { useSkill } from '@/hooks/useSkills';
 import { timeAgo } from '@/lib/format';
-import { formatDateTime } from '@/lib/stats';
+import { formatDateTime, formatNumber } from '@/lib/stats';
 import { AUDIENCE_LABEL } from '@/lib/tools';
 import type { Skill } from '@/lib/types';
 
@@ -89,7 +87,7 @@ export function SkillDetailPage() {
   if (!skill) {
     return (
       <PageBody width="3xl">
-        <Fade className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           {error ? (
             <ServerOffline onRetry={() => void refresh()} />
           ) : (
@@ -101,7 +99,7 @@ export function SkillDetailPage() {
               actionTo="/skills"
             />
           )}
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -114,40 +112,40 @@ export function SkillDetailPage() {
       {dialog}
 
       {skill.description ? (
-        <Fade>
+        <div>
           <p className="text-sm text-muted-foreground">{skill.description}</p>
-        </Fade>
+        </div>
       ) : null}
 
       {builtin ? (
-        <Fade delay={50}>
+        <div>
           <p className="text-sm text-muted-foreground">
             This skill ships with Rookery and is available to the assistant and every agent from the
             first start. It cannot be changed here, and the nightly run does not rewrite it. Writing
             your own version saves it to the skills folder, where it takes precedence; delete that
             copy and this text is back.
           </p>
-        </Fade>
+        </div>
       ) : null}
 
-      <Fade delay={100}>
+      <div>
         <SkillFacts skill={skill} />
-      </Fade>
+      </div>
 
-      <Fade delay={150}>
+      <div>
         <InstructionsCard skill={skill} />
-      </Fade>
+      </div>
 
-      <Fade delay={200}>
+      <div>
         <SkillFiles files={skill.files} />
-      </Fade>
+      </div>
 
       {builtin ? null : (
-        <Fade delay={250}>
+        <div>
           <p className="text-xs text-muted-foreground">
             Last updated on {formatDateTime(skill.updatedAt)}.
           </p>
-        </Fade>
+        </div>
       )}
     </PageBody>
   );
@@ -208,7 +206,7 @@ function SkillFacts({ skill }: { skill: Skill }) {
           value:
             skill.files.length > 0 ? (
               <>
-                <CountingNumber number={skill.files.length} />
+                {formatNumber(skill.files.length)}
                 {' besides SKILL.md'}
               </>
             ) : (
@@ -306,7 +304,7 @@ function SkillFiles({ files }: { files: readonly string[] }) {
         <AccordionTrigger>
           Files
           <Badge variant="outline" className="ms-2 font-normal">
-            <CountingNumber number={files.length} />
+            {formatNumber(files.length)}
           </Badge>
         </AccordionTrigger>
         <AccordionContent>

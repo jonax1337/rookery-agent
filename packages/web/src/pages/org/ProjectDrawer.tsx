@@ -6,7 +6,6 @@ import { FolderOpenIcon, MessageSquareIcon as MessagesSquareIcon } from '@/compo
 import { relativeTime, shorten } from '@/lib/format';
 import { formatDateTime, formatNumber } from '@/lib/stats';
 import type { Project, Session } from '@/lib/types';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
 import { DetailDrawer } from '@/components/blocks/detail-drawer';
 import { SectionHeading } from '@/components/blocks/section-heading';
 import { EmptyState } from '@/components/common/empty-state';
@@ -60,7 +59,7 @@ export function ProjectDrawer({ project, sessions, capped, limit, onOpenChange }
               },
               {
                 label: 'Conversations',
-                value: <CountingNumber number={sessions.length} />,
+                value: formatNumber(sessions.length),
                 icon: MessagesSquareIcon,
               },
               {

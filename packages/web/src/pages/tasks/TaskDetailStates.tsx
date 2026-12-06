@@ -1,4 +1,3 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { EmptyState, ServerOffline } from '@/components/common/empty-state';
 import { MetaListSkeleton } from '@/components/common/meta-list';
@@ -9,7 +8,7 @@ import { ClipboardEmptyIcon } from '@/pages/tasks/empty-state-icons';
 export function TaskNotFound() {
   return (
     <PageBody width="3xl">
-      <Fade className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <EmptyState
           icon={ClipboardEmptyIcon}
           title="This task does not exist"
@@ -17,7 +16,7 @@ export function TaskNotFound() {
           actionLabel="View tasks"
           actionTo="/tasks"
         />
-      </Fade>
+      </div>
     </PageBody>
   );
 }
@@ -25,9 +24,9 @@ export function TaskNotFound() {
 export function TaskLoadFailure({ onRetry }: { onRetry(): void }) {
   return (
     <PageBody width="3xl">
-      <Fade className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <ServerOffline onRetry={onRetry} />
-      </Fade>
+      </div>
     </PageBody>
   );
 }

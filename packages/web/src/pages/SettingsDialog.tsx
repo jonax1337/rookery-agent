@@ -5,7 +5,6 @@ import { useConfirm } from '@/components/common/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { FieldGroup } from '@/components/ui/field';
-import { SidebarProvider } from '@/components/ui/sidebar';
 import { useVoiceOutput } from '@/hooks/useVoiceOutput';
 import { useConfig, useSpeechState } from '@/providers/rookery-provider';
 import { SectionSelect, SettingsSidebar } from './settings/SettingsNavigation';
@@ -18,7 +17,7 @@ import { useTtsCatalogue } from './settings/useTtsCatalogue';
 export { FIRST_SECTION_SLUG, resolveSettingsSection } from './settings/sections';
 
 /**
- * Everything the server-side config holds, in one large dialog (sidebar-13).
+ * Everything the server-side config holds, in one large dialog.
  *
  * Settings used to be a page of its own. They are a dialog now because a
  * person opens them *from* somewhere - the chat, the inbox - and wants to land
@@ -109,10 +108,9 @@ export function SettingsDialog({ section, onSectionChange, onNavigate, onClose }
   };
 
   /*
-    Every way out is intercepted *before* radix hears of it. The animate-ui
-    Dialog flips its own open state on the first close request even while it
-    is controlled, so a close that the discard question then refuses would
-    leave the dialog gone and the address still on /settings.
+    Every way out is intercepted *before* radix hears of it, so a close that
+    the discard question then refuses never reaches the dialog: it stays
+    open and the address stays on /settings.
   */
   const requestClose = (event?: Event): void => {
     event?.preventDefault();
@@ -138,7 +136,7 @@ export function SettingsDialog({ section, onSectionChange, onNavigate, onClose }
           <DialogDescription className="sr-only">
             Configure the assistant, its providers and connections.
           </DialogDescription>
-          <SidebarProvider className="min-h-0 items-stretch">
+          <div className="flex min-h-0 flex-1 items-stretch">
             <SettingsSidebar activeSlug={current.slug} onSelect={select} />
 
             <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
@@ -176,7 +174,7 @@ export function SettingsDialog({ section, onSectionChange, onNavigate, onClose }
                 <SettingsFooter dirty={dirty} saving={saving} onDiscard={discard} />
               </form>
             </main>
-          </SidebarProvider>
+          </div>
           <Button
             type="button"
             variant="ghost"

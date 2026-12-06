@@ -66,8 +66,8 @@ export function ToolCall({
       onOpenChange={onOpenChange}
       className={cn("w-full max-w-sm", className)}
     >
-      <CollapsibleTrigger aria-label={`${phase.state}: ${label}`} className="group/trigger text-muted-foreground hover:text-foreground flex max-w-full items-center gap-1.5 rounded-md py-1 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2">
-        <ChevronRightIcon className="size-3.5 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-open/trigger:rotate-90 group-data-panel-open/trigger:rotate-90 motion-reduce:transition-none" />
+      <CollapsibleTrigger aria-label={`${phase.state}: ${label}`} className="group/trigger text-muted-foreground hover:text-foreground flex max-w-full items-center gap-1.5 rounded-md py-1 text-xs focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2">
+        <ChevronRightIcon className="size-3.5 shrink-0 group-data-open/trigger:rotate-90 group-data-panel-open/trigger:rotate-90" />
         <SwapLabel active={running ? 0 : 1} className="min-w-0 max-w-64 text-start first-letter:uppercase">
           <ShimmerLabel
             active={running}
@@ -87,7 +87,7 @@ export function ToolCall({
         </span>}
         <span className="ms-auto flex w-4 items-center justify-end">
           {!running && (failed ? <CircleAlertIcon className="size-3 text-destructive" /> :
-            <CheckIcon className="fade-in zoom-in-90 animate-in size-3 text-muted-foreground duration-200 motion-reduce:animate-none" />
+            <CheckIcon className="size-3 text-muted-foreground motion-reduce:animate-none" />
           )}
         </span>
       </CollapsibleTrigger>

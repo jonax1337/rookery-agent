@@ -5,11 +5,11 @@ import { useNotificationFeed } from '@/hooks/useNotificationFeed';
 import type { NotificationFilter } from '@/lib/notifications';
 import type { Notification, Task, TaskStatus } from '@/lib/types';
 import { useConfig, useOrgState, useTasksState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { usePageMeta } from '@/components/shell/page-meta';
 import { ServerOffline } from '@/components/common/empty-state';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 import { NotificationDisplay } from '@/components/notifications/notification-display';
 import { NotificationList } from '@/components/notifications/notification-list';
@@ -42,6 +42,7 @@ export function InboxPage() {
   const [archived, setArchived] = useState(false);
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [navCollapsed, setNavCollapsed] = useState(false);
+  const isMobile = useIsMobile();
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   /** Task statuses learned from an answer, ahead of the board's own broadcast. */
@@ -141,72 +142,79 @@ export function InboxPage() {
 
   if (feed.offline) {
     return (
-      <Fade asChild>
-        <div className="p-4 lg:p-6">
-          <ServerOffline onRetry={() => void feed.load()} />
-        </div>
-      </Fade>
+      <div className="p-4 lg:p-6">
+        <ServerOffline onRetry={() => void feed.load()} />
+      </div>
     );
   }
 
+  const list =
+    notifications === null ? (
+      <div className="flex flex-col gap-3 p-4">
+        <Skeleton className="h-24 w-full" />
+        <Skeleton className="h-16 w-full" />
+        <Skeleton className="h-16 w-full" />
+      </div>
+    ) : (
+      <NotificationList
+        notifications={visible}
+        selectedId={selected?.id ?? null}
+        onSelect={select}
+        filter={filter}
+        archived={archived}
+        unreadOnly={unreadOnly}
+        onUnreadOnlyChange={setUnreadOnly}
+        onMarkAllRead={feed.unreadInView.length > 0 ? feed.markAllRead : undefined}
+        search={search}
+        onSearch={setSearch}
+        senderLabel={senderLabel}
+        taskStatus={taskStatusOf}
+      />
+    );
+
+  const display = (
+    <NotificationDisplay
+      notification={selected}
+      senderLabel={selected ? senderLabel(selected) : null}
+      taskStatus={selected ? taskStatusOf(selected) : null}
+      onToggleRead={toggleRead}
+      onToggleArchived={toggleArchived}
+      onAnswered={onAnswered}
+      onBack={isMobile ? () => setSelectedId(null) : undefined}
+    />
+  );
+
   return (
-    <div className="flex min-h-0 flex-1">
+    <div className="flex min-h-0 flex-1 gap-3 p-4 md:gap-4 md:pt-6 lg:px-6 lg:pb-6">
       {/* `flex`: through this wrapper the rail keeps stretching to full height. */}
-      <Fade className="flex shrink-0">
+      <div className="flex shrink-0 overflow-hidden rounded-3xl bg-card shadow-card">
         <NotificationNav
           filter={filter}
           archived={archived}
           onSelect={selectFilter}
           unread={feed.unreadCounts}
-          collapsed={navCollapsed}
-          onCollapsedChange={setNavCollapsed}
+          collapsed={isMobile || navCollapsed}
+          onCollapsedChange={isMobile ? undefined : setNavCollapsed}
         />
-      </Fade>
+      </div>
 
       {/* `min-w-0`: without it a long unwrapped line stretches the panel group
-          past the window and defeats every `truncate`. */}
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
-          <ResizablePanel defaultSize="38" minSize="24">
-            <Fade className="h-full min-h-0 w-full min-w-0" delay={50}>
-              {notifications === null ? (
-                <div className="flex flex-col gap-3 p-4">
-                  <Skeleton className="h-24 w-full" />
-                  <Skeleton className="h-16 w-full" />
-                  <Skeleton className="h-16 w-full" />
-                </div>
-              ) : (
-                <NotificationList
-                  notifications={visible}
-                  selectedId={selected?.id ?? null}
-                  onSelect={select}
-                  filter={filter}
-                  archived={archived}
-                  unreadOnly={unreadOnly}
-                  onUnreadOnlyChange={setUnreadOnly}
-                  onMarkAllRead={feed.unreadInView.length > 0 ? feed.markAllRead : undefined}
-                  search={search}
-                  onSearch={setSearch}
-                  senderLabel={senderLabel}
-                  taskStatus={taskStatusOf}
-                />
-              )}
-            </Fade>
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel defaultSize="62" minSize="30">
-            <Fade className="h-full min-h-0 w-full min-w-0" delay={100}>
-              <NotificationDisplay
-                notification={selected}
-                senderLabel={selected ? senderLabel(selected) : null}
-                taskStatus={selected ? taskStatusOf(selected) : null}
-                onToggleRead={toggleRead}
-                onToggleArchived={toggleArchived}
-                onAnswered={onAnswered}
-              />
-            </Fade>
-          </ResizablePanel>
-        </ResizablePanelGroup>
+          past the window and defeats every `truncate`. On a phone there is no
+          room for two panes: the open notification replaces the list. */}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl bg-card shadow-card">
+        {isMobile ? (
+          <div className="h-full min-h-0 w-full min-w-0">{selected ? display : list}</div>
+        ) : (
+          <ResizablePanelGroup orientation="horizontal" className="min-h-0 flex-1">
+            <ResizablePanel defaultSize="38" minSize="24">
+              <div className="h-full min-h-0 w-full min-w-0">{list}</div>
+            </ResizablePanel>
+            <ResizableHandle withHandle />
+            <ResizablePanel defaultSize="62" minSize="30">
+              <div className="h-full min-h-0 w-full min-w-0">{display}</div>
+            </ResizablePanel>
+          </ResizablePanelGroup>
+        )}
       </div>
     </div>
   );

@@ -3,8 +3,6 @@ import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { AUDIENCE_CHOICES } from '@/lib/tools';
 import type { ToolServerAudience } from '@/lib/types';
 import { useTools } from '@/hooks/useTools';
@@ -116,13 +114,13 @@ export function ToolFormPage() {
         onSubmit={submit}
         error={failure}
         description={
-          <Blur>
+          <div>
             Any stdio MCP server works. Keys and environment variables can be added on the server
             page afterward.
-          </Blur>
+          </div>
         }
       >
-        <Fade>
+        <div>
           <FieldSet>
             <Field>
               <FieldLabel htmlFor="tool-name">Name</FieldLabel>
@@ -203,7 +201,7 @@ export function ToolFormPage() {
               </FieldDescription>
             </Field>
           </FieldSet>
-        </Fade>
+        </div>
       </FormPage>
     </PageBody>
   );

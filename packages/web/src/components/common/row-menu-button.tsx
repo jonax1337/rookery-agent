@@ -1,6 +1,5 @@
 import * as React from 'react';
 
-
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
@@ -15,13 +14,8 @@ import { GripVerticalIcon as EllipsisVerticalIcon } from '@/components/icons';
  *
  * - `tone="row"` - the quiet glyph at the end of a table row. Eleven lists,
  *   32 px, muted, and it takes the muted background while the menu is open.
- *   Dense rows keep the plain lucide glyph - no per-row motion.
  * - `tone="header"` - the overflow next to a detail page's `ButtonGroup`. It
  *   has to read as part of that group, so it is outlined like its neighbours.
- *   This one glyph is the animate-ui twin: it swings its dots in once when it
- *   enters the view (`animateOnView`, the button mutes pointer events on its
- *   svg, so hover or tap triggers could never fire) and lands on the same
- *   three dots, because they are rotation-symmetric.
  *
  * One glyph for the gesture: `EllipsisVerticalIcon`. `MoreVerticalIcon` draws
  * the same three dots under a second name and is retired here.

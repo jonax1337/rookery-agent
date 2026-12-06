@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { PageBody } from '@/components/blocks/page-body';
 import { ServerOffline } from '@/components/common/empty-state';
@@ -176,7 +175,7 @@ export function ConversationsPage() {
       */}
 
       {/* Only the container moves: a list animates as a whole, never row by row. */}
-      <Fade delay={50}>
+      <div>
         <DataTable<Session>
           data={rows}
           columns={columns}
@@ -235,7 +234,7 @@ export function ConversationsPage() {
             />
           }
         />
-      </Fade>
+      </div>
 
       <ConversationDrawer
         session={detail}

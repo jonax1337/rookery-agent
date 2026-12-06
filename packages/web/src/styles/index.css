@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import 'tw-shimmer';
 @import '@fontsource-variable/geist';
@@ -56,6 +55,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  /* Sunflower marks the one action that starts something: a new conversation. */
+  --color-sun: var(--rookery-sun);
+  --color-sun-hover: #f6d27c;
+  --color-sun-foreground: var(--rookery-ink);
+  --color-rookery-ink: var(--rookery-ink);
+  --shadow-card: var(--shadow-card-value);
+  --shadow-control: var(--shadow-control-value);
+  --shadow-overlay: var(--shadow-overlay-value);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -90,80 +98,96 @@
   --text-code--line-height: calc(1.25 / 0.8125);
 }
 
+/*
+ * Canvas, sheets and ink.
+ *
+ * The page is a warm grey canvas; content sits on near-white sheets lifted by
+ * a soft shadow instead of a border, and everything that is "on" - the
+ * current page, a filled button, a checked switch - is solid ink. Colour is
+ * kept for data and state. Dark mode keeps the structure and turns the ink
+ * into sunflower.
+ */
 :root {
-  --radius: 0.375rem;
-  --background: var(--rookery-paper);
+  --radius: 0.875rem;
+  --background: #ebe8e1;
   --foreground: var(--rookery-ink);
-  --card: #faf5ec;
+  --card: #fcfbf8;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: var(--rookery-blue);
+  --primary: var(--rookery-ink);
   /* Filled actions get a hover tone of their own: an opacity step would wash the label out. */
-  --primary-hover: #284886;
-  --primary-foreground: var(--rookery-white);
-  --secondary: #e9dfcc;
+  --primary-hover: #343b63;
+  --primary-foreground: #fcfbf8;
+  --secondary: #e6e2d9;
   --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: #54566a;
-  /* Hover and focus wash: a pale sunflower, so the full yellow stays special to the current page. */
-  --accent: #f5dd9c;
+  --muted: #f1eee8;
+  --muted-foreground: #5b5d6e;
+  --accent: var(--muted);
   --accent-foreground: var(--rookery-ink);
-  --destructive: #a8322a;
-  --border: #dacfb9;
-  --input: #8b8170;
+  --destructive: #b3372e;
+  --border: #e3ded4;
+  --input: #d5cfc3;
   --ring: var(--rookery-blue);
+  --overlay: rgb(30 35 64 / 0.32);
   --chart-1: var(--rookery-blue);
   --chart-2: #2f7169;
   --chart-3: #8f6110;
   --chart-4: #6b56a3;
   --chart-5: #b0503a;
-  --sidebar: #ede3d1;
+  --sidebar: var(--card);
   --sidebar-foreground: var(--rookery-ink);
-  --sidebar-primary: var(--rookery-blue);
-  --sidebar-primary-hover: #284886;
-  --sidebar-primary-foreground: var(--rookery-white);
-  --sidebar-accent: var(--rookery-sun);
+  --sidebar-primary: var(--rookery-ink);
+  --sidebar-primary-hover: #343b63;
+  --sidebar-primary-foreground: #fcfbf8;
+  --sidebar-accent: var(--muted);
   --sidebar-accent-foreground: var(--rookery-ink);
-  --sidebar-border: #d6c9b1;
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--rookery-blue);
+  --shadow-card-value: 0 1px 2px rgb(30 35 64 / 0.04), 0 6px 20px -8px rgb(30 35 64 / 0.08);
+  --shadow-control-value: 0 1px 2px rgb(30 35 64 / 0.06), 0 0 0 1px rgb(30 35 64 / 0.06);
+  --shadow-overlay-value: 0 2px 6px rgb(30 35 64 / 0.06), 0 24px 48px -12px rgb(30 35 64 / 0.22);
 }
 
 .dark {
-  --background: #181b2f;
+  --background: #14172a;
   --foreground: var(--rookery-paper);
-  --card: var(--rookery-ink);
+  --card: #1e2340;
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: #232847;
   --popover-foreground: var(--foreground);
   --primary: var(--rookery-sun);
   --primary-hover: #f6d27c;
   --primary-foreground: var(--rookery-ink);
-  /* One clear step above the card, so pressed toggles and selected ranges read as selected. */
-  --secondary: #2b3054;
+  --secondary: #343a62;
   --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: #b9b4ab;
-  --accent: #2f3666;
+  --muted: #2a2f52;
+  --muted-foreground: #bdb8ae;
+  --accent: var(--muted);
   --accent-foreground: var(--rookery-paper);
   --destructive: #ff8f85;
-  --border: #30365a;
-  --input: #7e86ab;
+  --border: #2e3458;
+  --input: #4a5180;
   --ring: var(--rookery-sun);
+  --overlay: rgb(8 10 22 / 0.6);
   --chart-1: #86a6ec;
   --chart-2: #7cc5bc;
   --chart-3: #ecc76a;
   --chart-4: #b7a2e0;
   --chart-5: #eb9a83;
-  --sidebar: #141729;
+  --sidebar: var(--card);
   --sidebar-foreground: var(--rookery-paper);
   --sidebar-primary: var(--rookery-sun);
   --sidebar-primary-hover: #f6d27c;
   --sidebar-primary-foreground: var(--rookery-ink);
-  --sidebar-accent: var(--rookery-sun);
-  --sidebar-accent-foreground: var(--rookery-ink);
-  --sidebar-border: #2a2f50;
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--rookery-paper);
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--rookery-sun);
+  /* Shadows vanish on a dark canvas, so the sheets carry a hairline instead. */
+  --shadow-card-value: 0 0 0 1px rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-control-value: 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-overlay-value: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 48px -12px rgb(0 0 0 / 0.6);
 }
 
 @layer base {
@@ -182,15 +206,12 @@
     font-variation-settings: 'SOFT' 100;
   }
 
-  h1, h2, h3, h4, h5, h6,
-  [data-slot='card-title'],
-  [data-slot='dialog-title'],
-  [data-slot='alert-dialog-title'],
-  [data-slot='sheet-title'],
-  [data-slot='drawer-title'] {
+  /* The display face is the brand's voice and speaks once per page: the title.
+     Everything below it - card, dialog and section headings - is set in the sans. */
+  h1 {
     font-family: var(--font-heading);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   /* Native scrolling, with one theme-aware treatment for both axes. */
@@ -399,7 +420,6 @@
  */
 .voice-stage .voice-controls {
   opacity: 1;
-  transition: opacity 500ms ease;
 }
 
 @media (hover: hover) {

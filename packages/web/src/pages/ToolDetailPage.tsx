@@ -4,8 +4,6 @@ import { NavLink, useNavigate, useParams } from 'react-router';
 import { BadgeAlertIcon as TriangleAlertIcon, BoxIcon as PackageIcon, WrenchIcon } from '@/components/icons';
 import { toast } from 'sonner';
 
-import { Blur } from '@/components/animate-ui/primitives/effects/blur';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { FormPage } from '@/components/blocks/form-page';
 import { PageBody } from '@/components/blocks/page-body';
 import { EmptyState, ServerOffline } from '@/components/common/empty-state';
@@ -191,35 +189,35 @@ export function ToolDetailPage() {
       {dialog}
 
       <div className="flex flex-col gap-3">
-        <Fade>
+        <div>
           <div className="flex flex-wrap items-center gap-2">
             <ToolStatusBadge tool={tool} />
             <Badge variant="outline" className="font-mono font-normal">
               {tool.id}
             </Badge>
           </div>
-        </Fade>
-        <Blur delay={50}>
+        </div>
+        <div>
           <p className="text-sm text-muted-foreground">{tool.description}</p>
-        </Blur>
+        </div>
       </div>
 
-      <Fade delay={100}>
+      <div>
         <ToolFacts tool={tool} projects={org.projects} />
-      </Fade>
+      </div>
 
       {tool.missingEnv.length > 0 ? (
-        <Fade delay={150}>
+        <div>
           <Alert variant="destructive">
             <TriangleAlertIcon />
             <AlertDescription>
               Remains disabled until {tool.missingEnv.join(', ')} is provided.
             </AlertDescription>
           </Alert>
-        </Fade>
+        </div>
       ) : null}
 
-      <Fade delay={200}>
+      <div>
         <FormPage
           formId={FORM_ID}
           showActions={false}
@@ -242,20 +240,20 @@ export function ToolDetailPage() {
         >
           <ToolSettingsFields tool={tool} projects={org.projects} draft={draft} onChange={set} />
         </FormPage>
-      </Fade>
+      </div>
 
       {!tool.installed ? (
-        <Fade delay={250}>
+        <div>
           <p className="text-sm text-muted-foreground">
             Not installed yet.{' '}
             {tool.prepare
               ? '“' + tool.prepare.label + '” from the “More actions” menu downloads what is missing.'
               : 'The server is downloaded with npx on first launch.'}
           </p>
-        </Fade>
+        </div>
       ) : null}
 
-      <Fade delay={300}>
+      <div>
         <p className="text-xs text-muted-foreground">
           All tools are available under{' '}
           <Button
@@ -267,7 +265,7 @@ export function ToolDetailPage() {
           </Button>
           .
         </p>
-      </Fade>
+      </div>
 
       <PrepareOutputDrawer result={preparation.result} onDismiss={preparation.dismiss} />
     </PageBody>

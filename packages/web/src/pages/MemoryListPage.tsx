@@ -16,7 +16,6 @@ import { reportFailure } from '@/lib/errors';
 import { MEMORY_KIND_LABEL, MEMORY_KINDS, shorten } from '@/lib/format';
 import type { MemoryRecord, ScoredMemory } from '@/lib/types';
 import { useMemoryState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { DataTable, type DataTableTab } from '@/components/blocks/data-table/data-table';
 import { useConfirm } from '@/components/common/confirm-dialog';
 import { EmptyState, NoResults, ServerOffline } from '@/components/common/empty-state';
@@ -192,7 +191,7 @@ export function MemoryListPage() {
 
       {/* Only the container takes part in the motion: the guideline animates
           a list as a whole, never row by row. */}
-      <Fade>
+      <div>
         <DataTable
           data={rows}
           columns={columns}
@@ -237,7 +236,7 @@ export function MemoryListPage() {
           empty={nothing}
           filteredEmpty={nothing}
         />
-      </Fade>
+      </div>
 
       <MemoryDrawer
         id={selectedId}

@@ -18,7 +18,6 @@ import {
 import { SectionHeading } from '@/components/blocks/section-heading';
 import { StatCards, cappedBadge } from '@/components/blocks/stat-cards';
 import { VersionCurveCard, type VersionPoint, type VersionSeries } from '@/components/blocks/version-curve-card';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { useConfirm } from '@/components/common/confirm-dialog';
 import { EmptyState, ServerOffline } from '@/components/common/empty-state';
 import { MetaList } from '@/components/common/meta-list';
@@ -262,32 +261,30 @@ export interface DreamSectionProps {
 /** A frozen slot is a decision waiting for a person, so it is said first. */
 function FrozenSlotAlerts({ views }: { views: DreamSlotView[] }) {
   return (
-    <Fade asChild>
-      <div className="flex flex-col gap-2 px-4 lg:px-6">
-        {views.map((view) => {
-          const reason = view.state.frozenReason;
-          const said = reason ? FREEZE_REASON[reason] : null;
-          return (
-            <Alert key={view.slot} variant="destructive">
-              <BadgeAlertIcon aria-hidden="true" />
-              <AlertTitle>
-                {SLOT_LABEL[view.slot]} is frozen
-                {said ? ' — ' + said.label : ''}
-              </AlertTitle>
-              <AlertDescription>
-                <span>{said ? said.detail : 'No cause was recorded for this freeze.'}</span>
-                {/* The one sentence a frozen slot must say out loud. */}
-                <span>
-                  {' '}
-                  It keeps measuring; it no longer promotes. Frozen{' '}
-                  {formatDateTime(view.state.frozenAt)}.
-                </span>
-              </AlertDescription>
-            </Alert>
-          );
-        })}
-      </div>
-    </Fade>
+    <div className="flex flex-col gap-2 px-4 lg:px-6">
+      {views.map((view) => {
+        const reason = view.state.frozenReason;
+        const said = reason ? FREEZE_REASON[reason] : null;
+        return (
+          <Alert key={view.slot} variant="destructive">
+            <BadgeAlertIcon aria-hidden="true" />
+            <AlertTitle>
+              {SLOT_LABEL[view.slot]} is frozen
+              {said ? ' — ' + said.label : ''}
+            </AlertTitle>
+            <AlertDescription>
+              <span>{said ? said.detail : 'No cause was recorded for this freeze.'}</span>
+              {/* The one sentence a frozen slot must say out loud. */}
+              <span>
+                {' '}
+                It keeps measuring; it no longer promotes. Frozen{' '}
+                {formatDateTime(view.state.frozenAt)}.
+              </span>
+            </AlertDescription>
+          </Alert>
+        );
+      })}
+    </div>
   );
 }
 
@@ -780,7 +777,7 @@ export function DreamSection({ owner }: DreamSectionProps) {
     <>
       {dialog}
 
-      <Fade delay={150}>
+      <div>
         <SectionHeading
           title="Dream"
           hint="What the night measured about its own recall, and what it put in force."
@@ -977,7 +974,7 @@ export function DreamSection({ owner }: DreamSectionProps) {
             ) : null}
           </div>
         </SectionHeading>
-      </Fade>
+      </div>
 
       {/*
         One sheet for every promotion, the same way the nights table keeps one

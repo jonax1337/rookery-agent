@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { EntityCombobox, type EntityOption } from '@/components/forms/entity-combobox';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -81,7 +80,7 @@ export function MailboxesSection({
     setListeners(entries.filter((_, position) => position !== index));
 
   return (
-    <Fade>
+    <div>
       <FieldSet>
         <FieldLegend variant="label">Mailboxes</FieldLegend>
         <FieldDescription>
@@ -119,7 +118,7 @@ export function MailboxesSection({
           </Button>
         </div>
       </FieldSet>
-    </Fade>
+    </div>
   );
 }
 

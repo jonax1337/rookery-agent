@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import {
   Card,
   CardAction,
@@ -38,9 +37,6 @@ import { cn } from '@/lib/utils';
  * readable where they cross. `connectNulls` bridges a version a series has no
  * number for: a candidate nobody measured leaves a gap in one line, not a
  * drop to the floor of the chart.
- *
- * Motion is the block default the rest of the app uses: the head staggers,
- * the body joins one step later, and recharts draws its own line animation.
  */
 
 /** One line: the field to read on each row, its label, its colour. */
@@ -177,121 +173,114 @@ export function VersionCurveCard<T extends VersionPoint>({
   return (
     <Card className={cn('@container/card', className)}>
       <CardHeader>
-        <Fade asChild>
-          <CardTitle>{title}</CardTitle>
-        </Fade>
+        <CardTitle>{title}</CardTitle>
         {description !== undefined ? (
-          <Fade asChild delay={50}>
-            <CardDescription>
-              {descriptionShort !== undefined ? (
-                <>
-                  <span className="hidden @[540px]/card:block">{description}</span>
-                  <span className="@[540px]/card:hidden">{descriptionShort}</span>
-                </>
-              ) : (
-                description
-              )}
-              {fitted ? (
-                <span className="block">
-                  The axis is fitted to the observed range ({fitted[0].toFixed(2)} to{' '}
-                  {fitted[1].toFixed(2)}), not anchored at zero.
-                </span>
-              ) : null}
-            </CardDescription>
-          </Fade>
+          <CardDescription>
+            {descriptionShort !== undefined ? (
+              <>
+                <span className="hidden @[540px]/card:block">{description}</span>
+                <span className="@[540px]/card:hidden">{descriptionShort}</span>
+              </>
+            ) : (
+              description
+            )}
+            {fitted ? (
+              <span className="block">
+                The axis is fitted to the observed range ({fitted[0].toFixed(2)} to{' '}
+                {fitted[1].toFixed(2)}), not anchored at zero.
+              </span>
+            ) : null}
+          </CardDescription>
         ) : null}
         {badge ? (
-          <Fade asChild delay={100}>
-            <CardAction className="flex items-center gap-2">{badge}</CardAction>
-          </Fade>
+          <CardAction className="flex items-center gap-2">{badge}</CardAction>
         ) : null}
       </CardHeader>
-      <Fade asChild delay={150}>
-        <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
-          {rows.length === 0 ? (
-            <Fade>{empty}</Fade>
-          ) : (
-            <>
-              {/*
-                The same split the trend card makes: the drawing is a set of
-                <path> elements and says nothing out loud, so it is hidden from
-                screen readers and the table below is its text version. Nothing
-                in the chart is operable, so nothing is lost by hiding it.
-              */}
-              <ChartContainer
-                config={chartConfig}
-                aria-hidden="true"
-                className="aspect-auto h-[250px] w-full"
-              >
-                <LineChart data={rows} margin={{ left: 4, right: 12 }}>
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="tick" tickLine={false} axisLine={false} tickMargin={8} />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    width={40}
-                    domain={domain ?? fitted ?? [SCORE_MIN, SCORE_MAX]}
-                    tickCount={4}
-                    tickFormatter={(value) => valueFormatter(value as number)}
+      <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
+        {rows.length === 0 ? (
+          <div>{empty}</div>
+        ) : (
+          <>
+            {/*
+              The same split the trend card makes: the drawing is a set of
+              <path> elements and says nothing out loud, so it is hidden from
+              screen readers and the table below is its text version. Nothing
+              in the chart is operable, so nothing is lost by hiding it.
+            */}
+            <ChartContainer
+              config={chartConfig}
+              aria-hidden="true"
+              className="aspect-auto h-[250px] w-full"
+            >
+              <LineChart data={rows} margin={{ left: 4, right: 12 }}>
+                <CartesianGrid vertical={false} />
+                <XAxis dataKey="tick" tickLine={false} axisLine={false} tickMargin={8} />
+                <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  width={40}
+                  domain={domain ?? fitted ?? [SCORE_MIN, SCORE_MAX]}
+                  tickCount={4}
+                  tickFormatter={(value) => valueFormatter(value as number)}
+                />
+                {/*
+                  The stock tooltip, on purpose: a `formatter` of our own
+                  replaces the whole row in `ChartTooltipContent`, colour
+                  swatch included, and with two lines per slot sharing one
+                  colour the swatch is what tells a line from its neighbour.
+                  `valueFormatter` therefore shapes the axis and the table,
+                  and the tooltip prints the stock value.
+                */}
+                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                {series.map((entry) => (
+                  <Line
+                    isAnimationActive={false}
+                    key={entry.key}
+                    dataKey={entry.key}
+                    // A level, read once per version: straight segments
+                    // between the points, no interpolation that invents a
+                    // shape between two measurements.
+                    type="linear"
+                    stroke={`var(--color-${entry.key})`}
+                    strokeWidth={2}
+                    strokeDasharray={entry.dashed ? '4 4' : undefined}
+                    dot={{ r: 3 }}
+                    activeDot={{ r: 5 }}
+                    connectNulls
                   />
-                  {/*
-                    The stock tooltip, on purpose: a `formatter` of our own
-                    replaces the whole row in `ChartTooltipContent`, colour
-                    swatch included, and with two lines per slot sharing one
-                    colour the swatch is what tells a line from its neighbour.
-                    `valueFormatter` therefore shapes the axis and the table,
-                    and the tooltip prints the stock value.
-                  */}
-                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                ))}
+                {series.length > 1 ? <ChartLegend content={<ChartLegendContent />} /> : null}
+              </LineChart>
+            </ChartContainer>
+            <table className="sr-only">
+              <caption>{title}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
                   {series.map((entry) => (
-                    <Line
-                      key={entry.key}
-                      dataKey={entry.key}
-                      // A level, read once per version: straight segments
-                      // between the points, no interpolation that invents a
-                      // shape between two measurements.
-                      type="linear"
-                      stroke={`var(--color-${entry.key})`}
-                      strokeWidth={2}
-                      strokeDasharray={entry.dashed ? '4 4' : undefined}
-                      dot={{ r: 3 }}
-                      activeDot={{ r: 5 }}
-                      connectNulls
-                    />
+                    <th key={entry.key} scope="col">
+                      {entry.label}
+                    </th>
                   ))}
-                  {series.length > 1 ? <ChartLegend content={<ChartLegendContent />} /> : null}
-                </LineChart>
-              </ChartContainer>
-              <table className="sr-only">
-                <caption>{title}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Version</th>
-                    {series.map((entry) => (
-                      <th key={entry.key} scope="col">
-                        {entry.label}
-                      </th>
-                    ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((point) => (
+                  <tr key={point.version}>
+                    <th scope="row">{point.tick}</th>
+                    {series.map((entry) => {
+                      const value = seriesValue(point, entry.key);
+                      return (
+                        <td key={entry.key}>{value === null ? 'not measured' : valueFormatter(value)}</td>
+                      );
+                    })}
                   </tr>
-                </thead>
-                <tbody>
-                  {rows.map((point) => (
-                    <tr key={point.version}>
-                      <th scope="row">{point.tick}</th>
-                      {series.map((entry) => {
-                        const value = seriesValue(point, entry.key);
-                        return (
-                          <td key={entry.key}>{value === null ? 'not measured' : valueFormatter(value)}</td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )}
-        </CardContent>
-      </Fade>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+      </CardContent>
     </Card>
   );
 }

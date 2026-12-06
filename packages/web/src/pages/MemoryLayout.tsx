@@ -1,12 +1,8 @@
-import { BrainIcon, MoonIcon, PlusIcon, SunIcon } from '@/components/icons';
+import { BookmarkIcon, BrainIcon, MoonIcon, PlusIcon, SunIcon, WaypointsIcon } from '@/components/icons';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation, useOutletContext } from 'react-router';
 
 import { toast } from 'sonner';
-
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { RotatingText, RotatingTextContainer } from '@/components/animate-ui/primitives/texts/rotating';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 
 import { api } from '@/lib/api';
 import { ORIGIN_LABEL, SLEEP_PHASE_DETAIL, SLEEP_PHASE_LABEL } from '@/lib/format';
@@ -152,7 +148,7 @@ export function MemoryLayout() {
         panel of that id the promise points at nothing.
       */}
       <Tabs value={active.to} className="min-h-0 flex-1 gap-4">
-        <Fade delay={50} className="shrink-0">
+        <div className="shrink-0">
           <div className="overflow-x-auto px-4 lg:px-6">
             <TabsList>
               {TABS.map((tab) => (
@@ -164,7 +160,7 @@ export function MemoryLayout() {
               ))}
             </TabsList>
           </div>
-        </Fade>
+        </div>
 
         <TabsContent
           value={active.to}
@@ -234,7 +230,7 @@ function HeaderActions({
 
 function RunningNightRow({ sleep }: { sleep: MemoryState['sleep'] }) {
   return (
-    <Fade>
+    <div>
       <div className="px-4 lg:px-6">
         <Item variant="outline" size="sm">
           <ItemMedia variant="icon">
@@ -245,9 +241,7 @@ function RunningNightRow({ sleep }: { sleep: MemoryState['sleep'] }) {
               {/* The phase walks through the night; each step rolls the
                   label rather than snapping it. */}
               <Badge variant="secondary">
-                <RotatingTextContainer text={SLEEP_PHASE_LABEL[sleep.phase] ?? 'is running'}>
-                  <RotatingText />
-                </RotatingTextContainer>
+                {SLEEP_PHASE_LABEL[sleep.phase] ?? 'is running'}
               </Badge>
               {sleep.cycle > 0 ? (
                 <span className="text-xs font-normal text-muted-foreground tabular-nums">
@@ -272,7 +266,7 @@ function RunningNightRow({ sleep }: { sleep: MemoryState['sleep'] }) {
           </ItemActions>
         </Item>
       </div>
-    </Fade>
+    </div>
   );
 }
 
@@ -305,10 +299,10 @@ function Overview({
 
   return (
     <>
-      <Fade delay={100}>
+      <div>
         <StatCards items={buildStatCards(stats, growth)} />
-      </Fade>
-      <Fade delay={150}>
+      </div>
+      <div>
         <div className="px-4 lg:px-6">
           <TrendChartCard
             title="Memory growth"
@@ -334,7 +328,7 @@ function Overview({
             {nodes ? ' (' + formatNumber(nodes.length) + ')' : ''}, not the entire database.
           </p>
         </div>
-      </Fade>
+      </div>
     </>
   );
 }
@@ -366,21 +360,14 @@ function useRecentGrowth(total: number | null): number | null {
   return growth;
 }
 
-// The headline numbers roll in from zero once the stats arrive and keep
-// rolling whenever a write or a finished night moves them. The separator
-// keeps `formatNumber`'s en-GB comma in the resting pose, which neither
-// counting variant would draw on its own above a thousand.
-function liveNumber(value: number): ReactNode {
-  return <SlidingNumber number={value} fromNumber={0} thousandSeparator="," />;
-}
-
 function buildStatCards(stats: MemoryStats | null, growth: number | null): StatCardProps[] {
   const waiting = <Skeleton className="h-7 w-16" />;
 
   return [
     {
       label: 'Memories',
-      value: stats ? liveNumber(stats.total) : waiting,
+      icon: BrainIcon,
+      value: stats ? formatNumber(stats.total) : waiting,
       // "Learned", not "added": the daily series counts every memory ever
       // created, while the number above only counts those still awake. A night
       // that condenses or puts memories to sleep lowers the number without
@@ -402,19 +389,22 @@ function buildStatCards(stats: MemoryStats | null, growth: number | null): StatC
     },
     {
       label: 'Pinned',
-      value: stats ? liveNumber(stats.pinned) : waiting,
+      icon: BookmarkIcon,
+      value: stats ? formatNumber(stats.pinned) : waiting,
       headline: 'Protected overnight',
       footnote: 'Pinned memories are untouched by nightly cleanup',
     },
     {
       label: 'Sleeping',
-      value: stats ? liveNumber(stats.dormant) : waiting,
+      icon: MoonIcon,
+      value: stats ? formatNumber(stats.dormant) : waiting,
       headline: 'Skipped during recall',
       footnote: 'Not deleted — one click restores a sleeping memory',
     },
     {
       label: 'Connections',
-      value: stats ? liveNumber(stats.edges) : waiting,
+      icon: WaypointsIcon,
+      value: stats ? formatNumber(stats.edges) : waiting,
       headline: stats
         ? 'Across ' + formatNumber(stats.entities) + (stats.entities === 1 ? ' topic' : ' topics')
         : ' ',

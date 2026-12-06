@@ -1,9 +1,4 @@
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import {
-  RotatingText,
-  RotatingTextContainer,
-} from '@/components/animate-ui/primitives/texts/rotating';
 import { ResultMarkdown } from '@/components/result-markdown';
 import { Button } from '@/components/ui/button';
 import { CheckIcon, CopyIcon } from '@/components/icons';
@@ -36,28 +31,24 @@ export function ResultCard({
   const { isCopied, copyToClipboard } = useCopyToClipboard();
 
   return (
-    <Fade asChild>
-      <Card>
-        <CardHeader>
-          <CardTitle>{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-          <CardAction>
-            <Button variant="outline" size="sm" onClick={() => copyToClipboard(text)}>
-              {isCopied ? (
-                <CheckIcon className="size-4" />
-              ) : (
-                <CopyIcon className="size-4" />
-              )}
-              <RotatingTextContainer text={isCopied ? 'Copied' : 'Copy'}>
-                <RotatingText />
-              </RotatingTextContainer>
-            </Button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          <ResultMarkdown text={text} />
-        </CardContent>
-      </Card>
-    </Fade>
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
+        <CardAction>
+          <Button variant="outline" size="sm" onClick={() => copyToClipboard(text)}>
+            {isCopied ? (
+              <CheckIcon className="size-4" />
+            ) : (
+              <CopyIcon className="size-4" />
+            )}
+            {isCopied ? 'Copied' : 'Copy'}
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <ResultMarkdown text={text} />
+      </CardContent>
+    </Card>
   );
 }

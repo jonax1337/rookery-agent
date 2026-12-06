@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { cn } from '@/lib/utils';
 
 /**
@@ -54,10 +53,10 @@ export function SectionHeading({
   const Heading = level;
   return (
     <div className={cn('flex flex-col', small ? 'gap-2' : 'gap-4', className)}>
-      <Fade className={flush ? undefined : 'px-4 lg:px-6'} delay={50}>
+      <div className={flush ? undefined : 'px-4 lg:px-6'}>
         <Heading className={small ? 'text-sm font-medium' : 'text-base font-medium'}>{title}</Heading>
         {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
-      </Fade>
+      </div>
       {children}
     </div>
   );

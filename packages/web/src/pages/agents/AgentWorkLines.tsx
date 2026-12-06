@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import type { Agent, Task, TaskStatus } from '@/lib/types';
 import { useConfig, useTasksState } from '@/providers/rookery-provider';
 
@@ -32,7 +31,7 @@ export function AgentWorkLines({ agent }: { agent: Agent }) {
   const hiddenCount = running.length - shown.length;
 
   return (
-    <Fade delay={200}>
+    <div>
       <div className="flex flex-col gap-1 px-4 text-sm lg:px-6">
         {shown.map((task) => (
           <p key={task.id} className="text-muted-foreground">
@@ -61,6 +60,6 @@ export function AgentWorkLines({ agent }: { agent: Agent }) {
           </NavLink>
         )}
       </div>
-    </Fade>
+    </div>
   );
 }

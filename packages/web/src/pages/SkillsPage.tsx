@@ -3,13 +3,15 @@ import { NavLink, useNavigate } from 'react-router';
 
 import {
   BookTextIcon as BookOpenIcon,
+  BotIcon,
   DeleteIcon as Trash2Icon,
   DownloadIcon,
+  HistoryIcon,
+  MessageSquareIcon,
   PlusIcon,
+  WrenchIcon,
 } from '@/components/icons';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { SlidingNumber } from '@/components/animate-ui/primitives/texts/sliding-number';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { PageBody } from '@/components/blocks/page-body';
 import { StatCards, type StatCardProps } from '@/components/blocks/stat-cards';
@@ -130,11 +132,11 @@ export function SkillsPage() {
       {dialog}
       {bulk.dialog}
 
-      <Fade>
+      <div>
         <StatCards items={buildSkillCards(counts, skills)} />
-      </Fade>
+      </div>
 
-      <Fade delay={50}>
+      <div>
         <DataTable
           data={rows}
           columns={columns}
@@ -188,7 +190,7 @@ export function SkillsPage() {
             );
           }}
           empty={
-            <Fade>
+            <div>
               {tab === 'all' ? (
                 <EmptyState
                   icon={BookOpenIcon}
@@ -221,15 +223,15 @@ export function SkillsPage() {
                   size="sm"
                 />
               )}
-            </Fade>
+            </div>
           }
           filteredEmpty={
-            <Fade>
+            <div>
               <NoResults query={search.trim() || undefined} onReset={() => setSearch('')} />
-            </Fade>
+            </div>
           }
         />
-      </Fade>
+      </div>
 
       <ClaudeCodeSections />
     </PageBody>
@@ -254,14 +256,6 @@ function newestSkill(skills: readonly Skill[]): Skill | null {
   );
 }
 
-// The headline counts roll in from zero once the hook has data and keep
-// rolling whenever a refetch moves them. `thousandSeparator` keeps
-// `formatNumber`'s en-GB comma in the resting pose - `CountingNumber`
-// has no separator support and would quietly drop it above a thousand.
-function animatedCount(value: number) {
-  return <SlidingNumber number={value} fromNumber={0} thousandSeparator="," />;
-}
-
 function buildSkillCards(counts: Record<Tab, number>, skills: readonly Skill[]): StatCardProps[] {
   const newest = newestSkill(skills);
   const bothNote =
@@ -270,24 +264,28 @@ function buildSkillCards(counts: Record<Tab, number>, skills: readonly Skill[]):
   return [
     {
       label: 'Skills',
-      value: animatedCount(counts.all),
+      icon: WrenchIcon,
+      value: formatNumber(counts.all),
       headline: counts.all === 0 ? 'Nothing added yet' : 'Guides in the skills folder',
       footnote: 'One folder with a SKILL.md file in the Rookery directory',
     },
     {
       label: 'For the assistant',
-      value: animatedCount(counts.assistant),
+      icon: MessageSquareIcon,
+      value: formatNumber(counts.assistant),
       headline: 'Only in chat and voice mode',
       footnote: bothNote ?? 'Assigned exclusively to the assistant',
     },
     {
       label: 'For agents',
-      value: animatedCount(counts.agents),
+      icon: BotIcon,
+      value: formatNumber(counts.agents),
       headline: 'Only in agent assignments',
       footnote: bothNote ?? 'Assigned exclusively to agents',
     },
     {
       label: 'Last updated',
+      icon: HistoryIcon,
       value: newest ? relativeTime(newest.updatedAt) : '–',
       headline: newest ? newest.name : 'No updates yet',
       ...(newest ? { footnote: formatDateTime(newest.updatedAt), to: '/skills/' + newest.name } : {}),

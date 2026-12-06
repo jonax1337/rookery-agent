@@ -8,7 +8,6 @@ import { bucketByDay, daysAgo, formatNumber } from '@/lib/stats';
 import type { SleepRun } from '@/lib/types';
 import { SLEEP_RUN_LIMIT } from '@/hooks/useMemories';
 import { useMemoryState, type MemoryState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { DataTable } from '@/components/blocks/data-table/data-table';
 import { SectionHeading } from '@/components/blocks/section-heading';
 import { cappedBadge } from '@/components/blocks/stat-cards';
@@ -83,19 +82,15 @@ export function MemorySleepPage() {
     <>
       {dialog}
 
-      <Fade asChild>
-        <div className="px-4 lg:px-6">
-          <NightsChart runs={runs} capped={runsCapped} />
-        </div>
-      </Fade>
+      <div className="px-4 lg:px-6">
+        <NightsChart runs={runs} capped={runsCapped} />
+      </div>
 
-      <Fade asChild delay={50}>
-        <div className="px-4 lg:px-6">
-          <SleepCard sleep={sleep} onStart={() => void start()} />
-        </div>
-      </Fade>
+      <div className="px-4 lg:px-6">
+        <SleepCard sleep={sleep} onStart={() => void start()} />
+      </div>
 
-      <Fade delay={100}>
+      <div>
         <SectionHeading title="Nights" hint="Recent nightly cleanup runs.">
           <DataTable
             data={runs}
@@ -114,7 +109,7 @@ export function MemorySleepPage() {
             rowClassName={(run) => (run.undoneAt ? 'opacity-70' : undefined)}
             error={sleep.error ? <ServerOffline onRetry={() => void sleep.refresh()} /> : undefined}
             empty={
-              <Fade>
+              <div>
                 <EmptyState
                   icon={MoonIcon}
                   title="No nights have run yet"
@@ -124,11 +119,11 @@ export function MemorySleepPage() {
                   variant="plain"
                   size="sm"
                 />
-              </Fade>
+              </div>
             }
           />
         </SectionHeading>
-      </Fade>
+      </div>
 
       {/*
         The dream is a section of this page, not a fourth tab under /memory
@@ -201,7 +196,7 @@ function NightsChart({ runs, capped }: { runs: SleepRun[]; capped: boolean }) {
       series={NIGHT_SERIES}
       {...cappedBadge(capped)}
       empty={
-        <Fade>
+        <div>
           <EmptyState
             icon={MoonIcon}
             title="No night ran during this period"
@@ -209,7 +204,7 @@ function NightsChart({ runs, capped }: { runs: SleepRun[]; capped: boolean }) {
             variant="plain"
             size="sm"
           />
-        </Fade>
+        </div>
       }
     />
   );

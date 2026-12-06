@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 import { useParams } from 'react-router';
 
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { StatCards } from '@/components/blocks/stat-cards';
 import { EmptyState, ServerOffline } from '@/components/common/empty-state';
@@ -97,7 +96,7 @@ export function AssignmentDetailPage() {
 
       <AssignmentHeading assignment={assignment} status={status} agent={agent} />
 
-      <Fade delay={100}>
+      <div>
         <MetaList
           columns={2}
           items={buildDetailFacts({
@@ -107,11 +106,11 @@ export function AssignmentDetailPage() {
             requesterAgent: org.agentById(assignment.requesterAgentId),
           })}
         />
-      </Fade>
+      </div>
 
       {/* The stat row brings its own `px-4 lg:px-6`, which would sit on top of
           the measure's padding and shift the cards against everything else. */}
-      <Fade delay={150}>
+      <div>
         <StatCards
           items={buildDetailCards({
             assignment,
@@ -126,7 +125,7 @@ export function AssignmentDetailPage() {
           })}
           className="px-0 lg:px-0"
         />
-      </Fade>
+      </div>
 
       <AssignmentDetailTabs
         key={assignment.id}

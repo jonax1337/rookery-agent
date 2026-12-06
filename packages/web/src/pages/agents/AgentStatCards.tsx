@@ -1,10 +1,10 @@
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
+import { BadgeAlertIcon, BrainIcon, ClockIcon, PlayIcon } from '@/components/icons';
 import { EMPTY_CELL } from '@/components/blocks/data-table/table-columns';
 import { StatCards, cappedBadge } from '@/components/blocks/stat-cards';
 import type { StatCardProps } from '@/components/blocks/stat-cards';
 import { Badge } from '@/components/ui/badge';
 import { formatDuration } from '@/lib/format';
-import { average } from '@/lib/stats';
+import { average, formatNumber } from '@/lib/stats';
 import type { Assignment, MemoryRecord } from '@/lib/types';
 
 import { ASSIGNMENT_LIMIT, MEMORY_LIMIT, isAtLimit } from './agentLimits';
@@ -27,14 +27,16 @@ export function AgentStatCards({
   const cards: StatCardProps[] = [
     {
       label: 'Runs',
-      value: <CountingNumber number={assignments.length} />,
+      icon: PlayIcon,
+      value: formatNumber(assignments.length),
       ...cappedBadge(isAtLimit(assignments, ASSIGNMENT_LIMIT)),
       headline: assignments.length === 0 ? 'Nothing assigned yet' : 'Runs handed to this agent',
       footnote: 'The server returns the latest ' + ASSIGNMENT_LIMIT,
     },
     {
       label: 'Failed',
-      value: <CountingNumber number={failedCount} />,
+      icon: BadgeAlertIcon,
+      value: formatNumber(failedCount),
       ...(cancelledCount > 0
         ? { badge: <Badge variant="outline">{cancelledCount} cancelled</Badge> }
         : {}),
@@ -43,13 +45,15 @@ export function AgentStatCards({
     },
     {
       label: 'Average duration',
+      icon: ClockIcon,
       value: meanDuration || EMPTY_CELL,
       headline: doneDurations.length === 0 ? 'Nothing completed yet' : 'From start to response',
       footnote: 'Across ' + doneDurations.length + ' finished runs',
     },
     {
       label: 'Memories',
-      value: <CountingNumber number={memories.length} />,
+      icon: BrainIcon,
+      value: formatNumber(memories.length),
       ...cappedBadge(isAtLimit(memories, MEMORY_LIMIT)),
       headline: memories.length === 0 ? 'Nothing learned yet' : 'Own memory',
       footnote: 'The server returns the latest ' + MEMORY_LIMIT,

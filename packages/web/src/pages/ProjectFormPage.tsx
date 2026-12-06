@@ -9,7 +9,6 @@ import { api, type ProjectInput, type ProjectPatch } from '@/lib/api';
 import { reportFailure } from '@/lib/errors';
 import type { Project } from '@/lib/types';
 import { useOrgState } from '@/providers/rookery-provider';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { PageBody } from '@/components/blocks/page-body';
 import { FormPage } from '@/components/blocks/form-page';
 import { usePageMeta } from '@/components/shell/page-meta';
@@ -172,7 +171,7 @@ export function ProjectFormPage() {
   if (editing && !project && !org.loading) {
     return (
       <PageBody width="2xl">
-        <Fade>
+        <div>
           <EmptyState
             icon={FolderIcon}
             title="This project no longer exists"
@@ -180,7 +179,7 @@ export function ProjectFormPage() {
             actionLabel="View projects"
             actionTo="/org/projects"
           />
-        </Fade>
+        </div>
       </PageBody>
     );
   }
@@ -203,7 +202,7 @@ export function ProjectFormPage() {
         error={failure}
         description="A project groups conversations and work and defines the directory where it happens."
       >
-        <Fade>
+        <div>
           <FieldSet>
             <Field>
               <FieldLabel htmlFor="project-name">Name</FieldLabel>
@@ -227,11 +226,11 @@ export function ProjectFormPage() {
               />
             </Field>
           </FieldSet>
-        </Fade>
+        </div>
 
         <FieldSeparator />
 
-        <Fade delay={50}>
+        <div>
           <FieldSet>
             <Field>
               <FieldLabel htmlFor="project-path">Directory</FieldLabel>
@@ -253,20 +252,20 @@ export function ProjectFormPage() {
               </FieldDescription>
             </Field>
           </FieldSet>
-        </Fade>
+        </div>
 
         {editing && project?.path ? (
           <>
             <FieldSeparator />
-            <Fade delay={100}>
+            <div>
               <ProjectMcpSection projectId={project.id} directory={project.path} />
-            </Fade>
+            </div>
           </>
         ) : null}
 
         <FieldSeparator />
 
-        <Fade delay={150}>
+        <div>
           <FieldSet>
             {/*
               Disabled rather than hidden in create mode: a field count that
@@ -289,7 +288,7 @@ export function ProjectFormPage() {
               />
             </Field>
           </FieldSet>
-        </Fade>
+        </div>
       </FormPage>
     </PageBody>
   );

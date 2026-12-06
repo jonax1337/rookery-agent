@@ -8,10 +8,6 @@ import {
   PlayIcon,
   SparklesIcon as WandSparklesIcon,
 } from '@/components/icons';
-import {
-  RotatingText,
-  RotatingTextContainer,
-} from '@/components/animate-ui/primitives/texts/rotating';
 import { RowMenuButton } from '@/components/common/row-menu-button';
 import { Button } from '@/components/ui/button';
 import {
@@ -47,9 +43,7 @@ export function RunButton({ running, disabled, onRun }: RunButtonProps) {
       ) : (
         <PlayIcon size={16} data-icon="inline-start" />
       )}
-      <RotatingTextContainer text={running ? 'Running…' : 'Run'}>
-        <RotatingText />
-      </RotatingTextContainer>
+      {running ? 'Running…' : 'Run'}
     </Button>
   );
 }
@@ -62,9 +56,7 @@ function PlanButtonContent({ planning }: { planning: boolean }) {
       ) : (
         <WandSparklesIcon data-icon="inline-start" />
       )}
-      <RotatingTextContainer text={planning ? 'Planning…' : 'Plan'}>
-        <RotatingText />
-      </RotatingTextContainer>
+      {planning ? 'Planning…' : 'Plan'}
     </>
   );
 }

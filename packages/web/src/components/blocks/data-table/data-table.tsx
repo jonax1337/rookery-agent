@@ -597,11 +597,11 @@ export function DataTable<TData extends RowData>({
       ) : null}
 
       <div
-        className={cn('overflow-hidden rounded-lg border', pad && 'mx-4 lg:mx-6')}
+        className={cn('overflow-hidden rounded-3xl bg-card shadow-card', pad && 'mx-4 lg:mx-6')}
         aria-busy={loading || undefined}
       >
         <Table>
-          <TableHeader className="sticky top-0 z-10 bg-muted">
+          <TableHeader className="sticky top-0 z-10 bg-card">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (

@@ -3,10 +3,8 @@ import { NavLink } from 'react-router';
 import { UserIcon as UserRoundIcon, UsersIcon } from '@/components/icons';
 
 import { PERMISSION_LABEL } from '@/lib/format';
-import { formatDateTime } from '@/lib/stats';
+import { formatDateTime, formatNumber } from '@/lib/stats';
 import type { Agent, Team } from '@/lib/types';
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
-import { CountingNumber } from '@/components/animate-ui/primitives/texts/counting-number';
 import { DetailDrawer } from '@/components/blocks/detail-drawer';
 import { SectionHeading } from '@/components/blocks/section-heading';
 import { EmptyState } from '@/components/common/empty-state';
@@ -39,7 +37,7 @@ export function TeamDrawer({ team, members, leadName, onOpenChange }: TeamDrawer
     >
       {team ? (
         <>
-          <Fade>
+          <div>
             <MetaList
               columns={1}
               items={[
@@ -51,7 +49,7 @@ export function TeamDrawer({ team, members, leadName, onOpenChange }: TeamDrawer
                 },
                 {
                   label: 'Members',
-                  value: <CountingNumber number={members.length} />,
+                  value: formatNumber(members.length),
                   icon: UsersIcon,
                   to: '/org/agents?team=' + team.id,
                 },
@@ -59,9 +57,9 @@ export function TeamDrawer({ team, members, leadName, onOpenChange }: TeamDrawer
                 { label: 'Last updated', value: formatDateTime(team.updatedAt) },
               ]}
             />
-          </Fade>
+          </div>
 
-          <Fade delay={50}>
+          <div>
             <SectionHeading title="Who works here" size="sm" level="h3" flush>
               {members.length === 0 ? (
                 <EmptyState
@@ -91,7 +89,7 @@ export function TeamDrawer({ team, members, leadName, onOpenChange }: TeamDrawer
                 </ItemGroup>
               )}
             </SectionHeading>
-          </Fade>
+          </div>
         </>
       ) : null}
     </DetailDrawer>

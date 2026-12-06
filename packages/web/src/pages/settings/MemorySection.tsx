@@ -1,9 +1,8 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { SliderField } from '@/components/forms/form-kit';
 import { FieldLegend, FieldSet } from '@/components/ui/field';
 import type { MemoryConfig, PublicConfig } from '@/lib/types';
 import { formatPercent } from '@/lib/stats';
-import { FADE_STEP_MS, NumberField, SwitchField } from './fields';
+import { NumberField, SwitchField } from './fields';
 
 /** The recall threshold slider works in hundredths; the label shows percent. */
 const PERCENT_PER_UNIT = 100;
@@ -20,7 +19,7 @@ export function MemorySection({
 
   return (
     <>
-      <Fade>
+      <div>
         <FieldSet>
           <SwitchField
             id="set-memory-enabled"
@@ -37,9 +36,9 @@ export function MemorySection({
             onChange={(on) => setMemory({ autoExtract: on })}
           />
         </FieldSet>
-      </Fade>
+      </div>
 
-      <Fade delay={FADE_STEP_MS}>
+      <div>
         <FieldSet>
           <FieldLegend variant="label">Recall</FieldLegend>
 
@@ -67,9 +66,9 @@ export function MemorySection({
             onChange={(value) => setMemory({ recallThreshold: value })}
           />
         </FieldSet>
-      </Fade>
+      </div>
 
-      <Fade delay={2 * FADE_STEP_MS}>
+      <div>
         <FieldSet>
           <FieldLegend variant="label">Context size</FieldLegend>
 
@@ -95,7 +94,7 @@ export function MemorySection({
             onChange={(value) => setMemory({ contextBudget: value })}
           />
         </FieldSet>
-      </Fade>
+      </div>
     </>
   );
 }

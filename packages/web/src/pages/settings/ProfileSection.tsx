@@ -1,9 +1,8 @@
-import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 import { AssistantProfile } from '@/components/forms/assistant-profile';
 import { Field, FieldDescription, FieldLabel, FieldSet } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import type { PublicConfig } from '@/lib/types';
-import { FADE_STEP_MS, SwitchField } from './fields';
+import { SwitchField } from './fields';
 
 export function ProfileSection({
   draft,
@@ -15,9 +14,9 @@ export function ProfileSection({
   return (
     <>
       <IdentityFields draft={draft} set={set} />
-      <Fade delay={FADE_STEP_MS}>
+      <div>
         <AssistantProfile />
-      </Fade>
+      </div>
     </>
   );
 }
@@ -30,7 +29,7 @@ function IdentityFields({
   set(patch: Partial<PublicConfig>): void;
 }) {
   return (
-    <Fade>
+    <div>
       <FieldSet>
         <Field>
           <FieldLabel htmlFor="set-name">Assistant name</FieldLabel>
@@ -75,6 +74,6 @@ function IdentityFields({
           </FieldDescription>
         </Field>
       </FieldSet>
-    </Fade>
+    </div>
   );
 }
